@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חדו״א 2 — הצבה אוניברסלית t = tan(x/2)</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap" rel="stylesheet">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+:root{--bg:#fffdf7;--card:#fff;--ink:#1f2433;--muted:#5b6275;--acc:#ff6b35;--blue:#2563eb;--purple:#7a3fd1;--pink:#d53f8c;--green:#2f855a;--amber:#b7791f;--line:#e8e3d6;--ok:#047857;--bad:#9f1239;--cyan:#06b6d4}
+body.dark{--bg:#14161f;--card:#1e2130;--ink:#eceff7;--muted:#a3aac0;--line:#323650;--blue:#7fa6ff;--purple:#c4a0ff;--pink:#f78fc4;--green:#6fd39c;--amber:#f2c063;--ok:#34d399;--bad:#fb7185}
+*{box-sizing:border-box}
+body{margin:0;font-family:Assistant,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+.wrap{max-width:860px;margin:auto;padding:18px}
+h1,h2{font-family:'Secular One',sans-serif;font-weight:400}
+h1{font-size:30px;margin:8px 0 4px}
+h1 span{background:linear-gradient(transparent 60%,#ffe066 60%)}
+body.dark h1 span{background:linear-gradient(transparent 60%,#6b5a00 60%)}
+h2{font-size:23px;margin:0 0 10px;color:var(--acc)}
+.card{background:var(--card);border-radius:18px;padding:18px 20px;margin:16px 0;box-shadow:0 4px 18px rgba(0,0,0,.07);border:1px solid var(--line)}
+.toc a{color:var(--blue);text-decoration:none;display:block;padding:2px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;font-size:15px;border:none;border-radius:999px;padding:7px 16px;cursor:pointer;background:var(--acc);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.4;cursor:default}
+.u{color:var(--blue);font-weight:700}.t{color:var(--purple);font-weight:700}
+.note{border-right:4px solid var(--amber);background:rgba(183,121,31,.08);padding:10px 14px;border-radius:10px;margin:10px 0}
+.warn{border-right:4px solid var(--bad);background:rgba(159,18,57,.07);padding:10px 14px;border-radius:10px;margin:10px 0}
+.ans{border-bottom:4px solid var(--cyan);display:inline-block;padding-bottom:2px}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:rgba(37,99,235,.08)}
+.steps{counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:6px 40px 6px 0;position:relative}
+.steps li::before{content:counter(s);position:absolute;right:0;top:6px;width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;text-align:center;line-height:28px;font-weight:700;transform:rotate(-3deg)}
+.sim .line{padding:10px 12px;border-radius:10px;margin:6px 0;background:rgba(122,63,209,.06);display:none}
+.sim .line.show{display:block;animation:in .35s}
+.sim .why{color:var(--muted);font-size:15px}
+.simbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.state{font-size:14px;color:var(--muted)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+input[type=range]{width:100%}
+.mono{font-family:'IBM Plex Mono',monospace;direction:ltr;display:inline-block}
+.q{margin:12px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.q label{display:block;cursor:pointer;padding:3px 6px;border-radius:8px}
+.q label:hover{background:rgba(255,107,53,.08)}
+.fb{font-weight:600;margin-top:4px}
+canvas{width:100%;max-width:520px;display:block;margin:8px auto;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div style="color:var(--muted)">חדו״א 2 · קובץ נלווה · מבוסס על תרגול 3 (דוגמה 4)</div>
+<button class="ghost" onclick="document.body.classList.toggle('dark')">🌙 מצב לילה</button></div>
+<h1><span>הצבה אוניברסלית</span> $t=\tan\frac{x}{2}$</h1>
+
+<div class="card toc"><h2>תוכן העניינים</h2>
+<a href="#s1">1. מתי משתמשים בה?</a>
+<a href="#s2">2. הנוסחאות ומאיפה הן מגיעות</a>
+<a href="#s3">3. בודק חי: הנוסחאות באמת עובדות</a>
+<a href="#s4">4. מפת שלבים</a>
+<a href="#s5">5. דוגמה מהתרגול צעד-צעד: $\int\frac{dx}{1+\sin x}$</a>
+<a href="#s6">6. דוגמה שנותנת arctan: $\int\frac{dx}{2+\cos x}$</a>
+<a href="#s7">7. אינטגרל מסוים: מחליפים גבולות</a>
+<a href="#s8">8. זהירות ומתי לא כדאי</a>
+<a href="#s9">9. סיכום</a>
+<a href="#quiz">10. שאלות לבדיקה עצמית</a>
+</div>
+
+<div class="card" id="s1"><h2>1. מתי משתמשים בה?</h2>
+<p>כשהאינטגרל הוא <b>שבר שבנוי רק מ־$\sin x$ ו־$\cos x$</b> (מחוברים, מוכפלים, מחולקים), ואין דרך קלה אחרת. למשל:</p>
+<p style="text-align:center">$\displaystyle\int\frac{dx}{1+\sin x}\qquad \int\frac{dx}{2+\cos x}\qquad \int\frac{dx}{3\sin x+4\cos x}$</p>
+<p>הרעיון: ההצבה <span class="u">$t=\tan\frac{x}{2}$</span> הופכת <b>כל</b> ביטוי כזה לשבר של פולינומים ב־<span class="t">$t$</span>. ואת זה אתה כבר יודע לפתור: פירוק לשברים חלקיים, השלמה לריבוע, $\ln$ ו־$\arctan$.</p>
+<div class="note">לכן היא נקראת "אוניברסלית": היא <b>תמיד</b> עובדת על שבר של sin ו־cos. החיסרון: לפעמים יוצאים חישובים ארוכים.</div>
+</div>
+
+<div class="card" id="s2"><h2>2. הנוסחאות ומאיפה הן מגיעות</h2>
+<table>
+<tr><th>מה היה</th><th>מה מציבים</th></tr>
+<tr><td>$\sin x$</td><td>$\dfrac{2t}{1+t^2}$</td></tr>
+<tr><td>$\cos x$</td><td>$\dfrac{1-t^2}{1+t^2}$</td></tr>
+<tr><td>$\tan x$</td><td>$\dfrac{2t}{1-t^2}$</td></tr>
+<tr><td>$dx$</td><td>$\dfrac{2\,dt}{1+t^2}$</td></tr>
+</table>
+<p><b>טריק לזכור:</b> כולם עם מכנה $1+t^2$. ב־sin יש $2t$ למעלה, ב־cos יש $1-t^2$, וב־$dx$ יש $2$.</p>
+<details><summary><b>למה זה נכון? (לחץ להסבר)</b></summary>
+<p><b>sin:</b> לפי זווית כפולה, $\sin x=2\sin\frac{x}{2}\cos\frac{x}{2}$. מחלקים ב־$1=\sin^2\frac{x}{2}+\cos^2\frac{x}{2}$:</p>
+<p style="text-align:center">$\sin x=\dfrac{2\sin\frac{x}{2}\cos\frac{x}{2}}{\cos^2\frac{x}{2}+\sin^2\frac{x}{2}}$</p>
+<p>ועכשיו מחלקים מונה ומכנה ב־$\cos^2\frac{x}{2}$. כל $\frac{\sin}{\cos}$ הופך ל־$t$:</p>
+<p style="text-align:center">$\sin x=\dfrac{2t}{1+t^2}$</p>
+<p><b>cos:</b> אותו טריק עם $\cos x=\cos^2\frac{x}{2}-\sin^2\frac{x}{2}$, ומקבלים $\dfrac{1-t^2}{1+t^2}$.</p>
+<p><b>dx:</b> $x=2\arctan t$, ולכן $dx=\dfrac{2}{1+t^2}dt$.</p>
+</details>
+</div>
+
+<div class="card" id="s3"><h2>3. בודק חי: הנוסחאות באמת עובדות</h2>
+<p>תזיז את $x$. למעלה הערך האמיתי, למטה מה שהנוסחה עם $t$ נותנת:</p>
+<input type="range" id="xs" min="-3.0" max="3.0" step="0.01" value="1">
+<div id="chk" style="font-size:16px"></div>
+<div class="note">שים לב: כש־$x$ מתקרב ל־$\pm\pi\approx\pm3.14$, הערך של $t$ "בורח" לאינסוף, כי $\tan\frac{\pi}{2}$ לא מוגדר. על זה בסעיף 8.</div>
+</div>
+
+<div class="card" id="s4"><h2>4. מפת שלבים</h2>
+<ol class="steps">
+<li>מציבים את כל הנוסחאות מהטבלה, כולל <b>$dx$</b>. זה החלק שהכי שוכחים.</li>
+<li>כופלים מונה ומכנה ב־$(1+t^2)$, כדי שלא יישארו שברים בתוך שברים.</li>
+<li>מפשטים. מקבלים שבר של פולינומים ב־$t$.</li>
+<li>פותרים כרגיל: הצבה פשוטה, השלמה לריבוע עם arctan, או שברים חלקיים.</li>
+<li>מחזירים ל־$x$: במקום $t$ כותבים $\tan\frac{x}{2}$. באינטגרל מסוים מחליפים גבולות ולא מחזירים.</li>
+</ol>
+</div>
+
+<div class="card sim" id="s5"><h2>5. דוגמה מהתרגול צעד-צעד</h2>
+<p style="text-align:center">$\displaystyle\int\frac{dx}{1+\sin x}$</p>
+<div id="simA"></div>
+<div class="simbar"><button onclick="sim('A',1)">הצעד הבא ←</button><button class="ghost" onclick="sim('A',-1)">→ חזרה</button><span class="state" id="stA"></span></div>
+</div>
+
+<div class="card sim" id="s6"><h2>6. דוגמה שנותנת arctan</h2>
+<p style="text-align:center">$\displaystyle\int\frac{dx}{2+\cos x}$</p>
+<div id="simB"></div>
+<div class="simbar"><button onclick="sim('B',1)">הצעד הבא ←</button><button class="ghost" onclick="sim('B',-1)">→ חזרה</button><span class="state" id="stB"></span></div>
+</div>
+
+<div class="card sim" id="s7"><h2>7. אינטגרל מסוים: מחליפים גבולות</h2>
+<p style="text-align:center">$\displaystyle\int_0^{\pi/2}\frac{dx}{1+\cos x}$</p>
+<div id="simC"></div>
+<div class="simbar"><button onclick="sim('C',1)">הצעד הבא ←</button><button class="ghost" onclick="sim('C',-1)">→ חזרה</button><span class="state" id="stC"></span></div>
+</div>
+
+<div class="card" id="s8"><h2>8. זהירות ומתי לא כדאי</h2>
+<div class="warn"><b>הגבול של ההצבה:</b> $t=\tan\frac{x}{2}$ מוגדרת רק כש־$-\pi&lt;x&lt;\pi$ (ובכל קטע כזה שמוזז ב־$2\pi$). אם אינטגרל מסוים עובר דרך $x=\pi$, צריך לפצל אותו שם או להשתמש בשיטה אחרת.</div>
+<p><b>מתי יש דרך קצרה יותר (מהרצאה 5):</b></p>
+<table>
+<tr><th>צורה</th><th>מה עדיף</th></tr>
+<tr><td>$\sin^n x\cos^m x$ עם חזקה אי-זוגית</td><td>הצבה $u=\cos x$ או $u=\sin x$</td></tr>
+<tr><td>$\sin^2,\cos^2$ בחזקות זוגיות בלבד</td><td>זהויות זווית כפולה</td></tr>
+<tr><td>$\frac{dx}{a\sin^2x+b\cos^2x}$</td><td>מחלקים ב־$\cos^2x$, ואז $u=\tan x$</td></tr>
+<tr><td>שבר "כללי" של sin ו־cos</td><td><span class="u">הצבה אוניברסלית</span> ✓</td></tr>
+</table>
+</div>
+
+<div class="card" id="s9"><h2>9. סיכום</h2>
+<ul>
+<li>שבר של $\sin x,\cos x$? מציבים <span class="u">$t=\tan\frac{x}{2}$</span>.</li>
+<li>$\sin x=\frac{2t}{1+t^2}$, $\cos x=\frac{1-t^2}{1+t^2}$, $dx=\frac{2\,dt}{1+t^2}$.</li>
+<li>כופלים ב־$(1+t^2)$, מפשטים, ופותרים כמו פונקציה רציונלית.</li>
+<li>בסוף: $t\to\tan\frac{x}{2}$, או גבולות חדשים באינטגרל מסוים.</li>
+<li>היא עובדת רק ב־$-\pi&lt;x&lt;\pi$.</li>
+</ul>
+</div>
+
+<div class="card" id="quiz"><h2>10. שאלות לבדיקה עצמית</h2><div id="qs"></div></div>
+</div>
+
+<script>
+const S={
+A:[
+["מציבים $\\sin x=\\frac{2t}{1+t^2}$ ו־$dx=\\frac{2\\,dt}{1+t^2}$:","$$\\int\\frac{\\frac{2}{1+t^2}}{1+\\frac{2t}{1+t^2}}\\,dt$$","שלב 1: גם $dx$ מוחלף. אחרת האינטגרל לא נכון."],
+["כופלים מונה ומכנה ב־$(1+t^2)$:","$$=\\int\\frac{2}{1+t^2+2t}\\,dt$$","שלב 2: ה־$1$ במכנה הופך ל־$1+t^2$, וה־$\\frac{2t}{1+t^2}$ הופך ל־$2t$."],
+["מזהים ריבוע:","$$=\\int\\frac{2}{(t+1)^2}\\,dt$$","$1+2t+t^2=(t+1)^2$. זה גורם לינארי חוזר, אין צורך בשברים חלקיים."],
+["אינטגרל של חזקה:","$$=-\\frac{2}{t+1}+C$$","$\\int (t+1)^{-2}dt=-(t+1)^{-1}$."],
+["מחזירים ל־$x$:","$$\\boxed{\\int\\frac{dx}{1+\\sin x}=-\\frac{2}{1+\\tan\\frac{x}{2}}+C}$$","שלב 5: במקום $t$ כותבים $\\tan\\frac{x}{2}$. ✓"]
+],
+B:[
+["מציבים $\\cos x$ ו־$dx$:","$$\\int\\frac{\\frac{2}{1+t^2}}{2+\\frac{1-t^2}{1+t^2}}\\,dt$$","שלב 1."],
+["כופלים ב־$(1+t^2)$:","$$=\\int\\frac{2}{2(1+t^2)+1-t^2}\\,dt=\\int\\frac{2}{t^2+3}\\,dt$$","$2+2t^2+1-t^2=t^2+3$."],
+["זה בדיוק התבנית של arctan, עם $q^2=3$ ולכן $q=\\sqrt3$:","$$=2\\cdot\\frac{1}{\\sqrt3}\\arctan\\frac{t}{\\sqrt3}+C$$","הנוסחה $\\int\\frac{dt}{t^2+q^2}=\\frac1q\\arctan\\frac tq$. כאן אין צורך להשלים לריבוע, כי אין איבר עם $t$."],
+["מחזירים ל־$x$:","$$\\boxed{\\int\\frac{dx}{2+\\cos x}=\\frac{2}{\\sqrt3}\\arctan\\left(\\frac{\\tan\\frac{x}{2}}{\\sqrt3}\\right)+C}$$","✓"]
+],
+C:[
+["מחליפים גבולות: $x=0\\Rightarrow t=\\tan0=0$, ו־$x=\\frac{\\pi}{2}\\Rightarrow t=\\tan\\frac{\\pi}{4}=1$.","$$x:0\\to\\tfrac{\\pi}{2}\\quad\\Longrightarrow\\quad t:0\\to1$$","עושים את זה ראשון, כדי לא לשכוח. הקטע בתוך $(-\\pi,\\pi)$, ולכן מותר."],
+["מציבים:","$$\\int_0^1\\frac{\\frac{2}{1+t^2}}{1+\\frac{1-t^2}{1+t^2}}\\,dt$$",""],
+["כופלים ב־$(1+t^2)$:","$$=\\int_0^1\\frac{2}{1+t^2+1-t^2}\\,dt=\\int_0^1\\frac{2}{2}\\,dt=\\int_0^1 1\\,dt$$","הכל מצטמצם!"],
+["מחשבים:","$$=\\Big[t\\Big]_0^1=\\boxed{1}$$","לא מחזירים ל־$x$, כי הגבולות כבר ב־$t$. בדיקת סבירות: האינטגרנד בין $\\frac12$ ל־$1$ על קטע באורך $\\approx1.57$, אז התשובה בין $0.79$ ל־$1.57$. ✓"]
+]};
+const pos={A:0,B:0,C:0};
+function render(k){
+ const box=document.getElementById('sim'+k);
+ if(!box.dataset.built){box.innerHTML=S[k].map(s=>`<div class="line"><div>${s[0]}</div>${s[1]}<div class="why">${s[2]}</div></div>`).join('');box.dataset.built=1;if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([box]);}
+ [...box.children].forEach((el,i)=>el.classList.toggle('show',i<pos[k]));
+ document.getElementById('st'+k).textContent=`מצב: צעד ${pos[k]} מתוך ${S[k].length}`+(pos[k]==S[k].length?' — סיימנו ✓':'');
+}
+function sim(k,d){pos[k]=Math.max(0,Math.min(S[k].length,pos[k]+d));render(k);}
+const xs=document.getElementById('xs'),chk=document.getElementById('chk');
+function upd(){const x=+xs.value,t=Math.tan(x/2),f=v=>v.toFixed(4);
+chk.innerHTML=`<span class="mono">x = ${x.toFixed(2)} → t = tan(x/2) = ${Math.abs(t)>1e4?'∞':f(t)}</span><br>
+<span class="mono">sin x = ${f(Math.sin(x))}  |  2t/(1+t²) = ${f(2*t/(1+t*t))}</span><br>
+<span class="mono">cos x = ${f(Math.cos(x))}  |  (1−t²)/(1+t²) = ${f((1-t*t)/(1+t*t))}</span>`;}
+xs.oninput=upd;upd();
+const Q=[
+["מה מציבים במקום $\\cos x$?",["$\\frac{2t}{1+t^2}$","$\\frac{1-t^2}{1+t^2}$","$\\frac{1+t^2}{1-t^2}$","$\\sqrt{1-t^2}$"],1,"$\\cos x=\\frac{1-t^2}{1+t^2}$. השני ב־sin."],
+["מה $dx$ בהצבה $t=\\tan\\frac x2$?",["$dt$","$\\frac{dt}{1+t^2}$","$\\frac{2\\,dt}{1+t^2}$","$2t\\,dt$"],2,"$x=2\\arctan t$, ולכן $dx=\\frac{2}{1+t^2}dt$."],
+["אחרי ההצבה, איזה סוג אינטגרל מקבלים תמיד?",["שבר של פולינומים ב־$t$","אינטגרל של $e^t$","שוב אינטגרל טריגונומטרי","שורש של פולינום"],0,"זו כל הנקודה: שבר של sin ו־cos הופך לפונקציה רציונלית."],
+["באינטגרל מסוים מ־$0$ עד $\\frac{\\pi}{2}$, מה הגבולות החדשים?",["$0$ עד $\\frac{\\pi}{2}$","$0$ עד $1$","$0$ עד $\\frac{\\pi}{4}$","$0$ עד $\\infty$"],1,"$\\tan0=0$, ו־$\\tan\\frac{\\pi}{4}=1$ (חצי מ־$\\frac{\\pi}{2}$)."],
+["למה לא מציבים ישר באינטגרל מ־$0$ עד $2\\pi$?",["כי $\\sin$ שלילי שם","כי ב־$x=\\pi$ הערך $\\tan\\frac x2$ לא מוגדר","כי $2\\pi$ גדול מדי","אפשר, אין בעיה"],1,"$\\tan\\frac{\\pi}{2}$ לא מוגדר, ולכן צריך לפצל ב־$\\pi$."],
+["ל־$\\int\\sin^3x\\cos^2x\\,dx$, מה הכי כדאי?",["הצבה אוניברסלית","$u=\\cos x$","שברים חלקיים","אינטגרציה בחלקים"],1,"חזקה אי-זוגית של sin: מוציאים $\\sin x$ אחד ומציבים $u=\\cos x$. זה הרבה יותר קצר."],
+["אחרי הצבה ב־$\\int\\frac{dx}{1+\\sin x}$ המכנה הוא $1+2t+t^2$. מה הוא?",["$(t-1)^2$","$(t+1)^2$","$t^2+1$, אי-פריק","$(t+1)(t-1)$"],1,"$t^2+2t+1=(t+1)^2$, גורם לינארי חוזר."]
+];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" onchange="ans(${i},${j})"> ${o}</label>`).join('')}<div class="fb" id="fb${i}"></div></div>`).join('');
+function ans(i,j){const q=Q[i],el=document.getElementById('fb'+i);el.innerHTML=(j==q[2]?'<span style="color:var(--ok)">נכון! ✓</span> ':'<span style="color:var(--bad)">לא בדיוק.</span> ')+q[3];if(MathJax.typesetPromise)MathJax.typesetPromise([el]);}
+window.addEventListener('load',()=>{['A','B','C'].forEach(render);});
+</script>
+</body>
+</html>

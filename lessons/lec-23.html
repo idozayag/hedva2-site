@@ -1,0 +1,456 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — הרצאה 23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+:root{--c-gr2:#1e3a8a;--c-mx:#9f1239;--c-mn:#047857;--c-gg:#7a3fd1;--c-lm:#b7791f;--c-rs:#4c51bf;--c-ar:#3f6a8a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-gr2:#93b4ff;--c-mx:#fb7185;--c-mn:#6ee7b7;--c-gg:#c4a0ff;--c-lm:#f6c453;--c-rs:#a5b0ff;--c-ar:#8fbfe0}}
+:root[data-theme="dark"]{--c-gr2:#93b4ff;--c-mx:#fb7185;--c-mn:#6ee7b7;--c-gg:#c4a0ff;--c-lm:#f6c453;--c-rs:#a5b0ff;--c-ar:#8fbfe0}
+.gr2{color:var(--c-gr2);font-weight:700}.mx{color:var(--c-mx);font-weight:700}.mn{color:var(--c-mn);font-weight:700}.gg{color:var(--c-gg);font-weight:700}.lm{color:var(--c-lm);font-weight:700}.rs{color:var(--c-rs);font-weight:700}.ar{color:var(--c-ar);font-weight:700}
+select{font:inherit;padding:2px 4px;border-radius:6px}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — הרצאה 23</h1>
+<div class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</div>
+<div class="pages">לנדסמן, 12/01/26 · סיכום בכתב יד, 4 עמודים · משפט כופלי לגרנז׳ והוכחתו, דוגמה על אליפסה, אינטגרל כפול במלבן, משפט פוביני, תחום בעל שטח, תכונות האינטגרל</div>
+
+<div class="legend">
+ <span class="gr2">∇f</span><span class="gg">∇g / אילוץ</span><span class="lm">λ</span><span class="mx">מקסימום</span><span class="mn">מינימום</span><span class="rs">חלוקה / סכום רימן</span><span class="ar">שטח / χ_D</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · משפט כופלי לגרנז׳</a></li>
+ <li><a href="#s2">2 · ההוכחה (3 משתנים)</a></li>
+ <li><a href="#s3">3 · דוגמה: xy על אליפסה</a></li>
+ <li><a href="#s4">4 · אינטגרל כפול במלבן</a></li>
+ <li><a href="#s5">5 · משפט פוביני</a></li>
+ <li><a href="#s6">6 · תחום בעל שטח</a></li>
+ <li><a href="#s7">7 · תכונות האינטגרל</a></li>
+ <li><a href="#s8">8 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 8</span>
+<h2>משפט כופלי לגרנז׳</h2>
+<div class="pages">עמוד 1, למעלה</div>
+<p>בהרצאה 22 ראינו את הרעיון. עכשיו הניסוח המלא.</p>
+<div class="box mine"><b>קודם עם מספרים (שלי)</b> \(f=x+y\) על המעגל \(g=x^2+y^2=1\):
+<ol><li>\(\vec\nabla f=(1,1)\), \(\vec\nabla g=(2x,2y)\).</li>
+<li>בנקודה \((\frac1{\sqrt2},\frac1{\sqrt2})\): \(\vec\nabla g=(\sqrt2,\sqrt2)\).</li>
+<li>האם \((1,1)=\lambda(\sqrt2,\sqrt2)\)? כן, עם <span class="lm">\(\lambda=\frac1{\sqrt2}\)</span>.</li>
+<li>אז זו נקודה "חשודה". ואכן שם \(f=\sqrt2\) — <span class="mx">המקסימום</span>.</li></ol></div>
+<div class="box rule"><b>משפט (כופלי לגרנז׳)</b>יהיו \(f,g\) גזירות ברציפות בקבוצה פתוחה \(D\subseteq\mathbb R^n\). נסמן ב-S את <span class="gg">משטח הרמה</span> \(S=\{x\in D\mid g(x)=c\}\).<br>
+נניח ש-\(P\in S\) היא נקודת קיצון מקומי של f <b>על S</b>. אז אחד מהשניים:
+<ol><li><span class="gg">\(\vec\nabla g(P)=\vec0\)</span>, או</li>
+<li>קיים סקלר <span class="lm">λ</span> כך ש-<span class="gr2">\(\vec\nabla f(P)\)</span>\(=\)<span class="lm">\(\lambda\)</span><span class="gg">\(\vec\nabla g(P)\)</span>.</li></ol>
+הסקלר λ נקרא <span class="lm">כופל לגרנז׳</span>.</div>
+<div class="box note"><b>מילים ומושגים</b><ul>
+<li><b>משטח רמה של g:</b> כל הנקודות שבהן g שווה לאותו מספר c. ב-2 משתנים זה קו (למשל מעגל), ב-3 משתנים זה משטח (למשל ספרה).</li>
+<li><b>קיצון מקומי על S:</b> משווים רק לנקודות של S שקרובות ל-P. נקודות מחוץ ל-S לא משנות.</li>
+<li><b>למה המשפט לא אומר "מקסימום"?</b> הוא רק נותן רשימת <b>חשודות</b>. אחר כך בודקים את f בכל אחת.</li></ul></div>
+<div class="box"><b>אנלוגיה</b>הולכים על שביל (S) על צלע הר (f). בנקודה הגבוהה ביותר בשביל, השביל "משיק" לקו גובה של ההר. שם כיוון העלייה של ההר (<span class="gr2">∇f</span>) ניצב לשביל — בדיוק כמו <span class="gg">∇g</span>.</div>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 8</span>
+<h2>ההוכחה (עבור 3 משתנים)</h2>
+<div class="pages">עמוד 1</div>
+<p>הרעיון: על S אפשר לבטא את z כפונקציה של x ו-y. ואז הבעיה הופכת לבעיה <b>בלי אילוץ</b> בשני משתנים, ושם יודעים: הגרדיאנט מתאפס (פרמה).</p>
+<ol class="map" id="map2"><li>אם ∇g(P)=0 — סיימנו</li><li>פונקציה סתומה z=φ(x,y)</li><li>h=f(x,y,φ) ופרמה</li><li>מציבים את φ_x, φ_y</li><li>מוציאים λ</li></ol>
+<div class="sim" id="sim2"></div>
+<div class="box note"><b>למה מותר להניח \(g_z(P)\neq0\)?</b> אם \(\vec\nabla g(P)\neq\vec0\), לפחות נגזרת חלקית אחת לא אפס. קוראים לה "z" (משנים שמות משתנים). זה התנאי של משפט הפונקציות הסתומות (הרצאה 20).</div>
+<div class="box mine"><b>בדיקה עם מספרים (שלי)</b> ספרה \(g=x^2+y^2+z^2=3\), נקודה \(P=(1,1,1)\), \(f=x+y+z\).
+<ol><li>\(g_x=g_y=g_z=2\) ⇐ \(\varphi_x=-\frac{2}{2}=-1\), \(\varphi_y=-1\).</li>
+<li>\(h_x=f_x+f_z\varphi_x=1+1\cdot(-1)=0\) ✓ (P היא מקסימום של f על הספרה).</li>
+<li><span class="lm">\(\lambda=\frac{f_z}{g_z}=\frac12\)</span>, ואכן \((1,1,1)=\frac12(2,2,2)\) ✓.</li></ol></div>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 8</span>
+<h2>דוגמה: ערך מקסימלי ומינימלי של xy על אליפסה</h2>
+<div class="pages">עמוד 2</div>
+<p>מצאו ערך מקסימלי וערך מינימלי של \(f(x,y)=xy\) על האליפסה <span class="gg">\(\frac{x^2}8+\frac{y^2}2=1\)</span>.</p>
+<ol class="map" id="map3"><li>בודקים ∇g=0 על האליפסה</li><li>כותבים ∇f=λ∇g</li><li>פותרים את המערכת</li><li>רשימת חשודות</li><li>ויירשטראס + השוואה</li></ol>
+<div class="sim" id="sim3"></div>
+<div class="box note"><b>כל המקרים שבודקים (שלא נשכח אף אחד)</b><ul>
+<li>מקרה 1: <span class="gg">∇g=0</span> — רק ב-(0,0), שלא על האליפסה ⇐ אין חשודות.</li>
+<li>מקרה 2: <span class="gr2">∇f</span>=<span class="lm">λ</span><span class="gg">∇g</span> — חילקנו ב-y. המקרה y=0: אז מ-\(x=\lambda y\) גם x=0, ו-(0,0) לא על האליפסה. אז לא הפסדנו פתרון.</li></ul></div>
+<div class="box rule"><b>למה בטוח שיש מקסימום ומינימום?</b>f רציפה, והאליפסה <b>קומפקטית</b> (סגורה וחסומה). לפי <b>ויירשטראס</b> יש ערך מקסימלי ומינימלי. לגרנז׳ מבטיח שהם מתקבלים באחת מ-4 החשודות. משווים ערכים.</div>
+<div class="tool"><h4>המחשה: נקודה על האליפסה, <span class="gr2">∇f</span> ו-<span class="gg">∇g</span></h4>
+<div class="ctrl"><label>זווית = <input type="range" id="t3a" min="0" max="360" step="1" value="10"><b id="t3av"></b></label></div>
+<svg class="pl" id="t3svg" viewBox="-160 -110 320 220" width="320" height="220"></svg>
+<div class="out" id="t3out"></div>
+</div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 8</span>
+<h2>אינטגרל כפול במלבן</h2>
+<div class="pages">עמוד 3</div>
+<p><b>הבעיה:</b> בחדו״א 1 האינטגרל של f(x) הוא שטח מתחת לגרף. עכשיו f(x,y) היא "משטח" מעל מלבן D. רוצים את <b>הנפח</b> מתחת למשטח.</p>
+<div class="box mine"><b>קודם עם מספרים (שלי)</b> \(f=x+y\) על \(D=[0,2]\times[0,2]\), חלוקה ל-2×2 ריבועים של 1×1:
+<ol><li>4 ריבועים, בכל אחד \(\Delta x_i\Delta y_j=1\).</li>
+<li>בוחרים מרכז בכל ריבוע: (0.5,0.5), (1.5,0.5), (0.5,1.5), (1.5,1.5).</li>
+<li>ערכי f: 1, 2, 2, 3.</li>
+<li><span class="rs">סכום רימן</span> \(=1\cdot1+2\cdot1+2\cdot1+3\cdot1=8\).</li>
+<li>הנפח האמיתי הוא גם 8 (כאן במקרה מדויק, כי f לינארית).</li></ol></div>
+<div class="box rule"><b>הגדרות</b>
+<ul><li><span class="rs">חלוקה P</span>: מחלקים את \([a,b]\) ל-n קטעים, \(a=x_0<x_1<\dots<x_n=b\), ואת \([c,d]\) ל-m קטעים, \(c=y_0<\dots<y_m=d\). מקבלים \(n\cdot m\) תתי-מלבנים \(\Delta_{ij}=[x_{i-1},x_i]\times[y_{j-1},y_j]\).</li>
+<li>\(\Delta x_i=x_i-x_{i-1}\), \(\Delta y_j=y_j-y_{j-1}\). בכל \(\Delta_{ij}\) בוחרים נקודה \(p_{ij}\) שרירותית.</li>
+<li><span class="rs">סכום רימן</span>: \(S(P,p_{ij})=\sum_{i=1}^n\sum_{j=1}^m f(p_{ij})\,\Delta x_i\,\Delta y_j\).</li>
+<li><span class="rs">פרמטר החלוקה</span>: \(\Delta(P)=\max\{\Delta x_i,\Delta y_j\}\) — הצלע הארוכה ביותר.</li></ul></div>
+<div class="box rule"><b>הגדרה: f אינטגרבילית במלבן</b>f חסומה ב-D. f אינטגרבילית אם קיים \(I\in\mathbb R\) כך שלכל \(\varepsilon>0\) קיים \(\delta>0\): לכל חלוקה עם \(\Delta(P)<\delta\) <b>ולכל בחירה</b> של נקודות, \(|S(P,p_{ij})-I|<\varepsilon\).<br>
+אז I הוא <b>האינטגרל הכפול</b>: \(\iint_D f(x,y)\,dx\,dy=I\).</div>
+<div class="box note"><b>במילים פשוטות</b>כשהרשת עדינה מספיק, כל סכום רימן — לא משנה איזו נקודה בחרנו בכל תא — קרוב ל-I כמה שרוצים. זה בדיוק כמו בחדו״א 1, רק עם תאים במקום קטעים.</div>
+<div class="tool"><h4>סכום רימן של \(x^2+y^2\) על \([0,1]^2\)</h4>
+<div class="ctrl"><label>n = <input type="range" id="t4n" min="1" max="30" step="1" value="4"><b id="t4nv"></b></label>
+<label>נקודה בכל תא: <select id="t4p"><option value="0">פינה שמאלית-תחתונה</option><option value="0.5" selected>מרכז</option><option value="1">פינה ימנית-עליונה</option></select></label></div>
+<canvas class="pl" id="t4canvas" width="240" height="240"></canvas>
+<div class="out" id="t4out"></div>
+</div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 8</span>
+<h2>משפט פוביני</h2>
+<div class="pages">עמוד 3, למטה</div>
+<p><b>הבעיה:</b> לחשב לפי ההגדרה (גבול של סכומים) זה קשה. פוביני אומר: מחשבים <b>שני אינטגרלים רגילים</b>, אחד אחרי השני.</p>
+<div class="box mine"><b>קודם עם מספרים (שלי)</b> \(\iint_{[0,2]\times[0,1]}xy\,dx\,dy\):
+<ol><li>פנימי (y משתנה, x קבוע): \(\int_0^1xy\,dy=x\cdot\frac12\).</li>
+<li>חיצוני: \(\int_0^2\frac x2\,dx=\frac{4}{4}=1\).</li>
+<li>בסדר השני: \(\int_0^2xy\,dx=2y\), ואז \(\int_0^12y\,dy=1\). אותה תוצאה ✓</li></ol></div>
+<div class="box rule"><b>משפט פוביני</b>אם f אינטגרבילית במלבן \([a,b]\times[c,d]\) והאינטגרלים החוזרים קיימים, אז
+\[\iint_Df\,dx\,dy=\int_a^b\Big(\int_c^df(x,y)\,dy\Big)dx=\int_c^d\Big(\int_a^bf(x,y)\,dx\Big)dy\]
+אם f <b>רציפה</b> — האינטגרלים החוזרים קיימים בוודאות.</div>
+<div class="box note"><b>מילים ומושגים</b><ul><li><b>אינטגרל חוזר:</b> אינטגרל בתוך אינטגרל. בפנימי, המשתנה השני הוא "קבוע".</li>
+<li><b>למה זה נפח?</b> הפנימי \(\int_c^df(x,y)dy\) הוא שטח של "פרוסה" בגובה x קבוע. מחברים (אינטגרל) את כל הפרוסות לאורך x.</li></ul></div>
+<ol class="map" id="map5"><li>פנימי לפי y</li><li>מציבים גבולות</li><li>חיצוני לפי x</li><li>מציבים גבולות</li></ol>
+<div class="sim" id="sim5"></div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 8</span>
+<h2>אינטגרל כפול מעל תחום בעל שטח</h2>
+<div class="pages">עמוד 4, למעלה</div>
+<p><b>הבעיה:</b> עד עכשיו רק מלבנים. מה עם עיגול או צורה עקומה? הטריק: שמים את D בתוך מלבן, ושמים 0 מחוץ ל-D.</p>
+<div class="box mine"><b>קודם עם מספרים (שלי)</b> \(D\) = המשולש \(0\le y\le x\le1\), בתוך המלבן \([0,1]^2\).
+<ol><li>\(\chi_D(0.8,0.3)=1\) (כי \(0.3\le0.8\)) ; \(\chi_D(0.2,0.7)=0\).</li>
+<li>האינטגרל של \(\chi_D\) על המלבן = "סופרים" רק את המשולש.</li>
+<li>\(\int_0^1\int_0^x1\,dy\,dx=\int_0^1x\,dx=\frac12\) = השטח של המשולש ✓</li></ol></div>
+<div class="box rule"><b>הגדרה: תחום בעל שטח</b>D חסום, בתוך מלבן. <span class="ar">הפונקציה האופיינית</span>:
+\[\chi_D(x,y)=\begin{cases}1,&(x,y)\in D\\0,&(x,y)\notin D\end{cases}\]
+D <b>בעל שטח</b> אם \(\chi_D\) אינטגרבילית במלבן. אז <span class="ar">\(S(D)=\iint\chi_D\)</span>. אם התוצאה 0 — D בעל שטח אפס.</div>
+<div class="box note"><b>הערות מההרצאה</b><ul>
+<li>תחום חסום הוא בעל שטח ⇔ <b>השפה</b> שלו היא בעלת שטח אפס.</li>
+<li>כל עקום חלק למקוטעין הוא בעל שטח אפס. (חלק למקוטעין = איחוד סופי של עקומים חלקים, כמו שפה של ריבוע: 4 קטעים.)</li>
+<li>כל התחומים בקורס יהיו בעלי שטח.</li></ul></div>
+<div class="box rule"><b>הגדרה: אינטגרל על D</b>f חסומה ב-D בעל שטח. מגדירים \(F=f\) ב-D ו-\(F=0\) מחוץ ל-D. f אינטגרבילית ב-D אם F אינטגרבילית במלבן, ואז
+\[\iint_Df\,dx\,dy=\iint_{[a,b]\times[c,d]}F\,dx\,dy\]</div>
+<div class="tool"><h4>המחשה: למה השפה צריכה שטח אפס — עיגול ברדיוס 1 ברשת</h4>
+<div class="ctrl"><label>n = <input type="range" id="t6n" min="2" max="60" step="1" value="8"><b id="t6nv"></b></label></div>
+<canvas class="pl" id="t6canvas" width="240" height="240"></canvas>
+<div class="out" id="t6out"></div>
+</div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 8</span>
+<h2>תכונות האינטגרל הכפול</h2>
+<div class="pages">עמוד 4, למטה</div>
+<p>f ו-g אינטגרביליות מעל תחום חסום D בעל שטח. בדיוק כמו בחדו״א 1:</p>
+<div class="tw"><table>
+<tr><th>תכונה</th><th>נוסחה</th><th>דוגמה עם מספרים (שלי)</th></tr>
+<tr><td>1. לינאריות</td><td>\(\iint(\alpha f+\beta g)=\alpha\iint f+\beta\iint g\)</td><td>\(\iint_{[0,1]^2}(2x^2+3y^2)=2\cdot\frac13+3\cdot\frac13=\frac53\)</td></tr>
+<tr><td>2. מונוטוניות</td><td>\(f\le g\) ⇐ \(\iint f\le\iint g\)</td><td>\(xy\le x\) על \([0,1]^2\): \(\frac14\le\frac12\)</td></tr>
+<tr><td>3. ערך מוחלט</td><td>\(|\iint f|\le\iint|f|\)</td><td>\(f=x-\frac12\) על \([0,1]^2\): \(0\le\frac14\)</td></tr>
+<tr><td>4. חסמים</td><td>\(m\le f\le M\) ⇐ \(m\,S(D)\le\iint f\le M\,S(D)\)</td><td>\(x^2+y^2\) על \([0,1]^2\): \(0\le\frac23\le2\)</td></tr>
+<tr><td>5. אדיטיביות</td><td>\(\iint_D=\iint_{D_1}+\iint_{D_2}\)</td><td>אם \(D=D_1\cup D_2\) ו-\(D_1\cap D_2\) בעל שטח אפס</td></tr>
+</table></div>
+<div class="box note"><b>למה בתכונה 5 החיתוך צריך שטח אפס?</b> אחרת סופרים את החלק המשותף פעמיים. למשל שני חצאי ריבוע שנוגעים בקו — הקו הוא בעל שטח אפס, אז זה בסדר.</div>
+<div class="box warn"><b>הערות שלי על הסיכום</b><ul>
+<li>בתחילת עמוד 3 כתוב "f חסומה <b>ורציפה</b> במלבן". בהגדרה עצמה מספיק ש-f <b>חסומה</b>. רציפות היא תנאי שמבטיח אינטגרביליות (ושהאינטגרלים החוזרים בפוביני קיימים).</li>
+<li>בהוכחה (עמוד 1) כדאי לזכור: אם \(\vec\nabla g(P)\neq\vec0\) מניחים <b>בלי הגבלת הכלליות</b> ש-\(g_z(P)\neq0\). בסיכום זה כתוב בקיצור "אחרת".</li></ul></div>
+<div class="quiz" data-sec="7"></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s8">
+<span class="secno">8 / 8</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>לגרנז׳</td><td>קיצון על \(g=c\) ⇐ \(\vec\nabla g=\vec0\) או \(\vec\nabla f=\lambda\vec\nabla g\)</td></tr>
+<tr><td>ההוכחה</td><td>\(z=\varphi(x,y)\), פרמה על \(h=f(x,y,\varphi)\), \(\lambda=f_z/g_z\)</td></tr>
+<tr><td>xy על האליפסה</td><td>מקס 2 ב-(2,1),(−2,−1); מין −2 ב-(2,−1),(−2,1)</td></tr>
+<tr><td>אינטגרל כפול</td><td>גבול סכומי רימן \(\sum f(p_{ij})\Delta x_i\Delta y_j\) כש-\(\Delta(P)\to0\)</td></tr>
+<tr><td>פוביני</td><td>אינטגרל חוזר, בכל סדר; \(\iint_{[0,1]^2}(x^2+y^2)=\frac23\)</td></tr>
+<tr><td>תחום בעל שטח</td><td>\(\chi_D\) אינטגרבילית ⇔ שפה בעלת שטח אפס</td></tr>
+<tr><td>תכונות</td><td>לינאריות, מונוטוניות, ערך מוחלט, \(mS\le\iint f\le MS\), אדיטיביות</td></tr>
+</table></div>
+<div class="quiz" data-sec="8"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+/* ---------- theme ---------- */
+(function(){let t=null;try{t=localStorage.getItem('l23-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('l23-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- bidi ---------- */
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−\-][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+/* ---------- tools ---------- */
+function draw3(){const a=+t3a.value*Math.PI/180,svg=t3svg;svg.innerHTML='';t3av.textContent=t3a.value+'°';const k=40;
+ S('line',{x1:-155,y1:0,x2:155,y2:0,stroke:css('--muted'),'stroke-width':1},svg);S('line',{x1:0,y1:-105,x2:0,y2:105,stroke:css('--muted'),'stroke-width':1},svg);
+ for(const c of [-2,-1,1,2]){let d='';for(const sgn of [1,-1]){let first=true;for(let x=0.3;x<=3.9;x+=0.05){const X=sgn*x,Y=c/X;if(Math.abs(Y)>2.6){first=true;continue;}d+=(first?'M':'L')+(X*k).toFixed(1)+' '+(-Y*k).toFixed(1)+' ';first=false;}}
+  S('path',{d,fill:'none',stroke:c>0?css('--c-mx'):css('--c-mn'),'stroke-opacity':Math.abs(c)==2?0.9:0.4,'stroke-width':1.5},svg);}
+ S('ellipse',{cx:0,cy:0,rx:2*Math.SQRT2*k,ry:Math.SQRT2*k,fill:'none',stroke:css('--c-gg'),'stroke-width':2.5},svg);
+ const x=2*Math.SQRT2*Math.cos(a),y=Math.SQRT2*Math.sin(a);const px=x*k,py=-y*k;
+ arrowHead(svg,px,py,px+y*18,py-x*18,css('--c-gr2'),3);arrowHead(svg,px,py,px+x/4*40,py-y*40,css('--c-gg'),3);S('circle',{cx:px,cy:py,r:5,fill:css('--c-x0')},svg);
+ const cross=y*y-x*x/4;const par=Math.abs(cross)<0.03;const fv=x*y;
+ t3out.innerHTML=`נקודה ${LT('('+f3(x)+', '+f3(y)+')')} · ${LT('f = xy = '+f3(fv))}<br><b class="gr2">${LT('∇f = (y, x) = ('+f3(y)+', '+f3(x)+')')}</b><br><b class="gg">${LT('∇g = (x/4, y) = ('+f3(x/4)+', '+f3(y)+')')}</b><br>`+(par?`<b class="ok">מקבילים!</b> <span class="lm">${LT('λ = '+f3(y/(x/4)))}</span> ⇐ ${fv>0?'<b class="mx">מקסימום: f = 2</b>':'<b class="mn">מינימום: f = −2</b>'} — קו הגובה ${LT('xy = '+(fv>0?'2':'−2'))} משיק לאליפסה.`:'לא מקבילים — אפשר לזוז על האליפסה ולשנות את f. (נסו 45°, 135°, 225°, 315°.)');fixBidi(t3out);}
+function draw4(){const n=+t4n.value,t=+t4p.value;t4nv.textContent=n;const cv=t4canvas,ctx=cv.getContext('2d'),W=cv.width,h=1/n;ctx.clearRect(0,0,W,W);
+ let sum=0;ctx.fillStyle=css('--c-rs');for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=(i+t)*h,y=(j+t)*h,v=x*x+y*y;sum+=v*h*h;ctx.globalAlpha=0.12+0.8*v/2;ctx.fillRect(i*W/n,W-(j+1)*W/n,W/n,W/n);}
+ ctx.globalAlpha=1;ctx.strokeStyle=css('--bg');ctx.lineWidth=n>15?0.5:1.5;for(let i=0;i<=n;i++){ctx.beginPath();ctx.moveTo(i*W/n,0);ctx.lineTo(i*W/n,W);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*W/n);ctx.lineTo(W,i*W/n);ctx.stroke();}
+ if(n<=12){ctx.fillStyle=css('--c-x0');for(let i=0;i<n;i++)for(let j=0;j<n;j++){ctx.beginPath();ctx.arc((i+t)*W/n,W-(j+t)*W/n,3,0,7);ctx.fill();}}
+ t4out.innerHTML=`${LT(n+' × '+n+' = '+n*n)} תאים · ${LT('Δ(P) = 1/'+n+' = '+f3(h))}<br><b class="rs">סכום רימן = ${LT(sum.toFixed(5))}</b><br>הערך המדויק ${LT('2/3 ≈ 0.66667')} · הפרש ${LT(Math.abs(sum-2/3).toFixed(5))}<br><span style="font-size:14px">כהה יותר = ערך f גדול יותר. הגדילו את n: כל בחירת נקודה מתקרבת ל-${LT('2/3')}.</span>`;fixBidi(t4out);}
+function draw6(){const n=+t6n.value;t6nv.textContent=n;const cv=t6canvas,ctx=cv.getContext('2d'),W=cv.width,h=2/n,c=W/n;ctx.clearRect(0,0,W,W);let inn=0,touch=0;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x0=-1+i*h,x1=x0+h,y0=-1+j*h,y1=y0+h;const far=Math.max(x0*x0,x1*x1)+Math.max(y0*y0,y1*y1);const nx=Math.max(x0,Math.min(0,x1)),ny=Math.max(y0,Math.min(0,y1));const near=nx*nx+ny*ny;
+  let col=null;if(far<=1){inn++;touch++;col=css('--c-ar');}else if(near<1){touch++;col=css('--c-bad');}
+  if(col){ctx.fillStyle=col;ctx.globalAlpha=0.75;ctx.fillRect(i*c,W-(j+1)*c,c,c);}}
+ ctx.globalAlpha=1;ctx.strokeStyle=css('--ink');ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,W/2,W/2,0,7);ctx.stroke();
+ const lo=inn*h*h,up=touch*h*h;
+ t6out.innerHTML=`<span class="ar">תאים בתוך העיגול: ${LT(inn)}</span> ⇐ חסם תחתון ${LT(lo.toFixed(4))}<br><span class="bad">תאים שנוגעים בשפה: ${LT(touch-inn)}</span> ⇐ השטח שלהם ${LT((up-lo).toFixed(4))}<br>חסם עליון ${LT(up.toFixed(4))} · השטח האמיתי ${LT('π ≈ 3.1416')}<br><span style="font-size:14px">כשמגדילים את n, השטח של תאי השפה הולך ל-0 — לשפה (מעגל, עקום חלק) יש שטח אפס, ולכן לעיגול יש שטח.</span>`;fixBidi(t6out);}
+/* ---------- sims ---------- */
+const SIMS={
+sim2:{title:'הוכחת משפט כופלי לגרנז׳ (f, g של 3 משתנים)',steps:[
+ {m:0,t:'אם \\(\\vec\\nabla g(P)=\\vec0\\) — זה מקרה 1 של המשפט, וסיימנו. אחרת \\(\\vec\\nabla g(P)\\neq\\vec0\\), ונניח (בלי הגבלת הכלליות) ש-\\(g_z(P)\\neq0\\).',s:'<span class="gg">\\(g_z(P)\\neq0\\)</span>'},
+ {m:1,t:'לפי משפט הפונקציות הסתומות ל-\\(g(x,y,z)=c\\): בסביבת \\(P=(x_0,y_0,z_0)\\) קיימת \\(z=\\varphi(x,y)\\) עם \\(g(x,y,\\varphi(x,y))=c\\).',s:'\\(\\varphi_x(x_0,y_0)=-\\dfrac{g_x(P)}{g_z(P)},\\quad\\varphi_y(x_0,y_0)=-\\dfrac{g_y(P)}{g_z(P)}\\)'},
+ {m:2,t:'P קיצון מקומי של f על S. הנקודות \\((x,y,\\varphi(x,y))\\) הן בדיוק נקודות S ליד P. לכן \\((x_0,y_0)\\) קיצון מקומי (בלי אילוץ!) של \\(h(x,y)=f(x,y,\\varphi(x,y))\\).',s:'\\(h(x,y)=f(x,y,\\varphi(x,y))\\)'},
+ {m:2,t:'פרמה: הנגזרות של h מתאפסות. כלל השרשרת (z תלוי ב-x דרך φ):',s:'\\(0=h_x=f_x(P)+f_z(P)\\,\\varphi_x,\\quad 0=h_y=f_y(P)+f_z(P)\\,\\varphi_y\\)'},
+ {m:3,t:'מציבים את \\(\\varphi_x,\\varphi_y\\) מהצעד השני ומעבירים אגף:',s:'\\(f_x(P)=\\dfrac{f_z(P)}{g_z(P)}\\,g_x(P),\\quad f_y(P)=\\dfrac{f_z(P)}{g_z(P)}\\,g_y(P)\\)'},
+ {m:4,t:'וגם \\(f_z=\\frac{f_z}{g_z}g_z\\) (טריוויאלי). כל שלושת הרכיבים עם אותו מספר — זה λ.',s:'<span class="ans"><span class="gr2">\\(\\vec\\nabla f(P)\\)</span>\\(=\\)<span class="lm">\\(\\dfrac{f_z(P)}{g_z(P)}\\)</span><span class="gg">\\(\\vec\\nabla g(P)\\)</span> ∎</span>'}]},
+sim3:{title:'קיצון של xy על האליפסה',steps:[
+ {m:0,t:'\\(g=\\frac{x^2}8+\\frac{y^2}2\\). \\(\\vec\\nabla g=(\\frac x4,y)=\\vec0\\) רק ב-(0,0). אבל \\(g(0,0)=0\\neq1\\) — לא על האליפסה.',s:'מקרה 1: אין נקודות חשודות'},
+ {m:1,t:'\\(\\vec\\nabla f=(y,x)\\). משווים רכיב-רכיב ל-\\(\\lambda\\vec\\nabla g\\), ומוסיפים את האילוץ.',s:'\\(\\begin{cases}y=\\frac{\\lambda x}4\\\\x=\\lambda y\\\\\\frac{x^2}8+\\frac{y^2}2=1\\end{cases}\\)'},
+ {m:2,t:'מציבים \\(x=\\lambda y\\) במשוואה הראשונה: \\(y=\\frac{\\lambda^2y}4\\). כאן \\(y\\neq0\\) (אחרת x=0), אז מחלקים ב-y.',s:'<span class="lm">\\(\\lambda^2=4\\ \\Rightarrow\\ \\lambda=\\pm2\\)</span> ⇐ \\(x=\\pm2y\\)'},
+ {m:2,t:'מציבים \\(x^2=4y^2\\) באליפסה: \\(\\frac{4y^2}8+\\frac{y^2}2=y^2=1\\).',s:'\\(y=\\pm1,\\ x=\\pm2\\)'},
+ {m:3,t:'כל צירופי הסימנים מקיימים \\(x=\\pm2y\\):',s:'\\((2,1),\\ (2,-1),\\ (-2,1),\\ (-2,-1)\\)'},
+ {m:4,t:'f רציפה והאליפסה קומפקטית ⇐ ויירשטראס: יש מקס ומין, והם בין 4 החשודות. מחשבים:',s:'<span class="ans"><span class="mx">\\(f(2,1)=f(-2,-1)=2\\) מקסימום</span>; <span class="mn">\\(f(2,-1)=f(-2,1)=-2\\) מינימום</span></span>'}]},
+sim5:{title:'פוביני: \\(\\iint_{[0,1]^2}(x^2+y^2)\\,dx\\,dy\\)',steps:[
+ {m:0,t:'פנימי לפי y. x הוא קבוע, אז \\(x^2\\) הוא "מספר": \\(\\int x^2dy=yx^2\\), \\(\\int y^2dy=\\frac{y^3}3\\).',s:'\\(\\int_0^1(x^2+y^2)\\,dy=\\Big[yx^2+\\frac{y^3}3\\Big]_0^1\\)'},
+ {m:1,t:'מציבים y=1 ופחות y=0 (שם הכול 0).',s:'\\(=x^2+\\frac13\\)'},
+ {m:2,t:'עכשיו אינטגרל רגיל לפי x.',s:'\\(\\int_0^1\\big(x^2+\\frac13\\big)dx=\\Big[\\frac{x^3}3+\\frac x3\\Big]_0^1\\)'},
+ {m:3,t:'מציבים x=1 פחות x=0.',s:'<span class="ans">\\(\\frac13+\\frac13=\\frac23\\)</span>'},
+ {m:3,t:'בדיקה: בכלי של סעיף 4 סכום רימן עם n גדול מתקרב ל-0.6667 ✓. בסדר ההפוך יוצא אותו דבר (הפונקציה סימטרית).',s:'הנפח מתחת לפרבולואיד, מעל ריבוע היחידה'}]}
+};
+const Q={"1":[{"q":"מה המשפט מבטיח על נקודת קיצון P של f על S?","o":["ש-\\(\\vec\\nabla f(P)=\\vec0\\) וגם \\(\\vec\\nabla g(P)=\\vec0\\) בכל מקרה","ש-\\(\\vec\\nabla g=\\vec0\\) או \\(\\vec\\nabla f=\\lambda\\vec\\nabla g\\)","ש-\\(\\vec\\nabla f(P)=\\lambda P\\) עם \\(\\lambda>0\\)","ש-\\(\\vec\\nabla f\\cdot\\vec\\nabla g=1\\) בנקודה P"],"a":1,"h":"שני מקרים.","e":"זו רשימת התנאים לנקודה חשודה."},
+{"q":"מה זה משטח רמה של g?","o":["הנקודות שבהן \\(\\vec\\nabla g=\\vec0\\)","הגרף של g במרחב","הנקודות שבהן \\(g=c\\)","הנקודות שבהן \\(g>c\\)"],"a":2,"h":"S = {x : g(x) = c}.","e":"ב-2 משתנים זה עקום, ב-3 — משטח."},
+{"q":"בדוגמה של f=x+y על המעגל, מה λ בנקודה \\((\\frac1{\\sqrt2},\\frac1{\\sqrt2})\\)?","o":["\\(\\sqrt2\\)","2","\\(\\frac12\\)","\\(\\frac1{\\sqrt2}\\)"],"a":3,"h":"\\((1,1)=\\lambda(\\sqrt2,\\sqrt2)\\).","e":"\\(\\lambda=1/\\sqrt2\\)."},
+{"q":"האם כל נקודה שמקיימת \\(\\vec\\nabla f=\\lambda\\vec\\nabla g\\) היא קיצון?","o":["לא, היא רק נקודה חשודה","כן, היא תמיד נקודת מקסימום","כן, היא תמיד נקודת מינימום","כן, אם λ שונה מאפס"],"a":0,"h":"המשפט הוא בכיוון אחד.","e":"בודקים את ערכי f בכל החשודות."}],
+"2":[{"q":"באיזה משפט משתמשים כדי לכתוב z=φ(x,y)?","o":["משפט ויירשטראס","משפט הפונקציות הסתומות","משפט שוורץ","משפט פוביני"],"a":1,"h":"הרצאה 20.","e":"הוא צריך \\(g_z(P)\\neq0\\)."},
+{"q":"למה מותר להניח \\(g_z(P)\\neq0\\)?","o":["כי בכל פונקציה של שלושה משתנים g תלויה ב-z","כי f גזירה ברציפות","כי \\(\\vec\\nabla g(P)\\neq\\vec0\\)","כי P היא נקודת מקסימום של f על S"],"a":2,"h":"מקרה 1 כבר טופל.","e":"משנים שמות משתנים כך שזה הרכיב z."},
+{"q":"מה λ שיוצא בהוכחה?","o":["\\(g_z(P)/f_z(P)\\)","\\(f_x(P)\\cdot g_x(P)\\)","\\(f_z(P)-g_z(P)\\)","\\(f_z(P)/g_z(P)\\)"],"a":3,"h":"צעד אחרון בסימולציה.","e":"\\(\\vec\\nabla f=\\frac{f_z}{g_z}\\vec\\nabla g\\)."},
+{"q":"למה \\(h_x(x_0,y_0)=0\\)?","o":["פרמה: \\((x_0,y_0)\\) קיצון של h","כי h קבועה בסביבה של הנקודה","כי \\(\\varphi_x=0\\) בכל נקודה שעל S","כי g שווה c על כל המשטח S"],"a":0,"h":"h היא f על S, בלי אילוץ.","e":"קיצון פנימי של פונקציה גזירה ⇐ גרדיאנט 0."}],
+"3":[{"q":"מה \\(\\vec\\nabla g\\) עבור \\(g=\\frac{x^2}8+\\frac{y^2}2\\)?","o":["\\((\\frac x8,\\frac y2)\\)","\\((\\frac x4,y)\\)","\\((x,y)\\)","\\((\\frac{x^2}4,y^2)\\)"],"a":1,"h":"גוזרים: \\(\\frac{2x}8\\), \\(\\frac{2y}2\\).","e":"\\((\\frac x4,y)\\)."},
+{"q":"מה ערכי λ בדוגמה?","o":["\\(\\lambda=\\pm\\frac12\\)","\\(\\lambda=\\pm4\\)","\\(\\lambda=\\pm1\\)","\\(\\lambda=\\pm2\\)"],"a":3,"h":"\\(y=\\frac{\\lambda^2y}4\\).","e":"\\(\\lambda^2=4\\)."},
+{"q":"מה הערך המקסימלי של xy על האליפסה?","o":["2","1","4","\\(2\\sqrt2\\)"],"a":0,"h":"ב-(2,1).","e":"\\(2\\cdot1=2\\)."},
+{"q":"למה בטוח שיש מקסימום על האליפסה?","o":["כי מצאנו λ שמקיים את המערכת","כי ∇g לא מתאפס על האליפסה","ויירשטראס: האליפסה קומפקטית","כי f חיובית ברביע הראשון"],"a":2,"h":"סגורה וחסומה.","e":"ויירשטראס מבטיח קיום; לגרנז׳ מוצא איפה."},
+{"q":"למה מותר לחלק ב-y במערכת?","o":["אם y=0 אז x=0 — לא על האליפסה","כי על האליפסה y תמיד חיובי","כי λ שונה מאפס בכל אחד מהפתרונות","כי x=2y בכל נקודה חשודה"],"a":0,"h":"\\(x=\\lambda y\\).","e":"לא מאבדים פתרונות."}],
+"4":[{"q":"מה \\(\\Delta(P)\\)?","o":["מספר התאים שיש בחלוקה","הצלע הארוכה ביותר בחלוקה","השטח של המלבן","סכום האורכים של כל הצלעות"],"a":1,"h":"\\(\\max\\{\\Delta x_i,\\Delta y_j\\}\\).","e":"פרמטר החלוקה."},
+{"q":"כמה תתי-מלבנים יש אם [a,b] מחולק ל-3 ו-[c,d] ל-4?","o":["7","4","3","12"],"a":3,"h":"n·m.","e":"\\(3\\cdot4=12\\)."},
+{"q":"מה הנפח מתחת ל-f=x+y מעל \\([0,2]^2\\)?","o":["4","6","8","16"],"a":2,"h":"סכום רימן עם מרכזים, בסעיף.","e":"8 (וגם פוביני נותן 8)."},
+{"q":"בהגדרת האינטגרביליות, הנקודות \\(p_{ij}\\):","o":["כל בחירה צריכה לעבוד","תמיד הפינה השמאלית","תמיד מרכז התא","רק הנקודה שבה f מקסימלית"],"a":0,"h":"\"לכל בחירה שרירותית\".","e":"הסכום קרוב ל-I לכל בחירה."}],
+"5":[{"q":"מה \\(\\int_0^1(x^2+y^2)\\,dy\\)?","o":["\\(x^2+\\frac13\\)","\\(\\frac{x^3}3+y^2\\)","\\(\\frac23\\)","\\(2x+\\frac13\\)"],"a":0,"h":"x קבוע.","e":"\\(x^2\\cdot1+\\frac13\\)."},
+{"q":"מה \\(\\iint_{[0,1]^2}(x^2+y^2)\\)?","o":["\\(\\frac13\\)","1","\\(\\frac23\\)","2"],"a":2,"h":"\\(\\frac13+\\frac13\\).","e":"\\(\\frac23\\)."},
+{"q":"מתי האינטגרלים החוזרים בטוח קיימים?","o":["תמיד, לכל f","כשהמלבן ריבוע","כש-f חיובית","כש-f רציפה"],"a":3,"h":"סוף המשפט.","e":"רציפה ⇐ החוזרים קיימים ושווים."},
+{"q":"מה \\(\\iint_{[0,2]\\times[0,1]}xy\\)?","o":["2","1","\\(\\frac12\\)","4"],"a":1,"h":"\\(\\int_0^2\\frac x2dx\\).","e":"\\(\\frac{2^2}{4}=1\\)."}],
+"6":[{"q":"מה \\(\\chi_D(x,y)\\) בנקודה מחוץ ל-D?","o":["1","לא מוגדר","0","השטח של D"],"a":2,"h":"פונקציה אופיינית.","e":"0 מחוץ, 1 בפנים."},
+{"q":"מתי תחום חסום הוא בעל שטח?","o":["כשהוא קמור","כשהשפה שלו בעלת שטח אפס","כשהוא עיגול או ריבוע","כשהוא סגור"],"a":1,"h":"הערה ראשונה.","e":"משפט מההרצאה."},
+{"q":"מה \\(\\iint\\chi_D\\) עבור המשולש \\(0\\le y\\le x\\le1\\)?","o":["1","\\(\\frac13\\)","2","\\(\\frac12\\)"],"a":3,"h":"\\(\\int_0^1x\\,dx\\).","e":"שטח המשולש."},
+{"q":"איך מגדירים \\(\\iint_Df\\) כש-D לא מלבן?","o":["שמים F=f ב-D, אפס בחוץ","מחלקים את האינטגרל בשטח של D","מחשבים רק על השפה של D","מגדירים רק כש-f קבועה ב-D"],"a":0,"h":"מרחיבים באפס.","e":"\\(\\iint_Df=\\iint_{\\text{מלבן}}F\\)."}],
+"7":[{"q":"אם \\(1\\le f\\le3\\) על D עם שטח 2, אז \\(\\iint_Df\\) בין:","o":["1 ל-3","2 ל-6","0 ל-2","3 ל-6"],"a":1,"h":"\\(mS(D)\\le\\iint f\\le MS(D)\\).","e":"\\(1\\cdot2\\) ו-\\(3\\cdot2\\)."},
+{"q":"מה \\(\\iint_{[0,1]^2}(2x^2+3y^2)\\)?","o":["\\(\\frac56\\)","5","\\(\\frac23\\)","\\(\\frac53\\)"],"a":3,"h":"לינאריות: \\(\\iint x^2=\\frac13\\).","e":"\\(\\frac23+1=\\frac53\\)."},
+{"q":"באדיטיביות, מה צריך לקיים \\(D_1\\cap D_2\\)?","o":["שיהיה ריק תמיד","שיהיה מלבן","שיהיה בעל שטח אפס","שיהיה שווה ל-D"],"a":2,"h":"אחרת סופרים פעמיים.","e":"למשל קו משותף — בסדר."},
+{"q":"מה \\(\\iint_{[0,1]^2}|x-\\frac12|\\)?","o":["\\(\\frac14\\)","0","\\(\\frac12\\)","1"],"a":0,"h":"שני משולשים קטנים.","e":"\\(2\\cdot\\frac12\\cdot\\frac12\\cdot\\frac12=\\frac14\\)."}],
+"8":[{"q":"מה הערך המינימלי של xy על \\(\\frac{x^2}8+\\frac{y^2}2=1\\)?","o":["0","−1","−4","−2"],"a":3,"h":"ב-(2,−1).","e":"\\(-2\\)."},
+{"q":"בפוביני על מלבן, סדר האינטגרציה:","o":["חייב להיות קודם x","לא משנה את התוצאה","חייב להיות קודם y","משנה את הסימן"],"a":1,"h":"שני האינטגרלים החוזרים שווים.","e":"בתנאי שהם קיימים."},
+{"q":"מה המקרה הראשון בלגרנז׳ שבודקים תמיד?","o":["\\(\\vec\\nabla g=\\vec0\\) על האילוץ","\\(\\vec\\nabla f=\\vec0\\) בכל המרחב","\\(\\lambda=0\\) בלבד","f שלילית על S"],"a":0,"h":"לפני \\(\\vec\\nabla f=\\lambda\\vec\\nabla g\\).","e":"באליפסה — אין כאלה."},
+{"q":"סכום רימן כפול הוא:","o":["\\(\\sum f(x_i)\\Delta x_i\\)","\\(\\max f\\cdot S(D)\\)","\\(\\sum f(p_{ij})\\Delta x_i\\Delta y_j\\)","\\(\\sum\\sum f(x_i)\\,\\Delta x_i\\,\\Delta y_j\\)"],"a":2,"h":"ערך כפול שטח התא.","e":"מתקרב לנפח."}]
+};
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ typeset(box.querySelector('.head'));show();}
+const KEY='l23-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){done++;if(saved[k].f)first++;}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ if(done===total)document.getElementById('endmsg').textContent=`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`;else document.getElementById('endmsg').textContent='';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=(i,first)=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);if(s.ok)upd();else{let d=0;}};
+  div.append(el);});
+ typeset(div);}
+function upd2(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ document.getElementById('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+upd=upd2;
+document.getElementById('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+function redrawAll(){draw3();draw4();draw6();}
+t3a.oninput=draw3;t4n.oninput=draw4;t4p.onchange=draw4;t6n.oninput=draw6;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();['sim2','sim3','sim5'].forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>
+
+</body></html>

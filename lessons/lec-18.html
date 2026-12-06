@@ -1,0 +1,461 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — הרצאה 18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+
+:root{--c-hh:#b7791f;--c-mt:#4c51bf;--c-pl2:#6b7f1a;--c-gr2:#1e3a8a;--c-ja:#475569}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-hh:#f6c453;--c-mt:#a5b0ff;--c-pl2:#b5c94a;--c-gr2:#93b4ff;--c-ja:#a5b4c8}}
+:root[data-theme="dark"]{--c-hh:#f6c453;--c-mt:#a5b0ff;--c-pl2:#b5c94a;--c-gr2:#93b4ff;--c-ja:#a5b4c8}
+.dx{color:var(--x);font-weight:700}.dy{color:var(--y);font-weight:700}.hh{color:var(--c-hh);font-weight:700}.mt{color:var(--c-mt);font-weight:700}.pl2{color:var(--c-pl2);font-weight:700}.gr2{color:var(--c-gr2);font-weight:700}.ja{color:var(--c-ja);font-weight:700}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — הרצאה 18</h1>
+<div class="pages">לנדסמן, 24/12/25 · סיכום בכתב יד, 3 עמודים · גזירות בנקודה חשודה, קירוב לינארי, גרדיאנט, מטריצת הנגזרות, יעקוביאן, כלל השרשרת</div>
+<div class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</div>
+
+<div class="legend">
+ <span class="dx">∂f/∂x</span><span class="dy">∂f/∂y</span><span class="gr2">גרדיאנט ∇f</span><span class="mt">מטריצה D_F</span><span class="ja">יעקוביאן / שטח</span><span class="pl2">קירוב L</span><span class="bad">שגיאה</span><span class="pa">מסלול (x(t),y(t))</span><span class="tt">t</span><span class="ok">מתקיים</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · גזירות בנקודה חשודה</a></li>
+ <li><a href="#s2">2 · קירוב לינארי</a></li>
+ <li><a href="#s3">3 · אלמנטריות גזירות + מוסכמה</a></li>
+ <li><a href="#s4">4 · הגרדיאנט</a></li>
+ <li><a href="#s5">5 · מטריצת הנגזרות</a></li>
+ <li><a href="#s6">6 · היעקוביאן</a></li>
+ <li><a href="#s7">7 · כלל השרשרת (למסלולים)</a></li>
+ <li><a href="#s8">8 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 8</span>
+<h2>דוגמה: גזירות בנקודה "חשודה"</h2>
+<div class="pages">עמוד 1, למעלה</div>
+<p>\[f(x,y)=\begin{cases}e^{-\frac1{x^2+y^2}}, & (x,y)\neq(0,0)\\ 0, & (x,y)=(0,0)\end{cases}\]</p>
+<div class="box rule"><b>השיטה (הערה במחברת)</b>
+<ul><li>בנקודות "רגילות" (כאן \((x,y)\neq(0,0)\)): f אלמנטרית, והחלקיות שלה אלמנטריות ⇐ רציפות ⇐ גזירה (משפט מהרצאה 17).</li>
+<li>בנקודה "חשודה" (כאן הראשית, שבה הנוסחה משתנה): בודקים <b>לפי ההגדרה</b>.</li></ul></div>
+<ol class="map" id="map1"><li>חלקיות בנקודה</li><li>כותבים l</li><li>הגבול מההגדרה</li><li>פולריות</li><li>מסקנה</li></ol>
+<div class="sim" id="sim1"></div>
+<div class="tool"><h4>המחשה: כמה מהר \(e^{-1/r^2}\) נעלמת</h4>
+<div class="ctrl"><label>r = <input type="range" id="t1r" min="0.1" max="1.5" step="0.01" value="0.5"><b id="t1rv"></b></label></div>
+<svg class="pl" id="t1svg" viewBox="0 0 320 200" width="320" height="200"></svg>
+<div class="out" id="t1out"></div>
+</div>
+<div class="box warn"><b>הערה שלי</b> בשבר במחברת כתוב \(f(0+h,0+h)\) — צריך \(f(0+h,0+k)\) (שני רכיבים שונים, כמו במכנה \(\sqrt{h^2+k^2}\)).</div>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 8</span>
+<h2>קירוב לינארי</h2>
+<div class="pages">עמוד 1</div>
+<p>אם f גזירה ב-\((x_0,y_0)\), אז ליד הנקודה \(f\approx L\), כאשר <span class="pl2">L</span> הוא המישור המשיק:</p>
+<p>\[L(x,y)=f(x_0,y_0)+\tfrac{\partial f}{\partial x}(x_0,y_0)(x-x_0)+\tfrac{\partial f}{\partial y}(x_0,y_0)(y-y_0)\]</p>
+<div class="box note"><b>sinh ו-cosh</b> (מופיעים בדוגמה): \(\sinh x=\frac{e^x-e^{-x}}2\), \(\cosh x=\frac{e^x+e^{-x}}2\). הנגזרות: \((\sinh x)'=\cosh x\), \((\cosh x)'=\sinh x\). ו-\(\cosh0=\frac{1+1}2=1\), \(\sinh0=0\).</div>
+<h3>הדוגמה: קירוב של \(f(0.1,\,0.9)\) עבור \(f=y+\sin(xy)+\sinh(x)\) סביב (0,1)</h3>
+<ol class="map" id="map2"><li>f בנקודה</li><li>∂f/∂x</li><li>∂f/∂y</li><li>בונים L</li><li>מציבים ומשווים</li></ol>
+<div class="sim" id="sim2"></div>
+<div class="tool"><h4>המחשה: f מול הקירוב L — מתרחקים מ-(0,1)</h4>
+<div class="ctrl"><label>x = <input type="range" id="t2x" min="-0.5" max="0.5" step="0.01" value="0.1"><b id="t2xv"></b></label><label>y = <input type="range" id="t2y" min="0.5" max="1.5" step="0.01" value="0.9"><b id="t2yv"></b></label></div>
+<div class="out" id="t2out"></div>
+</div>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 8</span>
+<h2>מסקנה: פונקציות אלמנטריות גזירות + מוסכמה</h2>
+<div class="pages">עמוד 1, למטה</div>
+<div class="box rule"><b>מסקנה</b>כל הפונקציות האלמנטריות גזירות בתחום ההגדרה שלהן. (הנגזרות החלקיות שלהן אלמנטריות ⇐ רציפות ⇐ גזירה.)</div>
+<div class="box note"><b>מוסכמה בקורס</b> עבור \(x^\alpha\) עם \(\alpha\notin\mathbb N\), תחום ההגדרה הטבעי הוא \(x>0\). למשל \(\sqrt x=x^{1/2}\) — רק \(x>0\) (בלי 0).
+<ul><li>למה? ב-0 ל-\(\sqrt x\) אין נגזרת (השיפוע אינסופי). אחרי שמוציאים את 0 מהתחום, המסקנה למעלה נכונה.</li>
+<li>לכן \(|x|\) <b>לא</b> נחשבת אלמנטרית בקורס (היא לא גזירה ב-0, אבל מוגדרת שם).</li></ul></div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 8</span>
+<h2>הגרדיאנט</h2>
+<div class="pages">עמוד 2, למעלה</div>
+<div class="box rule"><b>הגדרה</b>ה<span class="gr2">גרדיאנט</span> של \(f:\mathbb R^n\to\mathbb R\) הוא הווקטור של כל הנגזרות החלקיות:
+\[\vec\nabla f=\Big(\tfrac{\partial f}{\partial x_1},\tfrac{\partial f}{\partial x_2},\dots,\tfrac{\partial f}{\partial x_n}\Big)\]</div>
+<p>בעזרתו הנגזרת של f היא פשוט מכפלה סקלרית: \(l_A(H)=\vec H\cdot\vec\nabla f(A)\). ולכן: f גזירה ב-A ⇔ \(\displaystyle\lim_{\vec H\to\vec0}\frac{f(A+H)-f(A)-\vec H\cdot\vec\nabla f(A)}{\|\vec H\|}=0\).</p>
+<div class="box mine"><b>הדוגמה מההרצאה + מספרים (שלי)</b>
+<p>\(f(x,y,z)=z\sin(x^2y)\).</p>
+<ol>
+<li>לפי x (y,z קבועים): \(z\cos(x^2y)\cdot2xy\).</li>
+<li>לפי y: \(z\cos(x^2y)\cdot x^2\).</li>
+<li>לפי z: \(\sin(x^2y)\) (z מופיע ליניארית).</li>
+<li>⇐ \(\vec\nabla f=\big(2xyz\cos(x^2y),\ x^2z\cos(x^2y),\ \sin(x^2y)\big)\).</li>
+<li>בנקודה \((1,0,5)\): \(x^2y=0\), \(\cos0=1\), \(\sin0=0\) ⇐ \(\vec\nabla f(1,0,5)=(0,\ 5,\ 0)\).</li>
+</ol></div>
+<div class="tool"><h4>מחשבון גרדיאנט (נבדק במנות הפרשים)</h4>
+<div class="ctrl"><label>x = <input type="range" id="t4x" min="-2" max="2" step="0.1" value="1"><b id="t4xv"></b></label><label>y = <input type="range" id="t4y" min="-2" max="2" step="0.1" value="0"><b id="t4yv"></b></label><label>z = <input type="range" id="t4z" min="-5" max="5" step="0.5" value="5"><b id="t4zv"></b></label></div>
+<div class="out" id="t4out"></div>
+</div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 8</span>
+<h2>מטריצת הנגזרות (פונקציות \(\mathbb R^n\to\mathbb R^m\))</h2>
+<div class="pages">עמוד 2</div>
+<div class="box rule"><b>הגדרה</b>\(F=(f_1,\dots,f_m):\mathbb R^n\to\mathbb R^m\) <b>גזירה</b> ב-A אם קיימת לינארית \(L_A:\mathbb R^n\to\mathbb R^m\) כך ש-\(\displaystyle\lim_{\vec H\to\vec0}\frac{F(A+H)-F(A)-L_A(H)}{\|\vec H\|}=\vec0\). במקרה זה \(L_A(H)=D_F(A)\cdot H\), כאשר <span class="mt">מטריצת הנגזרות</span> היא
+\[D_F(A)=\begin{pmatrix}\vec\nabla f_1(A)\\ \vdots\\ \vec\nabla f_m(A)\end{pmatrix}=\begin{pmatrix}(f_1)_{x_1}(A)&\cdots&(f_1)_{x_n}(A)\\ \vdots&&\vdots\\ (f_m)_{x_1}(A)&\cdots&(f_m)_{x_n}(A)\end{pmatrix}\]</div>
+<div class="box note"><b>איך זוכרים?</b> <b>שורה</b> = רכיב אחד של F (\(f_i\)). <b>עמודה</b> = משתנה אחד (\(x_j\)). לכן הגודל \(m\times n\) (כמה יוצאים × כמה נכנסים). כש-m=1 זה פשוט הגרדיאנט (שורה אחת).</div>
+<div class="sim" id="sim5"></div>
+<div class="tool"><h4>המחשה: \(F(A+H)\approx F(A)+D_F(A)\cdot H\) עבור \(F=(x^2+y^2,\ x,\ -y^3)\)</h4>
+<div class="ctrl"><label>h₁ = <input type="range" id="t5h" min="-0.3" max="0.3" step="0.01" value="0.1"><b id="t5hv" class="hh"></b></label><label>h₂ = <input type="range" id="t5k" min="-0.3" max="0.3" step="0.01" value="0.05"><b id="t5kv" class="hh"></b></label></div>
+<div class="out" id="t5out"></div>
+</div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 8</span>
+<h2>היעקוביאן</h2>
+<div class="pages">עמוד 2, למטה</div>
+<div class="box rule"><b>הגדרה</b>כש-\(n=m\), מטריצת הנגזרות ריבועית. הדטרמיננטה שלה נקראת <span class="ja">היעקוביאן</span> של F ב-A: \(J_F(A)=\det\big(D_F(A)\big)\).</div>
+<div class="box mine"><b>מה זה אומר? (מהמחברת + מספרים)</b>
+<ol>
+<li><b>במשתנה אחד:</b> \(f'(a)\) הוא "פקטור מתיחה": קטע קטן באורך dx סביב a הופך לקטע באורך \(\approx|f'(a)|\,dx\). למשל \(f=x^2\) ב-a=3: קטע באורך 0.01 הופך לקטע באורך \(\approx0.06\).</li>
+<li><b>בכמה משתנים:</b> \(|J_F(A)|\) הוא פקטור המתיחה של <b>שטח</b> (או נפח). אם \(B_r(A)\) כדור קטן ו-\(C_r(A)\) התמונה שלו:</li>
+</ol>
+\[\frac{\mathrm{Vol}(C_r(A))}{\mathrm{Vol}(B_r(A))}\xrightarrow{r\to0}|J_F(A)|\]</div>
+<div class="box note"><b>דטרמיננטה 2×2 (תזכורת מהרצאה 10)</b> \(\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc\).</div>
+<h3>הדוגמה: \(F(x,y)=(x^2+y,\ y^3+xy)\) ב-(1,2)</h3>
+<div class="sim" id="sim6"></div>
+<div class="tool"><h4>המחשה: ריבוע קטן סביב (1,2) והתמונה שלו תחת F</h4>
+<div class="ctrl"><label>גודל r = <input type="range" id="t6r" min="0.01" max="0.4" step="0.01" value="0.2"><b id="t6rv"></b></label></div>
+<svg class="pl" id="t6svg" viewBox="-150 -150 300 300" width="300" height="300"></svg>
+<div class="out" id="t6out"></div>
+</div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 8</span>
+<h2>כלל השרשרת (הראשון — עבור מסלולים)</h2>
+<div class="pages">עמוד 3</div>
+<div class="box rule"><b>משפט</b>תהי \(f(x,y)\) עם נגזרות חלקיות רציפות בקבוצה פתוחה D, ויהיו \(x(t),y(t)\) גזירות בקטע פתוח I כך ש-\((x(t),y(t))\in D\) לכל \(t\in I\). אז \(F(t)=f(x(t),y(t))\) גזירה ב-I ו:
+\[\frac{dF}{dt}=\frac{\partial f}{\partial x}\cdot\frac{dx}{dt}+\frac{\partial f}{\partial y}\cdot\frac{dy}{dt}=\vec\nabla f(x(t),y(t))\cdot\big(x'(t),y'(t)\big)\]</div>
+<p><b>אנלוגיה:</b> אתה הולך על הר (הגובה f). קצב השינוי בגובה = (כמה תלול בכיוון x) × (כמה מהר אתה זז ב-x) + (כמה תלול בכיוון y) × (כמה מהר אתה זז ב-y).</p>
+<h3>הדוגמה: \(f=x^2+y^4\), \(x(t)=t,\ y(t)=2t\)</h3>
+<div class="sim" id="sim7"></div>
+<div class="tool"><h4>בדיקה במספרים: נגזרת נומרית מול הנוסחה</h4>
+<div class="ctrl"><label>t = <input type="range" id="t7t" min="0" max="1" step="0.05" value="0.5"><b id="t7tv" class="tt"></b></label></div>
+<div class="out" id="t7out"></div>
+</div>
+<h3>ההוכחה</h3>
+<ol class="map" id="map7b"><li>מנת ההפרשים</li><li>h, k</li><li>מוסיפים ומחסירים</li><li>מפרקים לשלושה חלקים</li><li>גבול כל חלק</li></ol>
+<div class="sim" id="sim7b"></div>
+<div class="box warn"><b>הערה שלי</b> בהוכחה מחלקים ב-\(\sqrt{h^2+k^2}\). אם עבור Δt מסוים \(h=k=0\) (המסלול עומד במקום), זה חילוק ב-0. מתקנים כך: מגדירים את השבר להיות 0 כש-\((h,k)=(0,0)\) — ואז השוויון עדיין נכון (שני הצדדים 0), והגבול לא משתנה.</div>
+<div class="quiz" data-sec="7"></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s8">
+<span class="secno">8 / 8</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>נקודה חשודה</td><td>חלקיות לפי ההגדרה ⇐ l ⇐ גבול. \(e^{-1/(x^2+y^2)}\) גזירה בכל ℝ²</td></tr>
+<tr><td>קירוב לינארי</td><td>\(f\approx f(A)+f_x(A)(x-x_0)+f_y(A)(y-y_0)\). דוגמה: \(f(0.1,0.9)\approx1.1\) (אמיתי 1.09005)</td></tr>
+<tr><td>גרדיאנט</td><td>\(\vec\nabla f=(f_{x_1},\dots,f_{x_n})\); \(l_A(H)=H\cdot\vec\nabla f(A)\)</td></tr>
+<tr><td>מטריצת הנגזרות</td><td>שורות = גרדיאנטים של הרכיבים; גודל m×n</td></tr>
+<tr><td>יעקוביאן</td><td>\(J_F=\det D_F\); \(|J_F|\) = פקטור מתיחה של שטח/נפח</td></tr>
+<tr><td>כלל השרשרת</td><td>\(\frac{d}{dt}f(x(t),y(t))=\vec\nabla f\cdot(x',y')\)</td></tr>
+</table></div>
+<div class="quiz" data-sec="8"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+/* ---------- theme ---------- */
+(function(){let t=null;try{t=localStorage.getItem('l18-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('l18-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- bidi ---------- */
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−\-][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+/* ---------- tools ---------- */
+function draw1(){const r0=+t1r.value,svg=t1svg;svg.innerHTML='';t1rv.textContent=r0.toFixed(2);const x0=20,y0=180,W=290,H=160;
+ S('line',{x1:x0,y1:y0,x2:x0+W,y2:y0,stroke:css('--muted')},svg);S('line',{x1:x0,y1:y0,x2:x0,y2:y0-H,stroke:css('--muted')},svg);
+ const g=r=>Math.exp(-1/(r*r))/r;let mx=0;for(let i=1;i<=300;i++)mx=Math.max(mx,g(1.5*i/300));
+ let d='';for(let i=1;i<=300;i++){const r=1.5*i/300;d+=(i>1?'L':'M')+(x0+r/1.5*W).toFixed(1)+','+(y0-g(r)/mx*H).toFixed(1);}S('path',{d,fill:'none',stroke:css('--c-gr2'),'stroke-width':2.5},svg);
+ S('circle',{cx:x0+r0/1.5*W,cy:y0-g(r0)/mx*H,r:5,fill:css('--c-x0')},svg);const t=S('text',{x:x0+W-14,y:y0+14,fill:css('--muted'),'font-size':12},svg);t.textContent='r';
+ t1out.innerHTML=`${LT('e^(−1/r²) = '+Math.exp(-1/(r0*r0)).toExponential(3))} · ${LT('e^(−1/r²) / r = '+g(r0).toExponential(3))}<br>עם ${LT('r = 0.1')}: ${LT('e^(−100)/0.1 ≈ '+g(0.1).toExponential(2))} — כמעט אפס. האקספוננט "מנצח" כל חזקה של r.`;fixBidi(t1out);}
+const f2=(x,y)=>y+Math.sin(x*y)+Math.sinh(x),L2=(x,y)=>2*x+y;
+function draw2(){const x=+t2x.value,y=+t2y.value;t2xv.textContent=x.toFixed(2);t2yv.textContent=y.toFixed(2);const fv=f2(x,y),lv=L2(x,y),d=Math.hypot(x,y-1);
+ t2out.innerHTML=`${LT('f = '+fv.toFixed(5))} · <b class="pl2">${LT('L = 2x + y = '+lv.toFixed(5))}</b> · <b class="bad">${LT('|f − L| = '+Math.abs(fv-lv).toFixed(5))}</b><br>המרחק מ-(0,1): ${LT(d.toFixed(3))}`+(d>1e-9?` · שגיאה חלקי מרחק: ${LT((Math.abs(fv-lv)/d).toFixed(4))} (קטן כשמתקרבים — זו בדיוק הגזירות)`:'');fixBidi(t2out);}
+function draw4(){const x=+t4x.value,y=+t4y.value,z=+t4z.value;t4xv.textContent=x.toFixed(1);t4yv.textContent=y.toFixed(1);t4zv.textContent=z.toFixed(1);
+ const f=(a,b,c)=>c*Math.sin(a*a*b);const g=[2*x*y*z*Math.cos(x*x*y),x*x*z*Math.cos(x*x*y),Math.sin(x*x*y)];const h=1e-5;
+ const n=[(f(x+h,y,z)-f(x-h,y,z))/(2*h),(f(x,y+h,z)-f(x,y-h,z))/(2*h),(f(x,y,z+h)-f(x,y,z-h))/(2*h)];
+ t4out.innerHTML=`<b class="gr2">${LT('∇f = ('+g.map(v=>v.toFixed(4)).join(', ')+')')}</b><br>בדיקה נומרית: ${LT('('+n.map(v=>v.toFixed(4)).join(', ')+')')} ✓`;fixBidi(t4out);}
+const F5=(x,y)=>[x*x+y*y,x,-(y**3)];
+function draw5(){const h=+t5h.value,k=+t5k.value;t5hv.textContent=h.toFixed(2);t5kv.textContent=k.toFixed(2);const A=[1,-2];const FA=F5(...A),FH=F5(1+h,-2+k);
+ const D=[[2,-4],[1,0],[0,-12]];const lin=D.map((r,i)=>FA[i]+r[0]*h+r[1]*k);const err=Math.hypot(...FH.map((v,i)=>v-lin[i]));const nh=Math.hypot(h,k);
+ t5out.innerHTML=`${LT('F(A+H) = ('+FH.map(v=>v.toFixed(4)).join(', ')+')')}<br><b class="pl2">${LT('F(A) + D·H = ('+lin.map(v=>v.toFixed(4)).join(', ')+')')}</b><br><b class="bad">${LT('‖error‖ = '+err.toFixed(5))}</b>`+(nh>0?` · ${LT('‖error‖/‖H‖ = '+(err/nh).toFixed(4))}`:'')+'<br><span style="font-size:14px">הקטן את h₁, h₂ — היחס שואף ל-0.</span>';fixBidi(t5out);}
+const F6=(x,y)=>[x*x+y,y**3+x*y];
+function draw6(){const r=+t6r.value,svg=t6svg;svg.innerHTML='';t6rv.textContent=r.toFixed(2);const A=[1,2],FA=F6(...A);
+ const src=[],img=[];const N=200;for(let i=0;i<N;i++){const s=i/N*4;let u,v;if(s<1){u=-1+2*s;v=-1}else if(s<2){u=1;v=-1+2*(s-1)}else if(s<3){u=1-2*(s-2);v=1}else{u=-1;v=1-2*(s-3)}src.push([u*r,v*r]);const P=F6(A[0]+u*r,A[1]+v*r);img.push([P[0]-FA[0],P[1]-FA[1]]);}
+ const area=p=>{let a=0;for(let i=0;i<p.length;i++){const [x1,y1]=p[i],[x2,y2]=p[(i+1)%p.length];a+=x1*y2-x2*y1;}return Math.abs(a)/2;};
+ const ext=Math.max(...img.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1]))));const k=60/ext;
+ S('line',{x1:0,y1:-140,x2:0,y2:140,stroke:css('--line'),'stroke-dasharray':'4 4'},svg);
+ const poly=(pts,cx,col)=>S('polygon',{points:pts.map(p=>(cx+p[0]*k).toFixed(1)+','+(-p[1]*k).toFixed(1)).join(' '),fill:col,'fill-opacity':0.25,stroke:col,'stroke-width':2},svg);
+ poly(src,-75,css('--c-mt'));poly(img,75,css('--c-ja'));
+ const t1=S('text',{x:-130,y:-120,fill:css('--ink'),'font-size':13,direction:'ltr'},svg);t1.textContent='B (source)';const t2=S('text',{x:30,y:-120,fill:css('--ink'),'font-size':13,direction:'ltr'},svg);t2.textContent='F(B) (image)';
+ const as=area(src),ai=area(img);
+ t6out.innerHTML=`שטח הריבוע: ${LT(as.toFixed(5))} · שטח התמונה: ${LT(ai.toFixed(5))}<br><b class="ja">${LT('ratio = '+(ai/as).toFixed(3))}</b> — כש-r קטן היחס מתקרב ל-${LT('|J| = 24')}. (שני הציורים באותו קנה מידה.)`;fixBidi(t6out);}
+function draw7(){const t=+t7t.value;t7tv.textContent=t.toFixed(2);const F=s=>s*s+16*s**4;const h=1e-5;const num=(F(t+h)-F(t-h))/(2*h);const form=2*t+64*t**3;
+ t7out.innerHTML=`${LT('F(t) = f(t, 2t) = t² + 16t⁴ = '+F(t).toFixed(5))}<br>נומרית: ${LT("F'(t) ≈ "+num.toFixed(5))} · מהנוסחה: <b class="ok">${LT('∇f·(1,2) = 2t + 64t³ = '+form.toFixed(5))}</b>`;fixBidi(t7out);}
+/* ---------- sims ---------- */
+const SIMS={
+sim1:{title:'האם f גזירה ב-(0,0)?',steps:[
+ {m:0,t:'<span class="dx">לפי x</span>: \\(\\frac{f(h,0)-f(0,0)}{h}=\\frac{e^{-1/h^2}}{h}\\). כש-\\(h\\to0\\): \\(e^{-1/h^2}\\) שואף ל-0 הרבה יותר מהר מ-h (למשל h=0.1: \\(e^{-100}\\approx10^{-44}\\)).',s:'<span class="dx">\\(f\'_x(0,0)=0\\)</span>'},
+ {m:0,t:'<span class="dy">לפי y</span>: אותו חישוב בדיוק (הפונקציה סימטרית).',s:'<span class="dy">\\(f\'_y(0,0)=0\\)</span>'},
+ {m:1,t:'לכן אם f גזירה, \\(l=0\\cdot h+0\\cdot k=0\\).',s:'\\(l(h,k)=0\\)'},
+ {m:2,t:'בודקים את הגבול מההגדרה: \\(f(0+h,0+k)-f(0,0)-0\\), חלקי \\(\\|H\\|\\).',s:'\\(\\displaystyle\\lim_{(h,k)\\to0}\\frac{e^{-\\frac1{h^2+k^2}}}{\\sqrt{h^2+k^2}}\\)'},
+ {m:3,t:'הביטוי תלוי רק ב-\\(r=\\sqrt{h^2+k^2}\\) (פולריות מהרצאה 16!), אז זה גבול של משתנה אחד.',s:'\\(=\\displaystyle\\lim_{r\\to0^+}\\frac{e^{-1/r^2}}{r}=0\\)'},
+ {m:4,t:'הגבול 0 ⇐ גזירה ב-(0,0). ובשאר המישור — גזירה כי אלמנטרית.',s:'<span class="ans">f גזירה בכל \\(\\mathbb R^2\\)</span>'}]},
+sim2:{title:'קירוב לינארי של \\(f(0.1,0.9)\\)',steps:[
+ {m:0,t:'\\(f(0,1)=1+\\sin0+\\sinh0=1+0+0\\).',s:'\\(f(0,1)=1\\)'},
+ {m:1,t:'<span class="dx">לפי x</span> (y קבוע): \\(\\sin(xy)\\) ⇐ \\(\\cos(xy)\\cdot y\\); \\(\\sinh x\\) ⇐ \\(\\cosh x\\); y ⇐ 0.',s:'<span class="dx">\\(f_x=y\\cos(xy)+\\cosh x\\Rightarrow f_x(0,1)=1+1=2\\)</span>'},
+ {m:2,t:'<span class="dy">לפי y</span> (x קבוע): y ⇐ 1; \\(\\sin(xy)\\) ⇐ \\(x\\cos(xy)\\); \\(\\sinh x\\) ⇐ 0.',s:'<span class="dy">\\(f_y=1+x\\cos(xy)\\Rightarrow f_y(0,1)=1+0=1\\)</span>'},
+ {m:3,t:'מציבים בנוסחת המשיק.',s:'<span class="pl2">\\(L(x,y)=1+2(x-0)+1(y-1)=2x+y\\)</span>'},
+ {m:4,t:'\\(L(0.1,0.9)=0.2+0.9=1.1\\). הערך האמיתי (מחשבון): \\(0.9+\\sin(0.09)+\\sinh(0.1)\\approx0.9+0.08988+0.10017=1.09005\\).',s:'<span class="ans">\\(f(0.1,0.9)\\approx1.1\\)</span>, שגיאה ≈ 0.01'}]},
+sim5:{title:'מטריצת הנגזרות — שתי הדוגמאות מההרצאה',steps:[
+ {t:'דוגמה 1: \\(F(x,y,z)=(2x^2z,\\ ye^{xz})\\), \\(\\mathbb R^3\\to\\mathbb R^2\\) ⇐ מטריצה <b>2×3</b>.',s:'2 שורות (רכיבים), 3 עמודות (x, y, z)'},
+ {t:'שורה 1 = \\(\\vec\\nabla(2x^2z)\\): לפי x: \\(4xz\\); לפי y: 0; לפי z: \\(2x^2\\).',s:'\\((4xz,\\ 0,\\ 2x^2)\\)'},
+ {t:'שורה 2 = \\(\\vec\\nabla(ye^{xz})\\): לפי x: \\(yz\\,e^{xz}\\) (שרשרת); לפי y: \\(e^{xz}\\); לפי z: \\(xy\\,e^{xz}\\).',s:'\\(D_F=\\begin{pmatrix}4xz&0&2x^2\\\\ yze^{xz}&e^{xz}&xye^{xz}\\end{pmatrix}\\)'},
+ {t:'דוגמה 2: \\(F(x,y)=(x^2+y^2,\\ x,\\ -y^3)\\), \\(\\mathbb R^2\\to\\mathbb R^3\\) ⇐ מטריצה <b>3×2</b>.',s:'\\(D_F=\\begin{pmatrix}2x&2y\\\\1&0\\\\0&-3y^2\\end{pmatrix}\\)'},
+ {t:'מציבים (1,−2): \\(2y=-4\\), \\(-3y^2=-12\\).',s:'<span class="ans">\\(D_F(1,-2)=\\begin{pmatrix}2&-4\\\\1&0\\\\0&-12\\end{pmatrix}\\)</span>'}]},
+sim6:{title:'היעקוביאן של \\((x^2+y,\\ y^3+xy)\\) ב-(1,2)',steps:[
+ {t:'מטריצת הנגזרות: שורה 1 = \\(\\vec\\nabla(x^2+y)=(2x,\\ 1)\\). שורה 2 = \\(\\vec\\nabla(y^3+xy)=(y,\\ 3y^2+x)\\).',s:'\\(D_F=\\begin{pmatrix}2x&1\\\\y&3y^2+x\\end{pmatrix}\\)'},
+ {t:'מציבים (1,2): \\(2x=2\\), \\(y=2\\), \\(3y^2+x=12+1=13\\).',s:'\\(D_F(1,2)=\\begin{pmatrix}2&1\\\\2&13\\end{pmatrix}\\)'},
+ {t:'דטרמיננטה: \\(ad-bc=2\\cdot13-1\\cdot2\\).',s:'<span class="ja">\\(J_F(1,2)=26-2=24\\)</span>'},
+ {t:'פירוש: עיגול (או ריבוע) קטן סביב (1,2) הופך תחת F לצורה שהשטח שלה בערך <b>פי 24</b>. בדוק בהמחשה למטה.',s:'<span class="ans">שטח התמונה ≈ 24 × שטח המקור</span>'}]},
+sim7:{title:'כלל השרשרת — הדוגמה מההרצאה',steps:[
+ {t:'המסלול: \\(x(t)=t,\\ y(t)=2t\\) ⇐ \\(x\'=1,\\ y\'=2\\).',s:'<span class="pa">\\((x\',y\')=(1,2)\\)</span>'},
+ {t:'הגרדיאנט של \\(f=x^2+y^4\\).',s:'<span class="gr2">\\(\\vec\\nabla f=(2x,\\ 4y^3)\\)</span>'},
+ {t:'מכפלה סקלרית: \\(2x\\cdot1+4y^3\\cdot2=2x+8y^3\\). מציבים \\(x=t,\\ y=2t\\): \\(8(2t)^3=64t^3\\).',s:'\\(\\dfrac{dF}{dt}=2t+64t^3\\)'},
+ {t:'בדיקה בדרך הישירה: \\(F(t)=f(t,2t)=t^2+(2t)^4=t^2+16t^4\\), וגוזרים.',s:'<span class="ans">\\(F\'(t)=2t+64t^3\\)</span> ✓'}]},
+sim7b:{title:'הוכחת כלל השרשרת',steps:[
+ {m:0,t:'לפי ההגדרה של נגזרת במשתנה אחד.',s:'\\(\\dfrac{dF}{dt}=\\lim_{\\Delta t\\to0}\\dfrac{f(x(t+\\Delta t),y(t+\\Delta t))-f(x(t),y(t))}{\\Delta t}\\)'},
+ {m:1,t:'מסמנים \\(h=x(t+\\Delta t)-x(t)\\), \\(k=y(t+\\Delta t)-y(t)\\). x, y גזירות ⇐ רציפות ⇐ כש-\\(\\Delta t\\to0\\) גם \\(h,k\\to0\\). ו-f גזירה ב-\\((x(t),y(t))\\) (חלקיות רציפות, הרצאה 17).',s:'\\(=\\lim\\dfrac{f(x+h,y+k)-f(x,y)}{\\Delta t}\\)'},
+ {m:2,t:'מחסירים ומוסיפים \\(f_xh+f_yk\\) (טריק "להוסיף 0").',s:'\\(\\dfrac{f(x+h,y+k)-f(x,y)-f_xh-f_yk}{\\Delta t}+f_x\\dfrac h{\\Delta t}+f_y\\dfrac k{\\Delta t}\\)'},
+ {m:3,t:'בחלק הראשון כופלים ומחלקים ב-\\(\\sqrt{h^2+k^2}\\).',s:'\\(\\underbrace{\\dfrac{f(\\dots)-f-f_xh-f_yk}{\\sqrt{h^2+k^2}}}_{\\to0\\ (\\text{diff.})}\\cdot\\underbrace{\\dfrac{\\sqrt{h^2+k^2}}{\\Delta t}}_{\\text{bounded}}\\)'},
+ {m:4,t:'\\(\\frac{h}{\\Delta t}\\to x\'(t)\\), \\(\\frac k{\\Delta t}\\to y\'(t)\\). והמכפלה \\(\\frac{\\sqrt{h^2+k^2}}{|\\Delta t|}\\to\\sqrt{x\'^2+y\'^2}\\) — חסומה. "0 כפול חסום" = 0.',s:'<span class="ans">\\(\\dfrac{dF}{dt}=0+f_x\\dfrac{dx}{dt}+f_y\\dfrac{dy}{dt}\\)</span> (מש״ל)'}]}
+};
+/* ---------- quiz ---------- */
+const Q={
+1:[
+ {q:'למה בודקים את \\(e^{-1/(x^2+y^2)}\\) לפי ההגדרה <b>רק</b> בראשית?',o:['כי בשאר המישור f אלמנטרית עם חלקיות רציפות','כי בראשית הפונקציה לא מוגדרת בכלל','כי בשאר המישור הפונקציה קבועה','כי ההגדרה עובדת רק בראשית'],a:0,h:'מה ידוע על אלמנטריות?',e:'מחוץ לראשית — המשפט מהרצאה 17. בראשית הנוסחה "מודבקת" — צריך הגדרה.'},
+ {q:'מה \\(\\lim_{h\\to0}\\frac{e^{-1/h^2}}{h}\\)?',o:['∞','1','0','לא קיים'],a:2,h:'נסה h=0.1.',e:'\\(e^{-100}/0.1\\approx10^{-43}\\) — שואף ל-0.'},
+ {q:'למה הגבול \\(\\frac{e^{-1/(h^2+k^2)}}{\\sqrt{h^2+k^2}}\\) הופך לגבול במשתנה אחד?',o:['כי h=k תמיד','כי הוא תלוי רק ב-\\(r=\\sqrt{h^2+k^2}\\)','כי מציבים k=0','כי לופיטל מבטל את k'],a:1,h:'פולריות.',e:'הביטוי \\(\\frac{e^{-1/r^2}}r\\) — רק r.'}],
+2:[
+ {q:'מה \\(\\frac{\\partial}{\\partial x}\\sin(xy)\\)?',o:['\\(\\cos(xy)\\)','\\(x\\cos(xy)\\)','\\(-y\\cos(xy)\\)','\\(y\\cos(xy)\\)'],a:3,h:'שרשרת; הנגזרת הפנימית לפי x.',e:'\\(\\cos(xy)\\cdot y\\).'},
+ {q:'מה הקירוב הלינארי של \\(f(-0.1,\\ 1.2)\\) לפי \\(L=2x+y\\)?',o:['1.0','1.4','1.2','0.9'],a:0,h:'\\(2(-0.1)+1.2\\).',e:'\\(-0.2+1.2=1.0\\).'},
+ {q:'כמה זה \\(\\cosh0\\)?',o:['0','1','e','½'],a:1,h:'\\(\\frac{e^0+e^0}2\\).',e:'\\(\\frac{1+1}2=1\\).'},
+ {q:'מה אומר "\\(|f-L|\\) חלקי המרחק שואף ל-0"?',o:['ש-f קבועה בסביבה של הנקודה','ש-L לא תלוי בנקודה שבחרנו','שהשגיאה זניחה ביחס למרחק','שהשגיאה תמיד 0 בכל נקודה'],a:2,h:'הגדרת גזירות.',e:'בדיוק ההגדרה מהרצאה 16.'}],
+3:[
+ {q:'לפי המוסכמה, מה תחום ההגדרה של \\(x^{1/3}\\)?',o:['כל ℝ','\\(x\\ge0\\)','\\(x\\neq0\\)','\\(x>0\\)'],a:3,h:'\\(\\alpha=\\frac13\\notin\\mathbb N\\).',e:'בקורס: \\(x>0\\).'},
+ {q:'למה \\(|x|\\) לא נחשבת אלמנטרית בקורס?',o:['כי היא לא רציפה בנקודה 0','כי היא שלילית לפעמים','כי אין לה נוסחה אחת בכל ℝ','כי היא מוגדרת ב-0 ולא גזירה שם'],a:3,h:'מה המסקנה אומרת על אלמנטריות?',e:'כל אלמנטרית גזירה בתחומה — |x| הייתה סותרת את זה.'}],
+4:[
+ {q:'מה \\(\\vec\\nabla f\\) עבור \\(f=x^2y+z\\)?',o:['\\((2xy,\\ x^2,\\ 1)\\)','\\((2x,\\ 1,\\ 1)\\)','\\((2xy,\\ x^2,\\ z)\\)','\\((x^2,\\ 2xy,\\ 1)\\)'],a:0,h:'נגזרת לפי כל משתנה בנפרד.',e:'\\((2xy,\\ x^2,\\ 1)\\).'},
+ {q:'מה \\(\\vec\\nabla(z\\sin(x^2y))\\) בנקודה \\((1,0,5)\\)?',o:['\\((0,0,0)\\)','\\((5,0,0)\\)','\\((0,1,0)\\)','\\((0,5,0)\\)'],a:3,h:'\\(x^2y=0\\).',e:'\\((0,\\ 1\\cdot5\\cdot1,\\ 0)\\).'},
+ {q:'איך כותבים את הנגזרת \\(l_A(H)\\) בעזרת הגרדיאנט?',o:['\\(\\|\\vec\\nabla f\\|\\cdot\\|H\\|\\)','\\(\\vec H\\cdot\\vec\\nabla f(A)\\)','\\(\\vec\\nabla f(A)\\times\\vec H\\)','\\(f(A)+\\vec\\nabla f\\)'],a:1,h:'מכפלה סקלרית.',e:'\\(f_{x_1}h_1+\\dots+f_{x_n}h_n\\).'}],
+5:[
+ {q:'מה גודל מטריצת הנגזרות של \\(F:\\mathbb R^3\\to\\mathbb R^2\\)?',o:['3×2','3×3','2×2','2×3'],a:3,h:'שורות = רכיבים (m), עמודות = משתנים (n).',e:'m×n = 2×3.'},
+ {q:'מה השורה השנייה של \\(D_F\\) עבור \\(F=(xy,\\ x+y^2)\\)?',o:['\\((y,\\ x)\\)','\\((1,\\ 2y)\\)','\\((x,\\ 2y)\\)','\\((1,\\ 2)\\)'],a:1,h:'\\(\\vec\\nabla(x+y^2)\\).',e:'\\((1,\\ 2y)\\).'},
+ {q:'מה \\(\\frac{\\partial}{\\partial x}(ye^{xz})\\)?',o:['\\(yze^{xz}\\)','\\(ye^{xz}\\)','\\(xye^{xz}\\)','\\(ze^{xz}\\)'],a:0,h:'שרשרת: הנגזרת הפנימית של \\(xz\\) לפי x.',e:'\\(y\\cdot e^{xz}\\cdot z\\).'},
+ {q:'כש-m=1, מטריצת הנגזרות היא:',o:['מטריצת היחידה','היעקוביאן','הגרדיאנט (שורה אחת)','סקלר אחד'],a:2,h:'רכיב אחד ⇐ שורה אחת.',e:'\\(D_f=\\vec\\nabla f\\).'}],
+6:[
+ {q:'מה \\(\\begin{vmatrix}3&1\\\\2&4\\end{vmatrix}\\)?',o:['14','10','12','5'],a:1,h:'\\(ad-bc\\).',e:'\\(12-2=10\\).'},
+ {q:'מה היעקוביאן של \\(F(x,y)=(2x,\\ 3y)\\)?',o:['5','1','6','0'],a:2,h:'\\(D_F=\\begin{pmatrix}2&0\\\\0&3\\end{pmatrix}\\).',e:'6 — כל ריבוע הופך למלבן פי 6 בשטח.'},
+ {q:'\\(J_F(A)=24\\). ריבוע קטן בשטח 0.01 סביב A הופך לצורה בשטח בערך:',o:['0.24','24.01','2.4','0.0024'],a:0,h:'שטח × |J|.',e:'\\(0.01\\cdot24=0.24\\).'},
+ {q:'ליעקוביאן יש משמעות רק כש-',o:['n=1 (משתנה אחד)','m=1 (פלט אחד)','F לינארית','n=m (מטריצה ריבועית)'],a:3,h:'דטרמיננטה מוגדרת רק ל...',e:'רק למטריצה ריבועית יש דטרמיננטה.'}],
+7:[
+ {q:'\\(f=xy\\), \\(x=\\cos t,\\ y=\\sin t\\). מה \\(\\frac{dF}{dt}\\)?',o:['\\(\\cos2t\\)','\\(-\\sin2t\\)','\\(2\\sin t\\cos t\\)','\\(1\\)'],a:0,h:'\\(y\\cdot(-\\sin t)+x\\cdot\\cos t\\).',e:'\\(\\cos^2t-\\sin^2t=\\cos2t\\).'},
+ {q:'בכלל השרשרת, מה מכפילים בגרדיאנט?',o:['את המסלול \\((x(t),y(t))\\)','את וקטור המהירות \\((x\',y\')\\)','את הפרמטר t עצמו','את הערך \\(f(x(t),y(t))\\)'],a:1,h:'"כמה מהר זזים".',e:'\\(\\vec\\nabla f\\cdot(x\',y\')\\).'},
+ {q:'בהוכחה, למה \\(\\frac{\\sqrt{h^2+k^2}}{\\Delta t}\\) חסום?',o:['כי הוא תמיד שווה ל-1','כי תמיד h=k במסלול','כי יש לו גבול סופי בערך מוחלט','כי \\(\\Delta t\\) קבוע בהוכחה'],a:2,h:'\\(\\frac h{\\Delta t}\\to x\'\\).',e:'יש לו גבול סופי ⇐ חסום ליד 0.'},
+ {q:'עבור \\(f=x^2+y^4\\) על \\((t,2t)\\), מה \\(F\'(1)\\)?',o:['66','18','34','64'],a:0,h:'\\(2t+64t^3\\) ב-t=1.',e:'\\(2+64=66\\).'}],
+8:[
+ {q:'מה המישור המשיק ל-\\(f=y+\\sin(xy)+\\sinh x\\) ב-(0,1)?',o:['\\(z=x+2y\\)','\\(z=1+2x+y\\)','\\(z=2x+y\\)','\\(z=2x+y-1\\)'],a:2,h:'\\(1+2x+(y-1)\\).',e:'\\(2x+y\\).'},
+ {q:'\\(F(x,y)=(x+y,\\ x-y)\\). מה \\(J_F\\)?',o:['2','0','1','−2'],a:3,h:'\\(\\begin{vmatrix}1&1\\\\1&-1\\end{vmatrix}\\).',e:'\\(-1-1=-2\\). השטח גדל פי \\(|{-2}|=2\\).'},
+ {q:'מה הקשר בין הגרדיאנט למטריצת הנגזרות?',o:['הגרדיאנט הוא הדטרמיננטה שלה','השורות שלה = גרדיאנטי הרכיבים','העמודות שלה = גרדיאנטי הרכיבים','אין ביניהם שום קשר'],a:1,h:'ההגדרה בעמוד 2.',e:'שורה i = \\(\\vec\\nabla f_i\\).'}]
+};
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ typeset(box.querySelector('.head'));show();}
+const KEY='l18-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){done++;if(saved[k].f)first++;}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ if(done===total)document.getElementById('endmsg').textContent=`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`;else document.getElementById('endmsg').textContent='';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=(i,first)=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);if(s.ok)upd();else{let d=0;}};
+  div.append(el);});
+ typeset(div);}
+function upd2(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ document.getElementById('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+upd=upd2;
+document.getElementById('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+/* ---------- init ---------- */
+function redrawAll(){draw1();draw2();draw4();draw5();draw6();draw7();}
+t1r.oninput=draw1;[t2x,t2y].forEach(e=>e.oninput=draw2);[t4x,t4y,t4z].forEach(e=>e.oninput=draw4);[t5h,t5k].forEach(e=>e.oninput=draw5);t6r.oninput=draw6;t7t.oninput=draw7;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();['sim1','sim2','sim5','sim6','sim7','sim7b'].forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>
+
+</body></html>

@@ -1,0 +1,473 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — הרצאה 17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+
+:root{--c-hh:#b7791f;--c-ll:#4c51bf;--c-pl2:#6b7f1a;--c-lg:#b83280}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-hh:#f6c453;--c-ll:#a5b0ff;--c-pl2:#b5c94a;--c-lg:#f08ac0}}
+:root[data-theme="dark"]{--c-hh:#f6c453;--c-ll:#a5b0ff;--c-pl2:#b5c94a;--c-lg:#f08ac0}
+.dx{color:var(--x);font-weight:700}.dy{color:var(--y);font-weight:700}.hh{color:var(--c-hh);font-weight:700}.ll{color:var(--c-ll);font-weight:700}.pl2{color:var(--c-pl2);font-weight:700}.lg{color:var(--c-lg);font-weight:700}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — הרצאה 17</h1>
+<div class="pages">לנדסמן, 22/12/25 · סיכום בכתב יד, 3 עמודים · נגזרות חלקיות, הקשר לגזירות, משפט הערך הממוצע, נגזרות חלקיות רציפות ⇐ גזירה</div>
+<div class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</div>
+
+<div class="legend">
+ <span class="dx">∂f/∂x</span><span class="dy">∂f/∂y</span><span class="hh">הצעד h, (h₁,h₂)</span><span class="ll">לינארית l</span><span class="pl2">מישור משיק</span><span class="bad">שארית ε(h₁,h₂) / נכשל</span><span class="lg">נקודות לגרנז׳ h′, k′</span><span class="ok">מתקיים</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · תזכורת: גזירות</a></li>
+ <li><a href="#s2">2 · נגזרות חלקיות</a></li>
+ <li><a href="#s3">3 · גזירה ⇐ נגזרות חלקיות</a></li>
+ <li><a href="#s4">4 · דוגמה: x²y גזירה ב-(1,3)</a></li>
+ <li><a href="#s5">5 · דוגמה: |x+y|−|x−y| לא גזירה</a></li>
+ <li><a href="#s6">6 · משפט הערך הממוצע</a></li>
+ <li><a href="#s7">7 · חלקיות רציפות ⇐ גזירה</a></li>
+ <li><a href="#s8">8 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 8</span>
+<h2>תזכורת: גזירות (מהרצאה 16)</h2>
+<div class="pages">עמוד 1, למעלה</div>
+<ul>
+<li>\(f:\mathbb R^n\to\mathbb R\) <b>גזירה</b> ב-A אם קיימת לינארית <span class="ll">\(l\)</span> כך ש-\(\displaystyle\lim_{H\to\bar0}\frac{f(A+H)-f(A)-l(H)}{\|H\|}=0\).</li>
+<li>הפונקציה האפינית \(L_A(H)=f(A)+l_A(H)\) היא <span class="pl2">המישור המשיק</span> לגרף בנקודה \((A,f(A))\).</li>
+<li>גזירה ב-A ⇐ רציפה ב-A.</li>
+</ul>
+<p><b>השאלה של היום:</b> איך <b>מוצאים</b> את l? בהרצאה 16 ניחשתי \(l=2h_1+4h_2\) עבור \(x^2+y^2\). היום נראה מאיפה המספרים 2 ו-4 באים: הם הנגזרות החלקיות.</p>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 8</span>
+<h2>נגזרות חלקיות</h2>
+<div class="pages">עמוד 1</div>
+<div class="box mine"><b>מה זו נגזרת חלקית? (דוגמה עם מספרים — שלי, לפני ההגדרה)</b>
+<p>\(f(x,y)=x^2y\), הנקודה \((1,3)\).</p>
+<ol>
+<li><b>שלב 1 – "מקפיאים" את y.</b> שמים \(y=3\) וקיבלנו פונקציה של x בלבד: \(g(x)=f(x,3)=3x^2\).</li>
+<li><b>שלב 2 – גוזרים כרגיל.</b> \(g'(x)=6x\), ו-\(g'(1)=6\). זו <span class="dx">\(f'_x(1,3)=6\)</span>.</li>
+<li><b>שלב 3 – עכשיו מקפיאים את x.</b> \(x=1\): \(f(1,y)=y\). הנגזרת 1. זו <span class="dy">\(f'_y(1,3)=1\)</span>.</li>
+<li><b>שלב 4 – בדיקה במספרים.</b> \(\frac{f(1.001,3)-f(1,3)}{0.001}=\frac{3.006003-3}{0.001}=6.003\approx6\) ✓</li>
+<li><b>שלב 5 – בכל נקודה.</b> "גוזרים לפי x כש-y קבוע": \(f'_x=2xy\). "לפי y כש-x קבוע": \(f'_y=x^2\).</li>
+</ol></div>
+<div class="box rule"><b>הגדרה</b>תהי \(f(x,y)\) מוגדרת ליד \((x_0,y_0)\). מקבעים \(y=y_0\) ומקבלים \(g(x)=f(x,y_0)\). אז
+\[f'_x(x_0,y_0)=g'(x_0)=\lim_{h\to0}\frac{f(x_0+h,y_0)-f(x_0,y_0)}{h},\qquad f'_y(x_0,y_0)=\lim_{h\to0}\frac{f(x_0,y_0+h)-f(x_0,y_0)}{h}.\]
+נקראות <b>הנגזרות החלקיות</b> של f ב-\((x_0,y_0)\). סימון נוסף: \(f'_x=\frac{\partial f}{\partial x}\), \(f'_y=\frac{\partial f}{\partial y}\).</div>
+<div class="box note"><b>מילים וסימנים</b>
+<ul><li>\(\partial\) נקרא "דל" או "חלקי" — כדי להבדיל מ-d של משתנה אחד.</li>
+<li><b>משמעות גאומטרית:</b> \(f'_x\) = השיפוע של הגרף כשהולכים בכיוון ציר x בלבד (חותכים את המשטח במישור \(y=y_0\) ומקבלים עקומה).</li>
+<li>כל כללי הגזירה מחדו״א 1 (מכפלה, מנה, שרשרת) עובדים — פשוט מתייחסים למשתנה השני כקבוע.</li></ul></div>
+<div class="box warn"><b>הערה שלי</b> בהגדרה של \(g'(x_0)\) במחברת נראה כאילו כתוב \(g(x_0-h)\) — צריך \(g(x_0+h)\), כמו בשורה של \(f'_x\) שאחריה.</div>
+<h3>הדוגמה מההרצאה: \(f(x,y)=e^{x(y-1)}\) ב-(0,0)</h3>
+<div class="sim" id="sim2"></div>
+<div class="tool"><h4>המחשה: חתך של הגרף ושיפוע (מנת הפרשים)</h4>
+<div class="ctrl"><label>פונקציה: <select id="t2f"><option value="0">x²y ב-(1,3)</option><option value="1">e^{x(y−1)} ב-(0,0)</option><option value="2">x² + y² ב-(1,2)</option></select></label>
+<label>כיוון: <select id="t2d"><option value="0">לפי x (y קבוע)</option><option value="1">לפי y (x קבוע)</option></select></label></div>
+<svg class="pl" id="t2svg" viewBox="-150 -150 300 300" width="280" height="280"></svg>
+<div class="out" id="t2out"></div>
+</div>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 8</span>
+<h2>טענה: גזירה ⇐ נגזרות חלקיות, והן המקדמים של l</h2>
+<div class="pages">עמוד 1 למטה – עמוד 2</div>
+<div class="box rule"><b>טענה</b>אם \(f:\mathbb R^2\to\mathbb R\) גזירה ב-\(A=(x_0,y_0)\), אז הנגזרות החלקיות קיימות ב-A, והנגזרת היא
+\[l_A(h_1,h_2)=\Big(\tfrac{\partial f}{\partial x}(A),\tfrac{\partial f}{\partial y}(A)\Big)\cdot(h_1,h_2)=\tfrac{\partial f}{\partial x}(A)\,h_1+\tfrac{\partial f}{\partial y}(A)\,h_2\]
+כאשר \(h_1=x-x_0=\Delta x\), \(h_2=y-y_0=\Delta y\).</div>
+<p><b>מסקנה:</b> אין צורך לנחש את l. אם f גזירה — המקדמים <b>חייבים</b> להיות הנגזרות החלקיות. לכן מספיק לבדוק את הגבול עם l הזה בלבד. אם עם הנגזרות החלקיות הגבול לא 0 — f לא גזירה.</p>
+<div class="box mine"><b>בדיקה עם הרצאה 16</b> \(x^2+y^2\) ב-(1,2): \(f'_x=2x=2\), \(f'_y=2y=4\). בדיוק \(l=2h_1+4h_2\) שניחשנו ✓</div>
+<p><b>מפת שלבים</b> להוכחה:</p>
+<ol class="map" id="map3"><li>יש l=c₁h₁+c₂h₂</li><li>מסלול h₂=0</li><li>מימין ומשמאל</li><li>c₁ = ∂f/∂x</li></ol>
+<div class="sim" id="sim3"></div>
+<h3>מפת הקשרים (מה גורר מה)</h3>
+<svg class="pl" id="implsvg" viewBox="0 0 340 190" width="340" height="190"></svg>
+<div class="tw"><table>
+<tr><th>גרירה</th><th>נכון?</th><th>דוגמה נגדית לכיוון ההפוך</th></tr>
+<tr><td>גזירה ⇐ רציפה</td><td class="ok">כן</td><td>\(\sqrt{x^2+y^2}\): רציפה, לא גזירה</td></tr>
+<tr><td>גזירה ⇐ יש נגזרות חלקיות</td><td class="ok">כן</td><td>\(|x+y|-|x-y|\): יש חלקיות (0,0), לא גזירה (סעיף 5)</td></tr>
+<tr><td>חלקיות רציפות ⇐ גזירה</td><td class="ok">כן (סעיף 7)</td><td>—</td></tr>
+<tr><td>גזירה ⇔ יש מישור משיק</td><td class="ok">כן (זו ההגדרה)</td><td>—</td></tr>
+</table></div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 8</span>
+<h2>דוגמה: \(f=x^2y\) גזירה ב-(1,3)</h2>
+<div class="pages">עמוד 2</div>
+<ol class="map" id="map4"><li>מחשבים חלקיות</li><li>כותבים l</li><li>מציבים בגבול</li><li>פותחים ומצמצמים</li><li>חוסמים</li><li>סנדוויץ׳</li></ol>
+<div class="sim" id="sim4"></div>
+<div class="tool"><h4>המחשה: היחס \(\varepsilon(h_1,h_2)\) כש-H קטן, בכל כיוון</h4>
+<div class="ctrl"><label>פונקציה: <select id="t4f"><option value="0">x²y ב-(1,3), l = 6h₁ + h₂</option><option value="1">|x+y| − |x−y| ב-(0,0), l = 0</option></select></label>
+<label>כיוון (מעלות) = <input type="range" id="t4a" min="0" max="360" step="5" value="45"><b id="t4av"></b></label></div>
+<div class="out" id="t4out"></div>
+</div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 8</span>
+<h2>דוגמה: \(f=|x+y|-|x-y|\) לא גזירה ב-(0,0)</h2>
+<div class="pages">עמוד 2, למטה</div>
+<div class="sim" id="sim5"></div>
+<div class="tool"><h4>המחשה: \(\frac{f(r\cos\alpha,r\sin\alpha)}{r}\) לפי הכיוון α</h4>
+<svg class="pl" id="t5svg" viewBox="0 0 320 200" width="320" height="200"></svg>
+<div class="out">אם f הייתה גזירה עם l=0, היחס היה צריך להיות 0 <b>בכל</b> כיוון. בפועל הוא עד \(\sqrt2\approx1.414\) (באלכסונים). ובצירים (α=0, 90°…) — 0, ולכן החלקיות קיימות ושוות 0.</div>
+</div>
+<div class="box note"><b>הסבר נוסף מהמחברת</b> על הישר \(y=x\): \(f(x,x)=|2x|-0=2|x|\) — "V" עם חוד ב-0, לא גזירה כפונקציה של משתנה אחד. אז גם f לא יכולה להיות גזירה.</div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 8</span>
+<h2>משפט הערך הממוצע (בשני משתנים)</h2>
+<div class="pages">עמוד 3</div>
+<div class="box rule"><b>משפט</b>תהי \(f:\mathbb R^2\to\mathbb R\) עם נגזרות חלקיות \(f'_x,f'_y\) בקבוצה פתוחה D. לכל \((a,b)\in D\) ולכל \((h,k)\) קטן מספיק, קיימים <span class="lg">\(h',k'\)</span> (כאשר \(a+h'\) בין a ל-\(a+h\), ו-\(b+k'\) בין b ל-\(b+k\)) כך ש:
+\[f(a+h,b+k)-f(a,b)=h\,f'_x(a+h',\,b+k)+k\,f'_y(a,\,b+k').\]</div>
+<div class="box mine"><b>האינטואיציה (מהמחברת) — הולכים בשני קטעים</b>
+<ol>
+<li>רוצים את ההפרש בין \((a,b)\) ל-\((a+h,b+k)\). הולכים דרך הפינה \((a,b+k)\).</li>
+<li><b>קטע אנכי</b> מ-\((a,b)\) ל-\((a,b+k)\): רק y משתנה. לגרנז׳ מחדו״א 1 על \(y\mapsto f(a,y)\): ההפרש \(=k\,f'_y(a,b+k')\).</li>
+<li><b>קטע אופקי</b> מ-\((a,b+k)\) ל-\((a+h,b+k)\): רק x משתנה. לגרנז׳: ההפרש \(=h\,f'_x(a+h',b+k)\).</li>
+<li>מחברים את שני ההפרשים — מקבלים את הנוסחה.</li>
+</ol></div>
+<div class="box mine"><b>עם מספרים (שלי):</b> \(f=x^2y\), \((a,b)=(1,3)\), \((h,k)=(0.5,1)\).
+<div class="st">f(1.5, 4) − f(1, 3) = 9 − 3 = 6
+vertical:   f(1,4) − f(1,3) = 4 − 3 = 1 = k·f_y(1, 3+k')   (f_y = x² = 1 always on x=1)
+horizontal: f(1.5,4) − f(1,4) = 9 − 4 = 5 = h·f_x(1+h', 4) = 0.5·2(1+h')·4
+            → 4(1+h') = 5 → h' = 0.25   (between 0 and 0.5 ✓)</div></div>
+<div class="tool"><h4>המחשה: המסלול דרך הפינה</h4>
+<div class="ctrl"><label>h = <input type="range" id="t6h" min="0.1" max="1" step="0.05" value="0.5"><b id="t6hv" class="hh"></b></label><label>k = <input type="range" id="t6k" min="0.1" max="1.5" step="0.05" value="1"><b id="t6kv" class="hh"></b></label></div>
+<svg class="pl" id="t6svg" viewBox="-30 -230 300 260" width="300" height="260"></svg>
+<div class="out" id="t6out"></div>
+</div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 8</span>
+<h2>משפט: נגזרות חלקיות רציפות ⇐ גזירה</h2>
+<div class="pages">עמוד 3</div>
+<div class="box rule"><b>משפט</b>אם ל-\(f:D\subseteq\mathbb R^n\to\mathbb R\) יש נגזרות חלקיות <b>רציפות</b> בתחום פתוח D, אז f גזירה בתחום הזה.</div>
+<p>זה הכלי הכי נוח בפועל: במקום לחשב גבול מסובך, בודקים שהנגזרות החלקיות רציפות (למשל: הן אלמנטריות ומוגדרות שם).</p>
+<ol class="map" id="map7"><li>השבר מההגדרה</li><li>ערך ממוצע</li><li>מסדרים</li><li>חסום · שואף ל-0</li></ol>
+<div class="sim" id="sim7"></div>
+<div class="box mine"><b>שימוש (שלי):</b> \(f=e^{x(y-1)}\): \(f'_x=(y-1)e^{x(y-1)}\), \(f'_y=xe^{x(y-1)}\) — שתיהן רציפות בכל ℝ² (אלמנטריות). לכן f גזירה בכל מקום, בלי לחשב אף גבול.</div>
+<div class="quiz" data-sec="7"></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s8">
+<span class="secno">8 / 8</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>נגזרת חלקית</td><td>מקפיאים את שאר המשתנים וגוזרים רגיל. \(f'_x=\frac{\partial f}{\partial x}\)</td></tr>
+<tr><td>הנגזרת של f</td><td>אם גזירה: \(l_A(h_1,h_2)=f'_x(A)h_1+f'_y(A)h_2\)</td></tr>
+<tr><td>בדיקת גזירות</td><td>מחשבים חלקיות ⇐ כותבים l ⇐ בודקים ש-\(\frac{f(A+H)-f(A)-l(H)}{\|H\|}\to0\)</td></tr>
+<tr><td>לא גזירה</td><td>אם החלקיות לא קיימות, או שהגבול עם ה-l שלהן לא 0</td></tr>
+<tr><td>ערך ממוצע</td><td>\(f(a+h,b+k)-f(a,b)=hf'_x(a+h',b+k)+kf'_y(a,b+k')\)</td></tr>
+<tr><td>קיצור דרך</td><td>חלקיות רציפות ⇐ גזירה</td></tr>
+</table></div>
+<div class="quiz" data-sec="8"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+/* ---------- theme ---------- */
+(function(){let t=null;try{t=localStorage.getItem('l17-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('l17-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- bidi ---------- */
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−\-][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+/* ---------- tools ---------- */
+const F2=[{f:(x,y)=>x*x*y,A:[1,3],fx:(x,y)=>2*x*y,fy:(x,y)=>x*x,n:'x²y'},{f:(x,y)=>Math.exp(x*(y-1)),A:[0,0],fx:(x,y)=>(y-1)*Math.exp(x*(y-1)),fy:(x,y)=>x*Math.exp(x*(y-1)),n:'e^{x(y−1)}'},{f:(x,y)=>x*x+y*y,A:[1,2],fx:(x,y)=>2*x,fy:(x,y)=>2*y,n:'x²+y²'}];
+function draw2(){const F=F2[+t2f.value],dir=+t2d.value,svg=t2svg;svg.innerHTML='';const [a,b]=F.A;
+ const g=t=>dir?F.f(a,t):F.f(t,b);const t0=dir?b:a;const slope=dir?F.fy(a,b):F.fx(a,b);const g0=g(t0);
+ const ts=[];for(let i=0;i<=200;i++)ts.push(t0-2+4*i/200);const vs=ts.map(g);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi-lo<1e-9){lo-=1;hi+=1;}
+ const X=t=>(t-t0)/2*130,Y=v=>-((v-(lo+hi)/2)/(hi-lo)*250);
+ S('line',{x1:-145,y1:Y(g0),x2:145,y2:Y(g0),stroke:css('--line')},svg);S('line',{x1:0,y1:-145,x2:0,y2:145,stroke:css('--line')},svg);
+ let d='';ts.forEach((t,i)=>d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(vs[i]).toFixed(1));S('path',{d,fill:'none',stroke:dir?css('--y'):css('--x'),'stroke-width':2.5},svg);
+ S('line',{x1:X(t0-1.5),y1:Y(g0-1.5*slope),x2:X(t0+1.5),y2:Y(g0+1.5*slope),stroke:css('--c-pl2'),'stroke-width':2,'stroke-dasharray':'6 4'},svg);
+ S('circle',{cx:0,cy:Y(g0),r:5,fill:css('--c-x0')},svg);
+ let rows='';for(const h of [0.1,0.01,0.001]){const q=(g(t0+h)-g0)/h;rows+=`<tr><td>${h}</td><td>${q.toFixed(5)}</td></tr>`;}
+ const v=dir?'y':'x',fz=dir?'x':'y',fv=dir?a:b;
+ t2out.innerHTML=`חתך: מקפיאים ${LT(fz+' = '+fv)} ומקבלים פונקציה של ${LT(v)} בלבד. השיפוע בנקודה (הקו המקווקו):<br><b class="${dir?'dy':'dx'}">${LT('f′_'+v+'('+a+', '+b+') = '+f3(slope))}</b><div class="tw"><table style="direction:ltr"><tr><th>h</th><th>(g(t₀+h) − g(t₀)) / h</th></tr>${rows}</table></div>`;fixBidi(t2out);}
+/* implications diagram */
+function drawImpl(){const svg=implsvg;svg.innerHTML='';const box=(x,y,w,t,c)=>{S('rect',{x,y,width:w,height:34,rx:8,fill:css('--card'),stroke:c,'stroke-width':2},svg);const e=S('text',{x:x+w/2,y:y+22,'text-anchor':'middle',fill:css('--ink'),'font-size':14,direction:'rtl'},svg);e.textContent=t;};
+ const ar=(x1,y1,x2,y2)=>arrowHead(svg,x1,y1,x2,y2,css('--muted'),2);
+ box(105,8,130,'נגזרות חלקיות רציפות',css('--c-ll'));box(125,78,90,'גזירה',css('--c-pl2'));box(5,148,95,'רציפה',css('--c-ok'));box(225,148,110,'יש חלקיות',css('--c-ok'));box(240,78,95,'מישור משיק',css('--c-pl2'));
+ ar(170,42,170,76);ar(150,112,70,146);ar(190,112,270,146);ar(215,95,238,95);ar(238,95,217,95);}
+/* t4 ratio table */
+const F4=[{f:(x,y)=>x*x*y,A:[1,3],l:(h,k)=>6*h+k},{f:(x,y)=>Math.abs(x+y)-Math.abs(x-y),A:[0,0],l:()=>0}];
+function draw4(){const F=F4[+t4f.value],a=+t4a.value*Math.PI/180;t4av.textContent=t4a.value+'°';const [A1,A2]=F.A,fA=F.f(A1,A2);
+ let rows='';for(const n of [0.1,0.01,0.001,0.0001]){const h=n*Math.cos(a),k=n*Math.sin(a);const e=(F.f(A1+h,A2+k)-fA-F.l(h,k))/n;rows+=`<tr><td>${n}</td><td>${e.toFixed(6)}</td></tr>`;}
+ t4out.innerHTML=`<div class="tw"><table style="direction:ltr"><tr><th>‖H‖</th><th>ε(h₁,h₂)</th></tr>${rows}</table></div>`+(+t4f.value===0?'<b class="ok">שואף ל-0 בכל כיוון ⇐ גזירה.</b>':'<b class="bad">בכיוונים אלכסוניים נשאר ±√2 ≈ ±1.414 ⇐ לא גזירה.</b> (בצירים: 0.)');fixBidi(t4out);}
+/* t5 ratio by angle */
+function draw5(){const svg=t5svg;svg.innerHTML='';const x0=14,W=296,y0=100,H=80;
+ S('line',{x1:x0,y1:y0,x2:x0+W,y2:y0,stroke:css('--muted')},svg);[-Math.SQRT2,Math.SQRT2].forEach(v=>{S('line',{x1:x0,y1:y0-v/1.5*H,x2:x0+W,y2:y0-v/1.5*H,stroke:css('--line'),'stroke-dasharray':'3 3'},svg);const t=S('text',{x:x0+W-40,y:y0-v/1.5*H-4,fill:css('--muted'),'font-size':11},svg);t.textContent=(v>0?'':'−')+'√2';});
+ let d='';for(let i=0;i<=400;i++){const a=2*Math.PI*i/400;const v=Math.abs(Math.cos(a)+Math.sin(a))-Math.abs(Math.cos(a)-Math.sin(a));d+=(i?'L':'M')+(x0+a/(2*Math.PI)*W).toFixed(1)+','+(y0-v/1.5*H).toFixed(1);}
+ S('path',{d,fill:'none',stroke:css('--c-bad'),'stroke-width':2.2},svg);
+ [[0,'0'],[Math.PI/2,'90°'],[Math.PI,'180°'],[1.5*Math.PI,'270°'],[2*Math.PI,'360°']].forEach(([a,l])=>{const t=S('text',{x:x0+a/(2*Math.PI)*W-8,y:y0+H+14,fill:css('--muted'),'font-size':11},svg);t.textContent=l;});}
+/* t6 mean value path */
+function draw6(){const h=+t6h.value,k=+t6k.value,svg=t6svg;svg.innerHTML='';t6hv.textContent=h.toFixed(2);t6kv.textContent=k.toFixed(2);const s=110,ox=20,oy=0;
+ const P=(x,y)=>[ox+(x-1)*s*1.6,oy-(y-3)*s];const A=P(1,3),C=P(1,3+k),B=P(1+h,3+k),R=P(1+h,3);
+ S('polygon',{points:[A,R,B,C].map(p=>p.join(',')).join(' '),fill:'none',stroke:css('--line'),'stroke-dasharray':'4 4'},svg);
+ arrowHead(svg,A[0],A[1],C[0],C[1],css('--y'),3);arrowHead(svg,C[0],C[1],B[0],B[1],css('--x'),3);
+ const hp=(5/(8*(3+k))-1)*0; // placeholder
+ // f=x^2 y: horizontal diff = (3+k)((1+h)^2-1) = h*2(1+h')(3+k) -> 1+h' = ((1+h)^2-1)/(2h) = 1 + h/2
+ const hpr=h/2;const L=P(1+hpr,3+k);S('circle',{cx:L[0],cy:L[1],r:6,fill:css('--c-lg')},svg);
+ const kp=P(1,3+k/2);S('circle',{cx:kp[0],cy:kp[1],r:5,fill:'none',stroke:css('--c-lg'),'stroke-width':2},svg);
+ [[A,'(a,b)'],[C,'(a,b+k)'],[B,'(a+h,b+k)']].forEach(([p,t])=>{S('circle',{cx:p[0],cy:p[1],r:4,fill:css('--ink')},svg);const e=S('text',{x:p[0]+6,y:p[1]+(t==='(a,b)'?16:-8),fill:css('--ink'),'font-size':12},svg);e.textContent=t;});
+ const tot=(1+h)**2*(3+k)-3,vert=(3+k)-3,hor=(1+h)**2*(3+k)-(3+k);
+ t6out.innerHTML=`עם ${LT('f = x²y, (a,b) = (1,3)')}:<br>אנכי (ירוק): ${LT('f(1,'+f3(3+k)+') − f(1,3) = '+f3(vert)+' = k·f′_y')} (כאן ${LT('f′_y = x² = 1')}, אז כל k′ עובד)<br>אופקי (אדום): ${LT('f('+f3(1+h)+','+f3(3+k)+') − f(1,'+f3(3+k)+') = '+f3(hor))} ⇐ <b class="lg">${LT("h′ = h/2 = "+f3(hpr))}</b> (הנקודה המלאה)<br>סה״כ: ${LT(f3(vert)+' + '+f3(hor)+' = '+f3(tot))} ✓`;fixBidi(t6out);}
+/* ---------- sims ---------- */
+const SIMS={
+sim2:{title:'\\(f=e^{x(y-1)}\\): נגזרות חלקיות ב-(0,0) ובכל נקודה',steps:[
+ {t:'<span class="dx">לפי x</span>: מקפיאים \\(y=0\\) קודם. \\(f(x,0)=e^{x(0-1)}=e^{-x}\\).',s:'\\(g(x)=e^{-x}\\)'},
+ {t:'גוזרים ומציבים \\(x=0\\): \\((e^{-x})\'=-e^{-x}\\), ב-0: \\(-1\\).',s:'<span class="dx">\\(f\'_x(0,0)=-1\\)</span>'},
+ {t:'<span class="dy">לפי y</span>: מקפיאים \\(x=0\\). \\(f(0,y)=e^{0}=1\\) — פונקציה <b>קבועה</b>!',s:'\\(f(0,y)=1\\)'},
+ {t:'נגזרת של קבוע היא 0. <b>במחברת כתוב \\((1)\'|_{y=0}=1\\) — צריך 0.</b> בדיקה מהנוסחה הכללית (שלב הבא): \\(f\'_y=xe^{x(y-1)}\\), ב-(0,0): \\(0\\cdot1=0\\) ✓',s:'<span class="dy">\\(f\'_y(0,0)=0\\)</span>'},
+ {t:'בנקודה כללית: גוזרים לפי x כש-y קבוע (כלל השרשרת, הנגזרת הפנימית \\(y-1\\)).',s:'<span class="dx">\\(f\'_x(x,y)=(y-1)e^{x(y-1)}\\)</span>'},
+ {t:'לפי y כש-x קבוע (הנגזרת הפנימית של \\(x(y-1)\\) לפי y היא x). המחברת כותבת את זה גם כ-\\(e^{-x}\\cdot xe^{xy}\\) — אותו דבר.',s:'<span class="dy">\\(f\'_y(x,y)=xe^{x(y-1)}\\)</span>'}]},
+sim3:{title:'הוכחת הטענה (עבור \\(c_1\\); \\(c_2\\) באותו אופן)',steps:[
+ {m:0,t:'f גזירה ⇐ יש לינארית \\(l(h_1,h_2)=c_1h_1+c_2h_2\\) עם',s:'\\(\\displaystyle\\lim_{(h_1,h_2)\\to0}\\frac{f(x_0+h_1,y_0+h_2)-f(x_0,y_0)-c_1h_1-c_2h_2}{\\sqrt{h_1^2+h_2^2}}=0\\)'},
+ {m:1,t:'אם הגבול הכללי 0, אז גם על מסלול מסוים. בוחרים \\(h_2=0\\) (הולכים רק בכיוון x). אז \\(\\sqrt{h_1^2}=|h_1|\\).',s:'\\(\\displaystyle\\lim_{h_1\\to0}\\frac{f(x_0+h_1,y_0)-f(x_0,y_0)-c_1h_1}{|h_1|}=0\\)'},
+ {m:2,t:'מימין (\\(h_1>0\\), אז \\(|h_1|=h_1\\)): מפצלים את השבר.',s:'\\(\\displaystyle\\lim_{h_1\\to0^+}\\Big(\\frac{f(x_0+h_1,y_0)-f(x_0,y_0)}{h_1}-c_1\\Big)=0\\)'},
+ {m:2,t:'משמאל (\\(h_1<0\\), אז \\(|h_1|=-h_1\\)): אותו דבר עם מינוס — ושוב מקבלים שמנת ההפרשים שואפת ל-\\(c_1\\).',s:'\\(\\displaystyle\\lim_{h_1\\to0^-}\\Big(\\frac{f(x_0+h_1,y_0)-f(x_0,y_0)}{-h_1}+c_1\\Big)=0\\)'},
+ {m:3,t:'שני הגבולות החד-צדדיים של מנת ההפרשים שווים ל-\\(c_1\\) ⇐ הגבול קיים — וזו בדיוק ההגדרה של \\(f\'_x\\). באותו אופן (מסלול \\(h_1=0\\)) מקבלים \\(c_2=f\'_y\\).',s:'<span class="ans">\\(c_1=\\frac{\\partial f}{\\partial x}(x_0,y_0),\\ c_2=\\frac{\\partial f}{\\partial y}(x_0,y_0)\\)</span>'}]},
+sim4:{title:'הוכחה ש-\\(x^2y\\) גזירה ב-(1,3)',steps:[
+ {m:0,t:'\\(f\'_x=2xy\\Rightarrow6\\); \\(f\'_y=x^2\\Rightarrow1\\).',s:'<span class="dx">\\(f\'_x(1,3)=6\\)</span>, <span class="dy">\\(f\'_y(1,3)=1\\)</span>'},
+ {m:1,t:'לפי הטענה, אם f גזירה — זו חייבת להיות הנגזרת. עכשיו בודקים את הגבול רק איתה.',s:'<span class="ll">\\(l(h_1,h_2)=6h_1+h_2\\)</span>'},
+ {m:2,t:'\\(f(1+h_1,3+h_2)=(1+h_1)^2(3+h_2)\\), \\(f(1,3)=3\\).',s:'\\(\\dfrac{(1+h_1)^2(3+h_2)-3-6h_1-h_2}{\\sqrt{h_1^2+h_2^2}}\\)'},
+ {m:3,t:'פותחים: \\((1+2h_1+h_1^2)(3+h_2)=3+h_2+6h_1+2h_1h_2+3h_1^2+h_1^2h_2\\). ה-3, ה-\\(6h_1\\) וה-\\(h_2\\) מתבטלים.',s:'<span class="bad">\\(\\varepsilon(h_1,h_2)=\\dfrac{h_1^2h_2+2h_1h_2+3h_1^2}{\\sqrt{h_1^2+h_2^2}}\\)</span>'},
+ {m:4,t:'ערך מוחלט + אי-שוויון המשולש, ואז \\(\\frac{|h_2|}{\\sqrt{h_1^2+h_2^2}}\\le1\\) (בורוד במחברת) ו-\\(\\frac{|h_1|}{\\sqrt{h_1^2+h_2^2}}\\le1\\) (בכחול).',s:'\\(0\\le|\\varepsilon|\\le h_1^2+2|h_1|+3|h_1|\\)'},
+ {m:5,t:'אגף ימין \\(\\to0\\). לפי כלל הסנדוויץ׳ \\(\\varepsilon\\to0\\). מספרים: \\(H=(0.01,0.01)\\): \\(|\\varepsilon|\\approx0.0355\\le0.0501\\) ✓',s:'<span class="ans">f גזירה ב-(1,3), הנגזרת \\(6h_1+h_2\\)</span>'}]},
+sim5:{title:'פתרון צעד-צעד',steps:[
+ {t:'נגזרות חלקיות: על ציר x: \\(f(x,0)=|x|-|x|=0\\). על ציר y: \\(f(0,y)=|y|-|-y|=0\\).',s:'\\(f(x,0)=0,\\ f(0,y)=0\\)'},
+ {t:'פונקציות אפס ⇐ הנגזרות אפס.',s:'<span class="dx">\\(f\'_x(0,0)=0\\)</span>, <span class="dy">\\(f\'_y(0,0)=0\\)</span>'},
+ {t:'לכן אם f גזירה, הנגזרת חייבת להיות \\(l=0\\). בודקים: האם \\(\\frac{f(h_1,h_2)-0-0}{\\|H\\|}\\to0\\)?',s:'\\(\\dfrac{|h_1+h_2|-|h_1-h_2|}{\\sqrt{h_1^2+h_2^2}}\\overset?\\to0\\)'},
+ {t:'מסלול \\(h_1=h_2\\): המונה \\(|2h_1|-0=2|h_1|\\), המכנה \\(\\sqrt2|h_1|\\).',s:'\\(\\dfrac{2|h_1|}{\\sqrt2|h_1|}=\\sqrt2\\neq0\\)'},
+ {t:'הגבול (אם בכלל קיים) לא 0 ⇐ f לא גזירה, למרות שהנגזרות החלקיות קיימות.',s:'<span class="ans">f לא גזירה ב-(0,0)</span>'}]},
+sim7:{title:'הוכחת המשפט (שני משתנים)',steps:[
+ {m:0,t:'תהי \\((a,b)\\in D\\). המועמד לנגזרת: \\(f\'_x(a,b)h+f\'_y(a,b)k\\). בודקים את השבר.',s:'\\(\\dfrac{f(a+h,b+k)-f(a,b)-f\'_x(a,b)h-f\'_y(a,b)k}{\\sqrt{h^2+k^2}}\\)'},
+ {m:1,t:'משפט הערך הממוצע מחליף את \\(f(a+h,b+k)-f(a,b)\\):',s:'\\(=\\dfrac{hf\'_x(a+h\',b+k)+kf\'_y(a,b+k\')-hf\'_x(a,b)-kf\'_y(a,b)}{\\sqrt{h^2+k^2}}\\)'},
+ {m:2,t:'מקבצים לפי h ו-k.',s:'\\(=\\tfrac{h}{\\sqrt{h^2+k^2}}\\big(f\'_x(a+h\',b+k)-f\'_x(a,b)\\big)+\\tfrac{k}{\\sqrt{h^2+k^2}}\\big(f\'_y(a,b+k\')-f\'_y(a,b)\\big)\\)'},
+ {m:3,t:'\\(\\frac{|h|}{\\sqrt{h^2+k^2}}\\le1\\) — <b>חסום</b>. כש-\\((h,k)\\to0\\): גם \\(h\',k\'\\to0\\) (הם בין 0 ל-h ו-k), ולכן מ<b>רציפות</b> \\(f\'_x\\): \\(f\'_x(a+h\',b+k)\\to f\'_x(a,b)\\) — ההפרש \\(\\to0\\). כך גם עם \\(f\'_y\\).',s:'חסום · 0 + חסום · 0 \\(\\to0\\)'},
+ {m:3,t:'השבר שואף ל-0 ⇐ f גזירה ב-(a,b). כאן בדיוק השתמשנו ברציפות של החלקיות — בלעדיה ההפרשים לא חייבים לשאוף ל-0.',s:'<span class="ans">f גזירה ב-D</span> (מש״ל)'}]}
+};
+/* ---------- quiz ---------- */
+const Q={
+1:[
+ {q:'מה הקשר בין גזירות לרציפות בנקודה?',o:['רציפה ⇐ גזירה','גזירה ⇐ רציפה','הן אותו דבר בכמה משתנים','אין ביניהן שום קשר'],a:1,h:'ההרצאה הקודמת.',e:'גזירה ⇐ רציפה. ההפך לא (\\(\\sqrt{x^2+y^2}\\)).'},
+ {q:'מה הגרף של \\(L_A(H)=f(A)+l_A(H)\\) עבור f של שני משתנים?',o:['ישר במישור','עקומה במרחב','מישור משיק','ספירה סביב A'],a:2,h:'פונקציה אפינית של שני משתנים.',e:'גרף של \\(c+l_1h_1+l_2h_2\\) הוא מישור.'}],
+2:[
+ {q:'מה \\(f\'_x\\) של \\(f=x^3y^2\\)?',o:['\\(3x^2y^2\\)','\\(2x^3y\\)','\\(3x^2\\cdot2y\\)','\\(x^3y^2\\ln x\\)'],a:0,h:'y קבוע — \\(y^2\\) כמו מספר.',e:'\\(y^2\\cdot(x^3)\'=3x^2y^2\\).'},
+ {q:'מה \\(f\'_y(0,0)\\) של \\(e^{x(y-1)}\\)?',o:['1','−1','e','0'],a:3,h:'\\(f(0,y)=1\\) קבוע.',e:'נגזרת של קבוע = 0 (במחברת כתוב בטעות 1).'},
+ {q:'מה המשמעות הגאומטרית של \\(f\'_x(x_0,y_0)\\)?',o:['השיפוע של הגרף בכיוון ציר x','הגובה של הגרף בנקודה','השיפוע הכי גדול בנקודה','השטח מתחת לגרף עד x'],a:0,h:'חותכים במישור \\(y=y_0\\).',e:'שיפוע החתך — הולכים רק בכיוון x.'},
+ {q:'\\(f(x,y)=\\sin(xy)\\). מה \\(f\'_y\\)?',o:['\\(\\cos(xy)\\)','\\(x\\cos(xy)\\)','\\(y\\cos(xy)\\)','\\(-x\\cos(xy)\\)'],a:1,h:'כלל השרשרת: הנגזרת הפנימית של \\(xy\\) לפי y.',e:'\\(\\cos(xy)\\cdot x\\).'}],
+3:[
+ {q:'f גזירה ב-A עם \\(f\'_x(A)=2,\\ f\'_y(A)=-5\\). מה הנגזרת \\(l_A\\)?',o:['\\(2h_1+5h_2\\)','\\(-5h_1+2h_2\\)','\\(2h_1-5h_2+f(A)\\)','\\(2h_1-5h_2\\)'],a:3,h:'המקדמים = החלקיות, בלי קבוע.',e:'\\(l_A=2h_1-5h_2\\). (עם \\(f(A)\\) זה \\(L_A\\), האפינית.)'},
+ {q:'בהוכחת הטענה, למה מותר לבחור את המסלול \\(h_2=0\\)?',o:['כי הנגזרת לפי y תמיד 0 בנקודה A','כי גבול כללי 0 ⇐ 0 על כל מסלול','כי \\(h_2\\) בכלל לא מופיע בהגדרה של גזירות','כי כך מקבלים ‖H‖=1 בכל המסלול'],a:1,h:'משפט המסלולים מהרצאה 15.',e:'גבול בשני משתנים ⇐ אותו גבול על כל מסלול.'},
+ {q:'ל-f יש נגזרות חלקיות ב-A. מה בטוח?',o:['f גזירה ב-A','f רציפה ב-A','אף אחד מהם בוודאות','f חסומה ליד A'],a:2,h:'דוגמת \\(|x+y|-|x-y|\\) (ו-\\(\\frac{xy}{x^2+y^2}\\)).',e:'קיום חלקיות לבד לא מבטיח כלום מאלה.'},
+ {q:'אם עם l של הנגזרות החלקיות הגבול <b>לא</b> 0, מה מסיקים?',o:['צריך לנסות l אחר','f לא גזירה','f גזירה אבל לא רציפה','החלקיות חושבו לא נכון'],a:1,h:'הטענה: אין l אחר אפשרי.',e:'אם הייתה גזירה — l היה חייב להיות זה. אז לא גזירה.'}],
+4:[
+ {q:'מה \\(l\\) עבור \\(x^2y\\) ב-(2,1)?',o:['\\(4h_1+4h_2\\)','\\(2h_1+4h_2\\)','\\(4h_1+2h_2\\)','\\(h_1+4h_2\\)'],a:0,h:'\\(f\'_x=2xy=4\\), \\(f\'_y=x^2=4\\).',e:'\\(4h_1+4h_2\\).'},
+ {q:'למה \\(\\frac{|h_2|}{\\sqrt{h_1^2+h_2^2}}\\le1\\)?',o:['כי \\(h_2\\) קטן מ-1','כי \\(h_2^2\\le h_1^2+h_2^2\\)','כי בגבול תמיד \\(h_1=h_2\\)','כי השורש תמיד גדול מ-1 ליד 0'],a:1,h:'העלה בריבוע.',e:'רכיב ≤ אורך הווקטור.'},
+ {q:'אחרי הצמצום נשאר \\(\\frac{h_1^2h_2+2h_1h_2+3h_1^2}{\\sqrt{h_1^2+h_2^2}}\\). איך מראים שזה → 0?',o:['מציבים \\(h_1=h_2=0\\) ישירות בתוך השבר','בודקים רק את המסלול \\(h_2=0\\)','לופיטל לפי \\(h_1\\)','חסם שתלוי רק ב-\\(h_1\\) + סנדוויץ׳'],a:3,h:'מה כתוב במחברת?',e:'חסם שלא תלוי בכיוון ושואף ל-0.'}],
+5:[
+ {q:'מה \\(f(x,0)\\) עבור \\(|x+y|-|x-y|\\)?',o:['\\(2|x|\\)','\\(0\\)','\\(|x|\\)','\\(-2|x|\\)'],a:1,h:'\\(|x|-|x|\\).',e:'0 ⇐ \\(f\'_x(0,0)=0\\).'},
+ {q:'מה הערך של היחס על המסלול \\(h_1=h_2\\)?',o:['\\(\\sqrt2\\)','\\(0\\)','\\(2\\)','\\(\\frac1{\\sqrt2}\\)'],a:0,h:'\\(\\frac{2|h_1|}{\\sqrt2|h_1|}\\).',e:'\\(\\sqrt2\\neq0\\) ⇐ לא גזירה.'},
+ {q:'מה הדוגמה הזו מלמדת?',o:['שגזירה ⇐ רציפה','שרציפה ⇐ גזירה','שקיום חלקיות לא מספיק לגזירות','שאין נגזרות חלקיות בראשית'],a:2,h:'מה קיים ומה לא?',e:'חלקיות קיימות (0,0), ובכל זאת לא גזירה.'}],
+6:[
+ {q:'במשפט הערך הממוצע, דרך איזו פינה "הולכים"?',o:['\\((a+h,b)\\)','\\((a,b+k)\\)','\\((a+h/2,b+k/2)\\)','\\((0,0)\\)'],a:1,h:'תסתכל על הנקודות בנוסחה: \\(b+k\\) ב-\\(f\'_x\\), a ב-\\(f\'_y\\).',e:'קודם אנכי ב-x=a, אחר כך אופקי ב-y=b+k.'},
+ {q:'איזה משפט מחדו״א 1 משמש על כל קטע?',o:['ויירשטראס','רול בלבד','ערך הביניים','לגרנז׳'],a:3,h:'"קיימת נקודה שבה הנגזרת = שיפוע המיתר".',e:'לגרנז׳ על כל קטע ישר.'},
+ {q:'בדוגמה \\(f=x^2y\\), \\((a,b)=(1,3)\\), \\(h=0.5,\\ k=1\\): מה h′?',o:['0.5','0.125','0.25','1'],a:2,h:'\\(4(1+h\')=5\\).',e:'\\(h\'=0.25=h/2\\).'}],
+7:[
+ {q:'מה המשפט אומר?',o:['גזירה ⇐ חלקיות רציפות','חלקיות קיימות ⇐ גזירה','חלקיות רציפות ⇐ גזירה','רציפה ⇐ חלקיות רציפות'],a:2,h:'הכותרת של הסעיף.',e:'צריך רציפות של החלקיות, לא רק קיום.'},
+ {q:'בהוכחה, איפה משתמשים ברציפות של \\(f\'_x\\)?',o:['כדי ש-\\(f\'_x(a+h\',b+k)\\to f\'_x(a,b)\\)','כדי ש-\\(\\frac{h}{\\sqrt{h^2+k^2}}\\) יהיה חסום','כדי למצוא את h′','כדי ש-D תהיה פתוחה'],a:0,h:'מה צריך לשאוף ל-0 בסוגריים?',e:'ההפרש בסוגריים → 0 בגלל רציפות החלקית.'},
+ {q:'למה \\(f=e^{x(y-1)}\\) גזירה בכל ℝ²?',o:['כי היא חסומה','כי \\(f(0,0)=1\\)','כי היא רציפה','כי החלקיות שלה רציפות בכל מקום'],a:3,h:'החלקיות: \\((y-1)e^{x(y-1)}\\), \\(xe^{x(y-1)}\\).',e:'אלמנטריות ⇐ רציפות ⇐ (המשפט) גזירה.'}],
+8:[
+ {q:'\\(f=x^2+3xy\\). מה \\(l_A\\) ב-A=(1,1)?',o:['\\(5h_1+3h_2\\)','\\(2h_1+3h_2\\)','\\(5h_1+h_2\\)','\\(3h_1+5h_2\\)'],a:0,h:'\\(f\'_x=2x+3y\\), \\(f\'_y=3x\\).',e:'\\(5h_1+3h_2\\) (והחלקיות רציפות ⇐ גזירה).'},
+ {q:'המישור המשיק ל-\\(x^2y\\) ב-(1,3) הוא:',o:['\\(z=6(x-1)+(y-3)\\)','\\(z=3+(x-1)+6(y-3)\\)','\\(z=3+6(x-1)+(y-3)\\)','\\(z=3+6x+y\\)'],a:2,h:'\\(f(A)+l(x-1,y-3)\\).',e:'\\(3+6(x-1)+(y-3)\\).'},
+ {q:'איזו טענה <b>לא</b> נכונה?',o:['גזירה ⇐ יש חלקיות','חלקיות רציפות ⇐ גזירה','גזירה ⇐ רציפה','יש חלקיות ⇐ גזירה'],a:3,h:'\\(|x+y|-|x-y|\\).',e:'קיום חלקיות לא מספיק.'}]
+};
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ typeset(box.querySelector('.head'));show();}
+const KEY='l17-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){done++;if(saved[k].f)first++;}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ if(done===total)document.getElementById('endmsg').textContent=`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`;else document.getElementById('endmsg').textContent='';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=(i,first)=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);if(s.ok)upd();else{let d=0;}};
+  div.append(el);});
+ typeset(div);}
+function upd2(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ document.getElementById('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+upd=upd2;
+document.getElementById('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+/* ---------- init ---------- */
+function redrawAll(){draw2();drawImpl();draw4();draw5();draw6();}
+t2f.onchange=draw2;t2d.onchange=draw2;t4f.onchange=draw4;t4a.oninput=draw4;t6h.oninput=draw6;t6k.oninput=draw6;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();['sim2','sim3','sim4','sim5','sim7'].forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>
+
+</body></html>

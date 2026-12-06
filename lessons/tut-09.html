@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — תרגול 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+
+:root{--c-px:#c53030;--c-py:#2f855a;--c-m:#c05621;--c-sub:#7a3fd1;--c-tay:#a16207;--c-up:#6b7f1a;--c-h:#b7791f;--c-tan:#6b7f1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-px:#fc8181;--c-py:#68d391;--c-m:#fbad6e;--c-sub:#c4a0ff;--c-tay:#facc15;--c-up:#b5c94a;--c-h:#f6c453;--c-tan:#b5c94a}}
+:root[data-theme="dark"]{--c-px:#fc8181;--c-py:#68d391;--c-m:#fbad6e;--c-sub:#c4a0ff;--c-tay:#facc15;--c-up:#b5c94a;--c-h:#f6c453;--c-tan:#b5c94a}
+.px{color:var(--c-px);font-weight:700}.py{color:var(--c-py);font-weight:700}.mm{color:var(--c-m);font-weight:700}.sub{color:var(--c-sub);font-weight:700}.tay{color:var(--c-tay);font-weight:700}.up{color:var(--c-up);font-weight:700}.hh{color:var(--c-h);font-weight:700}
+canvas.hm{display:block;margin:8px auto;border:1px solid var(--line);border-radius:10px;max-width:100%}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — תרגול 9</h1>
+<div class="pages">לוזון · מחברת "תרגול 9 ליעד", 7 עמודים · המשך גבולות, רציפות, נגזרות חלקיות, דיפרנציאביליות</div>
+<div class="credit">קרדיט לסיכומים של יעד לוזון מהדרייב 😊 ולעידו דוד צייג!</div>
+
+<div class="legend">
+ <span class="mm">הפרמטר m (שיפוע המסלול)</span><span class="ln">מסלול ישר y=mx</span><span class="sub">הצבה t</span><span class="tay">שארית טיילור</span><span class="up">חסם עליון</span><span class="li">הגבול L</span><span class="px">∂f/∂x</span><span class="py">∂f/∂y</span><span class="hh">הצעד h, k</span><span class="ok">מתקיים</span><span class="bad">נכשל / שארית</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · גבול שתלוי במסלול</a></li>
+ <li><a href="#s2">2 · גבול עם טיילור</a></li>
+ <li><a href="#s3">3 · גבולות עם חזקה</a></li>
+ <li><a href="#s4">4 · רציפות עם פרמטר m</a></li>
+ <li><a href="#s5">5 · נגזרת חלקית</a></li>
+ <li><a href="#s6">6 · תרגיל: x³/(x²+y²)</a></li>
+ <li><a href="#s7">7 · דיפרנציאביליות</a></li>
+ <li><a href="#s8">8 · תרגיל: ∛(xy)</a></li>
+ <li><a href="#s9">9 · סיכום ומבחן</a></li>
+</ul>
+
+<div class="box note"><b>איפה זה בקורס?</b>זה ההמשך של תרגול 8 (גבול לפי ההגדרה). הנושאים מתאימים להרצאות 14 עד 17: גבול לפי מסלולים, רציפות, נגזרות חלקיות ודיפרנציאביליות. כשמשהו כבר הוסבר בהרצאה, כתבתי לאיזו הרצאה לחזור.</div>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 9</span>
+<h2>גבול שתלוי במסלול</h2>
+<div class="pages">עמוד 1, למעלה</div>
+<p>\[\lim_{(x,y)\to(0,0)}\frac{\sin(xy)}{x^2+y^2}\]</p>
+<div class="box mine"><b>מה זה "גבול לפי מסלול"? (דוגמה עם מספרים — שלי)</b>
+<ol>
+<li><b>שלב 1 – מה יש.</b> נקודה \((x,y)\) מתקרבת ל-\((0,0)\). ב-ℝ² אפשר להגיע מכל כיוון, לא רק משמאל ומימין.</li>
+<li><b>שלב 2 – בוחרים דרך.</b> <span class="ln">הישר \(y=2x\)</span> (כלומר <span class="mm">\(m=2\)</span>). על הדרך הזאת הנקודות הן \((x,2x)\): למשל \((0.1,0.2)\), \((0.01,0.02)\).</li>
+<li><b>שלב 3 – מחשבים.</b> ב-\((0.1,0.2)\): \(\sin(0.02)/(0.01+0.04)=0.019999/0.05\approx0.4\).
+<div class="st">(0.1, 0.2)   -> 0.39999
+(0.01, 0.02) -> 0.40000</div></li>
+<li><b>שלב 4 – דרך אחרת.</b> על <span class="ln">\(y=0\)</span> (\(m=0\)): \(\sin0/x^2=0\). כלומר על ציר x הערך 0.</li>
+<li><b>שלב 5 – המסקנה.</b> שתי דרכים, שתי תשובות (0.4 מול 0). לכן <b class="bad">אין גבול</b>.</li>
+</ol></div>
+<div class="sim" id="sim1"></div>
+<div class="box rule"><b>הכלל לזכור (המסגרת הירוקה במחברת)</b>אם הגבול <b>היה</b> קיים, הוא היה יוצא אותו דבר בכל מסלול. לכן: שני מסלולים עם ערכים שונים ⇐ אין גבול. אבל: מסלולים רק <b>מפריכים</b>. אי אפשר להוכיח שגבול קיים רק מכך שכל הישרים נותנים אותו ערך (דוגמה: \(x^2y/(x^4+y^2)\) מהרצאה 14).</div>
+<div class="tool"><h4>המחשה: מפת הצבעים של f והישר y = mx</h4>
+<div class="ctrl"><label>m = <input type="range" id="t1m" min="-3" max="3" step="0.25" value="1"><b id="t1mv" class="mm"></b></label></div>
+<canvas class="hm" id="t1c" width="260" height="260"></canvas>
+<div class="out" id="t1out"></div>
+<p style="font-size:14px;color:var(--muted)">כתום = ערך חיובי, כחול = שלילי. ליד הראשית הצבע תלוי <b>בכיוון</b> — סימן שאין גבול.</p></div>
+<div class="box note"><b>מילים ומושגים</b><ul>
+<li><b>"גבול מוגדר"</b> בציור במחברת = גבול מוכר: \(\frac{\sin u}{u}\to1\) כש-\(u\to0\). כאן \(u=mx^2\). לכן כופלים ומחלקים ב-m.</li>
+<li><b>m</b> = השיפוע של הישר. כל m נותן ישר אחר דרך הראשית.</li></ul></div>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 9</span>
+<h2>גבול עם טיילור</h2>
+<div class="pages">עמוד 1, למטה</div>
+<p>\[\lim_{(x,y)\to(0,0)}\frac{\cos x-1+\frac{x^2}{2}}{x^2+y^2}\]</p>
+<div class="box mine"><b>מה זה פיתוח טיילור של cos, ולמה הוא עוזר? (שלי, עם מספרים)</b>
+<ol>
+<li><b>שלב 1.</b> ליד 0: \(\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}-\dots\)</li>
+<li><b>שלב 2.</b> במונה מחסרים בדיוק את שני האיברים הראשונים: \(\cos x-1+\frac{x^2}{2}=\frac{x^4}{24}-\dots\) נשארת רק <span class="tay">השארית</span>.</li>
+<li><b>שלב 3 – מספרים.</b> \(x=0.1\): \(\cos0.1=0.995004165\). אז המונה \(=0.995004165-1+0.005=0.000004165\). ו-\(\frac{0.1^4}{24}=0.000004167\). כמעט זהה!
+<div class="st">x = 0.1 : numerator = 0.000004165
+          x^4/24    = 0.000004167</div></li>
+<li><b>שלב 4.</b> המונה קטן כמו \(x^4\), והמכנה גדול כמו \(x^2\). לכן המנה הולכת ל-0.</li>
+</ol></div>
+<div class="sim" id="sim2"></div>
+<div class="box note"><b>מילים ומושגים</b><ul>
+<li><b>\(o(x^2)\)</b> ("או קטן של x בריבוע") = משהו שהולך ל-0 <b>מהר יותר</b> מ-\(x^2\): \(\frac{o(x^2)}{x^2}\to0\).</li>
+<li><b>סנדוויץ׳ עם ערך מוחלט</b>: אם \(0\le|f|\le g\) ו-\(g\to0\), אז \(|f|\to0\), ולכן \(f\to0\) (כתוב בירוק במחברת).</li></ul></div>
+<div class="box warn"><b>הערה שלי — תיקון קטן במחברת</b>במחברת חוסמים \(\frac{|o(x^2)|}{x^2+y^2}\le\frac{|o(x^2)|}{x^2}\). זה מחלק ב-\(x^2\), ועל ציר y (\(x=0\)) זה חילוק ב-0. שם המונה הוא 0 בכל מקרה, אז המסקנה נכונה, אבל דרך נקייה יותר:
+\[\left|\cos x-1+\tfrac{x^2}{2}\right|\le\frac{x^4}{24}\le\frac{(x^2+y^2)^2}{24}\ \Rightarrow\ |f|\le\frac{x^2+y^2}{24}\to0.\]
+(האי-שוויון הראשון נובע משארית לגרנז׳ בטיילור, כי \(|\cos c|\le1\).) בנוסף: המונה בעצם \(O(x^4)\), יותר חזק מ-\(o(x^2)\).</div>
+<div class="tool"><h4>המחשה: הערך הגדול ביותר של |f| על מעגל ברדיוס r</h4>
+<div class="ctrl"><label>r = <input type="range" id="t2r" min="-3" max="0" step="0.1" value="-1"><b id="t2rv"></b></label></div>
+<div class="out" id="t2out"></div></div>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 9</span>
+<h2>גבולות עם חזקה</h2>
+<div class="pages">עמוד 2</div>
+<h3>דוגמה א: באינסוף</h3>
+<p>\[\lim_{\substack{x\to\infty\\y\to\infty}}\left(\frac{xy}{x^2+y^2}\right)^{x^2}\]</p>
+<div class="box mine"><b>מאיפה החסם \(xy\le\frac{x^2+y^2}{2}\)? (שלי, עם מספרים)</b>
+<ol>
+<li><b>שלב 1.</b> ריבוע תמיד ≥ 0: \(0\le(x-y)^2=x^2-2xy+y^2\).</li>
+<li><b>שלב 2.</b> מעבירים אגף: \(2xy\le x^2+y^2\), כלומר \(xy\le\frac{x^2+y^2}{2}\).</li>
+<li><b>שלב 3 – מספרים.</b> \(x=3,\ y=5\): \(xy=15\), ו-\(\frac{9+25}{2}=17\). אכן \(15\le17\).</li>
+<li><b>שלב 4.</b> לכן הבסיס \(\frac{xy}{x^2+y^2}\le\frac12\). בדוגמה: \(\frac{15}{34}\approx0.44\le0.5\).</li>
+</ol></div>
+<div class="sim" id="sim3a"></div>
+<h3>דוגמה ב: \(0^0\)</h3>
+<p>\[\lim_{(x,y)\to(0,0)}(x^2+y^2)^{x^2+y^2}\]</p>
+<div class="sim" id="sim3b"></div>
+<div class="tool"><h4>המחשה: \(t^t\) כש-\(t\to0^+\)</h4>
+<div class="ctrl"><label>t = <input type="range" id="t3t" min="-4" max="0.3" step="0.05" value="-1"><b id="t3tv" class="sub"></b></label></div>
+<svg class="pl" id="t3svg" viewBox="-20 -150 300 170" width="300" height="170"></svg>
+<div class="out" id="t3out"></div></div>
+<div class="box note"><b>מילים ומושגים</b><ul>
+<li><b>\(0^0\)</b> = "מקרה לא מוגדר": בסיס שהולך ל-0 וחזקה שהולכת ל-0. התשובה יכולה להיות כל דבר, לכן מחשבים.</li>
+<li><b>הטריק</b> \(a^b=e^{b\ln a}\): מעביר את החזקה למכפלה, ואז לופיטל.</li>
+<li><b>הצבה</b> <span class="sub">\(t=x^2+y^2\)</span>: הגבול בשני משתנים הופך לגבול במשתנה אחד, כי f תלויה רק ב-t. כש-\((x,y)\to(0,0)\) מתקיים \(t\to0^+\).</li></ul></div>
+<div class="box warn"><b>הערה שלי</b>בדוגמה א צריך \(x,y>0\) (במחברת: "עבור x, y גדולים מספיק הביטוי חיובי"). אם למשל \(x\to+\infty\) ו-\(y\to-\infty\), הבסיס שלילי, והחזקה \(x^2\) (לא תמיד מספר שלם) לא מוגדרת.</div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 9</span>
+<h2>רציפות עם פרמטר m</h2>
+<div class="pages">עמוד 3</div>
+<p><b>הגדרה:</b> \(f:\mathbb R^n\to\mathbb R\) רציפה ב-\(x_0\) אם \(\lim_{x\to x_0}f(x)=f(x_0)\). (שלושה דברים: הגבול קיים, f מוגדרת שם, והם שווים.)</p>
+<p><b>תרגיל:</b> לאילו ערכי <span class="mm">m</span> הפונקציה רציפה בראשית?
+\[f(x,y)=\begin{cases}\dfrac{x^m\sin y}{x^2+4y^2},&(x,y)\neq(0,0)\\[4pt]0,&(x,y)=(0,0)\end{cases}\]</p>
+<div class="box mine"><b>מה זה "רציפה בנקודה"? (דוגמה עם מספרים — שלי)</b>
+<ol>
+<li><b>שלב 1.</b> ניקח <span class="mm">\(m=2\)</span> ונקודה קרובה \((0.1,0.1)\).</li>
+<li><b>שלב 2.</b> \(f=\frac{0.01\cdot\sin0.1}{0.01+0.04}=\frac{0.000998}{0.05}\approx0.02\). קרוב ל-\(f(0,0)=0\) ✓</li>
+<li><b>שלב 3.</b> ניקח <span class="mm">\(m=1\)</span> באותה נקודה: \(f=\frac{0.1\cdot0.0998}{0.05}\approx0.2\). ב-\((0.01,0.01)\): \(\approx0.2\) שוב. לא מתקרב ל-0 ✗</li>
+<li><b>שלב 4.</b> כלומר עם \(m=1\) הערכים "נתקעים" על 0.2 לאורך \(y=x\), לכן לא רציפה.</li>
+</ol></div>
+<div class="sim" id="sim4"></div>
+<div class="box note"><b>מאיפה \(4|xy|\le x^2+4y^2\)?</b> אותו טריק כמו בסעיף 3: \(0\le(x-2y)^2=x^2-4xy+4y^2\). עם ערך מוחלט: גם \(0\le(x+2y)^2\), ולכן \(4|xy|\le x^2+4y^2\). מספרים: \(x=1,\ y=1\): \(4\le5\) ✓.</div>
+<div class="box warn"><b>הערות שלי</b><ul>
+<li>במחברת כתוב \(\sin y\le y\). הנכון: \(|\sin y|\le|y|\) (ל-\(y<0\) בלי ערך מוחלט זה לא נכון, למשל \(y=-1\): \(\sin(-1)=-0.84>-1\)).</li>
+<li>מניחים ש-m מספר טבעי (או שלם), כי \(x^m\) עם \(x<0\) ו-m לא שלם לא מוגדר.</li>
+<li>במקרה \(m<1\) (למשל \(m=0\)) הגבול על \(y=x\) הוא \(\pm\infty\) — לפי הצד, כמו במחברת.</li></ul></div>
+<div class="tool"><h4>המחשה: f לאורך y = x, לפי m</h4>
+<div class="ctrl"><label>m = <select id="t4m"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label><label>x = <input type="range" id="t4x" min="-3" max="-0.3" step="0.1" value="-1"><b id="t4xv"></b></label></div>
+<div class="out" id="t4out"></div></div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 9</span>
+<h2>נגזרת חלקית</h2>
+<div class="pages">עמוד 4, למעלה (כמו הרצאה 17)</div>
+<p><b>הגדרה:</b> תהא \(f(x_1,\dots,x_n)\) מוגדרת בתחום \(D\subseteq\mathbb R^n\) ותהא \(x_0=(x_1^0,\dots,x_n^0)\) נקודה פנימית. הנגזרת החלקית לפי \(x_i\):
+\[\frac{\partial f}{\partial x_i}(x_0)=\lim_{h\to0}\frac{f(x_1^0,\dots,x_i^0+h,\dots,x_n^0)-f(x_1^0,\dots,x_n^0)}{h}\]
+אם הגבול קיים. סימון נוסף: \(f'_{x_i}(x_0)\).</p>
+<p><b>במילים (המחברת):</b> מקפיאים את כל המשתנים חוץ מ-\(x_i\), וגוזרים כמו פונקציה של משתנה אחד.</p>
+<div class="box mine"><b>הדוגמה מהלוח: \(f(x,y)=x^2+y^2\) בנקודה \((1,0)\)</b>
+<ol>
+<li><b>שלב 1 – מקפיאים y=0.</b> מקבלים פונקציה של x בלבד: \(f(x,0)=x^2\). זו העקומה הירוקה על הפרבולואיד בציור.</li>
+<li><b>שלב 2 – גוזרים.</b> \((x^2)'=2x\). ב-\(x=1\): <span class="px">\(f'_x(1,0)=2\)</span>.</li>
+<li><b>שלב 3 – מקפיאים x=1.</b> \(f(1,y)=1+y^2\) (העקומה הסגולה). גוזרים: \(2y\). ב-\(y=0\): <span class="py">\(f'_y(1,0)=0\)</span>.</li>
+<li><b>שלב 4 – בדיקה במספרים.</b> \(h=0.01\): \(\frac{f(1.01,0)-f(1,0)}{0.01}=\frac{1.0201-1}{0.01}=2.01\approx2\) ✓</li>
+</ol>
+<div class="st">f_x(1,0) = 2   (slope along x)
+f_y(1,0) = 0   (slope along y: bottom of 1+y^2)</div></div>
+<div class="tool"><h4>המחשה: חתך של \(x^2+y^2\) ושיפוע המשיק</h4>
+<div class="ctrl"><label>a = <input type="range" id="t5a" min="-1.5" max="1.5" step="0.1" value="1"><b id="t5av"></b></label><label>b = <input type="range" id="t5b" min="-1.5" max="1.5" step="0.1" value="0"><b id="t5bv"></b></label><label>כיוון: <select id="t5d"><option value="x">לפי x (מקפיאים y=b)</option><option value="y">לפי y (מקפיאים x=a)</option></select></label><label>h = <input type="range" id="t5h" min="0.01" max="1" step="0.01" value="0.5"><b id="t5hv" class="hh"></b></label></div>
+<svg class="pl" id="t5svg" viewBox="-160 -170 320 200" width="320" height="200"></svg>
+<div class="out" id="t5out"></div></div>
+<div class="box rule"><b>הכלל לזכור</b>\(\frac{\partial f}{\partial x}\) = השיפוע של הגרף כשהולכים רק בכיוון x. מקפיאים את השאר ⇐ גוזרים רגיל.</div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 9</span>
+<h2>תרגיל: נגזרות חלקיות של \(x^3/(x^2+y^2)\)</h2>
+<div class="pages">עמודים 4 עד 5</div>
+<p>חשבו את הנגזרות החלקיות בכל נקודה:
+\[f(x,y)=\begin{cases}\dfrac{x^3}{x^2+y^2},&(x,y)\neq(0,0)\\[4pt]0,&(x,y)=(0,0)\end{cases}\]</p>
+<p><b>מפת שלבים</b> (אותה מפה לכל פונקציה "מפוצלת"):</p>
+<ol class="map" id="map6"><li>מחוץ לראשית: כללי גזירה</li><li>בראשית: לפי ההגדרה</li><li>מחברים לתשובה אחת</li><li>(ב) בודקים רציפות של הנגזרות</li></ol>
+<div class="box note"><b>למה בראשית חייבים הגדרה?</b> בראשית f מוגדרת בנפרד (הערך 0), ואין "נוסחה" לגזור. מחוץ לראשית f אלמנטרית ⇐ גוזרים בכללים (מנה). דוגמה שלי למה זה חשוב: אם מציבים \((0,0)\) בנוסחה של \(f_x\) יוצא \(\frac00\) — חסר משמעות.</div>
+<div class="sim" id="sim6"></div>
+<div class="box warn"><b>הערה שלי</b>סעיף ב (האם הנגזרות רציפות ב-\((0,0)\)?) נשאר במחברת "לבית". השלמתי אותו בסימולציה (צעדים 7 עד 9): <b class="bad">שתיהן לא רציפות</b> בראשית.</div>
+<div class="tool"><h4>המחשה: ערכי הנגזרות על קרן בזווית θ (סעיף ב)</h4>
+<div class="ctrl"><label>θ = <input type="range" id="t6t" min="0" max="180" step="5" value="45"><b id="t6tv"></b></label></div>
+<div class="out" id="t6out"></div>
+<p style="font-size:14px;color:var(--muted)">שתי הנגזרות תלויות רק בזווית, לא במרחק r. לכן ליד הראשית מופיעים כל הערכים — ואין גבול.</p></div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 9</span>
+<h2>דיפרנציאביליות</h2>
+<div class="pages">עמודים 5 עד 6 (כמו הרצאות 16 ו-17)</div>
+<h3>למה צריך מושג חדש?</h3>
+<p>במשתנה אחד: גזירה ⇐ רציפה. המחברת מראה שעם נגזרות <b>חלקיות</b> זה לא עובד:</p>
+<p>\[f(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2},&(x,y)\neq(0,0)\\[4pt]0,&(x,y)=(0,0)\end{cases}\]</p>
+<div class="sim" id="sim7"></div>
+<div class="box rule"><b>מסקנה (בירוק במחברת)</b>קיום נגזרות חלקיות <b>לא</b> מבטיח רציפות (בניגוד למקרה של משתנה אחד). הנגזרות החלקיות רואות רק את שני הצירים.</div>
+<h3>ההגדרה</h3>
+<p>\(f:\mathbb R^2\to\mathbb R\) <b>דיפרנציאבילית</b> ב-\((x_0,y_0)\) אם:
+\[\lim_{(h,k)\to(0,0)}\frac{f(x_0+h,y_0+k)-f(x_0,y_0)-\frac{\partial f}{\partial x}(x_0,y_0)\,h-\frac{\partial f}{\partial y}(x_0,y_0)\,k}{\sqrt{h^2+k^2}}=0\]
+המכנה \(\sqrt{h^2+k^2}=\|(h,k)\|\).</p>
+<div class="box mine"><b>מה בודקת ההגדרה? (דוגמה עם מספרים — שלי)</b>
+<ol>
+<li><b>שלב 1.</b> \(f=x^2+y^2\) ב-\((1,0)\): <span class="px">\(f_x=2\)</span>, <span class="py">\(f_y=0\)</span>. ה"ניחוש הלינארי" לשינוי: \(2h+0k\).</li>
+<li><b>שלב 2.</b> צעד \(h=0.1,\ k=0.1\): השינוי האמיתי \(f(1.1,0.1)-f(1,0)=1.22-1=0.22\). הניחוש: \(0.2\).</li>
+<li><b>שלב 3.</b> <span class="bad">השארית</span> \(=0.22-0.2=0.02\). מחלקים באורך הצעד \(\sqrt{0.02}\approx0.141\): יוצא \(\approx0.141\).</li>
+<li><b>שלב 4.</b> עם צעד פי 10 קטן (\(h=k=0.01\)): שארית \(0.0002\), חלקי \(0.0141\) ⇐ \(\approx0.0141\). הולך ל-0 ✓ ⇐ דיפרנציאבילית.</li>
+</ol>
+<div class="st">step 0.1  : remainder/|step| = 0.141
+step 0.01 : remainder/|step| = 0.0141  -> 0</div></div>
+<div class="box note"><b>למה מחלקים ב-\(\sqrt{h^2+k^2}\)?</b> כל שארית קטנה כש-\((h,k)\to0\). הדרישה היא שהיא תהיה קטנה <b>יותר מהר</b> מאורך הצעד. אחרת הקירוב הלינארי לא שווה כלום (כמו בהרצאה 16).</div>
+<h3>שתי עובדות</h3>
+<svg class="pl" id="t7svg" viewBox="0 0 460 150" width="460" height="150"></svg>
+<ul>
+<li><b>טענה:</b> אם הנגזרות החלקיות קיימות ורציפות (בסביבה של הנקודה) ⇐ f דיפרנציאבילית שם.</li>
+<li><b>משפט:</b> אם f דיפרנציאבילית בנקודה ⇐ f רציפה בה.</li>
+</ul>
+<div class="box warn"><b>הערה שלי</b>במחברת הטענה כתובה עם "קיימות ורציפות <b>בנקודה</b>". צריך שהנגזרות יהיו קיימות בסביבה של הנקודה ורציפות בה (בהרצאה 17: "חלקיות רציפות בתחום פתוח ⇐ גזירה"). וגם: ההגדרה דורשת שהגבול יהיה <b>שווה ל-0</b>, לא רק קיים.</div>
+<div class="box rule"><b>איך משתמשים בזה?</b> המשפט נותן דרך מהירה להראות "לא דיפרנציאבילית": אם f לא רציפה ⇐ לא דיפרנציאבילית. כך \(\frac{xy}{x^2+y^2}\) לא דיפרנציאבילית בראשית.</div>
+<div class="quiz" data-sec="7"></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s8">
+<span class="secno">8 / 9</span>
+<h2>תרגיל: האם \(\sqrt[3]{xy}\) דיפרנציאבילית בראשית?</h2>
+<div class="pages">עמודים 6 עד 7</div>
+<p>\(f(x,y)=\sqrt[3]{xy}\). קבעו אם f דיפרנציאבילית בראשית ומצאו את הנגזרות החלקיות (אם קיימות).</p>
+<p><b>מפת שלבים</b> (המתכון לבדיקת דיפרנציאביליות לפי ההגדרה):</p>
+<ol class="map" id="map8"><li>נגזרות חלקיות בנקודה</li><li>מציבים בהגדרה</li><li>בודקים אם הגבול 0</li><li>מסקנה</li></ol>
+<div class="sim" id="sim8"></div>
+<div class="box note"><b>למה זה מפתיע?</b> f רציפה בראשית (\(|\sqrt[3]{xy}|\to0\)) ויש לה נגזרות חלקיות (שתיהן 0). ובכל זאת היא לא דיפרנציאבילית. כלומר: רציפה + חלקיות קיימות <b>לא</b> מספיק.</div>
+<div class="box warn"><b>הערה שלי</b>במחברת \(\sqrt{h^2+h^2}=\sqrt2\,h\). בדיוק זה \(\sqrt2\,|h|\). עם \(h\to0^-\) המנה הולכת ל-\(-\infty\). בכל מקרה היא לא 0, אז המסקנה זהה.</div>
+<div class="tool"><h4>המחשה: השארית חלקי אורך הצעד, לפי כיוון θ</h4>
+<div class="ctrl"><label>θ = <input type="range" id="t8t" min="0" max="180" step="5" value="45"><b id="t8tv"></b></label><label>r = <input type="range" id="t8r" min="-6" max="0" step="0.5" value="-1"><b id="t8rv"></b></label></div>
+<div class="out" id="t8out"></div></div>
+<div class="quiz" data-sec="8"></div>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="s9">
+<span class="secno">9 / 9</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>שאלה</th><th>מה עושים</th><th>דוגמה מהתרגול</th></tr>
+<tr><td>להראות שאין גבול</td><td>שני מסלולים עם ערכים שונים</td><td>\(\frac{\sin(xy)}{x^2+y^2}\) על \(y=mx\) ⇐ \(\frac{m}{1+m^2}\)</td></tr>
+<tr><td>להראות שיש גבול</td><td>חסם \(|f-L|\le g\to0\) (סנדוויץ׳)</td><td>טיילור של cos; \(\left(\frac{xy}{x^2+y^2}\right)^{x^2}\le\left(\frac12\right)^{x^2}\)</td></tr>
+<tr><td>f תלויה רק ב-\(x^2+y^2\)</td><td>הצבה \(t=x^2+y^2\)</td><td>\(t^t\to1\)</td></tr>
+<tr><td>רציפות בנקודה מיוחדת</td><td>גבול = ערך</td><td>\(\frac{x^m\sin y}{x^2+4y^2}\): רציפה אמ"מ \(m>1\)</td></tr>
+<tr><td>נגזרת חלקית בנקודה מיוחדת</td><td>לפי ההגדרה (\(\lim_{h\to0}\))</td><td>\(\frac{x^3}{x^2+y^2}\): \(f_x(0,0)=1,\ f_y(0,0)=0\)</td></tr>
+<tr><td>דיפרנציאביליות</td><td>הגבול בהגדרה = 0? או: לא רציפה ⇐ לא</td><td>\(\frac{xy}{x^2+y^2}\), \(\sqrt[3]{xy}\): לא</td></tr>
+</table></div>
+<div class="quiz" data-sec="9"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+(function(){let t=null;try{t=localStorage.getItem('hedva2-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('hedva2-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+
+const $=id=>document.getElementById(id);
+const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.substr(i,2),16));};
+const fmt=v=>{if(!isFinite(v))return v>0?'∞':'−∞';const a=Math.abs(v);if(a!==0&&(a<1e-3||a>=1e5))return v.toExponential(2).replace('-','−');return f3(v).replace('-','−');};
+/* t1 heat map */
+function draw1(){const m=+$('t1m').value;$('t1mv').textContent=m;const c=$('t1c'),ctx=c.getContext('2d'),N=c.width,R=1;
+ const P=hex(css('--c-level')),Ng=hex(css('--c-delta')),B=hex(css('--card'));const im=ctx.createImageData(N,N);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i/(N-1)*2-1)*R,y=(1-j/(N-1)*2)*R;const r2=x*x+y*y;const v=r2?Math.sin(x*y)/r2:0;const a=Math.min(1,Math.abs(v)*2);const C=v>=0?P:Ng;const k=(j*N+i)*4;
+  for(let q=0;q<3;q++)im.data[k+q]=Math.round(B[q]*(1-a)+C[q]*a);im.data[k+3]=255;}
+ ctx.putImageData(im,0,0);ctx.strokeStyle=css('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,N/2);ctx.lineTo(N,N/2);ctx.moveTo(N/2,0);ctx.lineTo(N/2,N);ctx.stroke();
+ ctx.strokeStyle=css('--c-line');ctx.lineWidth=3;ctx.beginPath();const t=1/Math.max(1,Math.abs(m));ctx.moveTo(N/2-t*N/2,N/2+m*t*N/2);ctx.lineTo(N/2+t*N/2,N/2-m*t*N/2);ctx.stroke();
+ const L=m/(1+m*m),x=0.1,v=Math.sin(m*x*x)/((1+m*m)*x*x);
+ $('t1out').innerHTML=`על הישר ${LT('y = '+(m===1?'':m===-1?'−':String(m).replace('-','−'))+'x')}: הגבול ${LT('m/(1+m²) = '+fmt(L))}. בדיקה בנקודה ${LT('x = 0.1')}: ${LT('f = '+fmt(v))}.`+(m===0?' (על ציר x הערך 0.)':'');fixBidi($('t1out'));}
+/* t2 */
+function draw2(){const r=Math.pow(10,+$('t2r').value);$('t2rv').textContent=fmt(r);let mx=0;
+ for(let i=0;i<720;i++){const th=i/720*2*Math.PI,x=r*Math.cos(th);const v=Math.abs((Math.cos(x)-1+x*x/2)/(r*r));if(v>mx)mx=v;}
+ $('t2out').innerHTML=`הכי גדול על המעגל: ${LT('max|f| = '+fmt(mx))}. החסם שלי: ${LT('r²/24 = '+fmt(r*r/24))}. `+(mx<=r*r/24*1.0001+1e-15?'<b class="ok">החסם מתקיים ✓</b>':'')+` כשמקטינים r פי 10, ${LT('max|f|')} קטן בערך פי 100 ⇐ הולך ל-0.`;fixBidi($('t2out'));}
+/* t3 */
+function draw3(){const t=Math.pow(10,+$('t3t').value);$('t3tv').textContent=fmt(t);const svg=$('t3svg');svg.innerHTML='';const kx=130,ky=100;
+ S('line',{x1:-15,y1:0,x2:280,y2:0,stroke:css('--muted')},svg);S('line',{x1:0,y1:15,x2:0,y2:-145,stroke:css('--muted')},svg);
+ S('line',{x1:0,y1:-ky,x2:280,y2:-ky,stroke:css('--c-lim'),'stroke-dasharray':'4 4'},svg);const tl=S('text',{x:4,y:-ky-5,fill:css('--c-lim'),'font-size':12},svg);tl.textContent='1';
+ let d='';for(let i=1;i<=200;i++){const u=i/200*2.1;const v=Math.pow(u,u);if(v*ky>145)break;d+=(d?'L':'M')+(u*kx).toFixed(1)+','+(-v*ky).toFixed(1);}S('path',{d,fill:'none',stroke:css('--c-sub'),'stroke-width':2.5},svg);
+ const v=Math.pow(t,t);S('circle',{cx:t*kx,cy:-v*ky,r:5,fill:css('--c-ans')},svg);const xl=S('text',{x:265,y:14,fill:css('--muted'),'font-size':12},svg);xl.textContent='t';
+ $('t3out').innerHTML=`${LT('t = '+fmt(t))}: ${LT('t ln t = '+fmt(t*Math.log(t)))}, ולכן ${LT('t^t = e^(t ln t) = '+fmt(v))}.`+(t<0.37?' המינימום של הגרף ב-'+LT('t = 1/e ≈ 0.368')+'; משם שמאלה הערך עולה חזרה ל-1.':'');fixBidi($('t3out'));}
+/* t4 */
+function draw4(){const m=+$('t4m').value,x=Math.pow(10,+$('t4x').value);$('t4xv').textContent=fmt(x);
+ const g=s=>Math.pow(s,m)*Math.sin(s)/(5*s*s);const row=s=>`<tr><td>${LT('('+fmt(s)+', '+fmt(s)+')')}</td><td>${LT(fmt(g(s)))}</td></tr>`;
+ $('t4out').innerHTML=`<div class="tw"><table style="direction:ltr"><tr><th>נקודה על y = x</th><th>f</th></tr>${row(x)}${row(-x)}${row(x/10)}</table></div>`+
+ (m>1?`<b class="ok">m = ${m} &gt; 1:</b> הערכים הולכים ל-0 ⇐ רציפה. החסם ${LT('|x|^(m−1)/4 = '+fmt(Math.pow(x,m-1)/4))}.`:m===1?'<b class="bad">m = 1:</b> הערכים נתקעים ליד '+LT('1/5 = 0.2')+' ⇐ לא רציפה.':'<b class="bad">m = 0:</b> הערכים מתפוצצים ('+LT('+∞')+' מימין, '+LT('−∞')+' משמאל) ⇐ לא רציפה.');fixBidi($('t4out'));}
+/* t5 */
+function draw5(){const a=+$('t5a').value,b=+$('t5b').value,dir=$('t5d').value,h=+$('t5h').value;$('t5av').textContent=a;$('t5bv').textContent=b;$('t5hv').textContent=h.toFixed(2);
+ const svg=$('t5svg');svg.innerHTML='';const kx=60,ky=22;const p0=dir==='x'?a:b,other=dir==='x'?b:a;const g=t=>t*t+other*other;const col=dir==='x'?css('--c-px'):css('--c-py');
+ S('line',{x1:-155,y1:0,x2:155,y2:0,stroke:css('--muted')},svg);S('line',{x1:0,y1:25,x2:0,y2:-165,stroke:css('--muted')},svg);
+ const lab=S('text',{x:140,y:14,fill:col,'font-size':13},svg);lab.textContent=dir;
+ let d='';for(let i=0;i<=120;i++){const t=-2.5+5*i/120,v=g(t);if(v*ky>165)continue;d+=(d?'L':'M')+(t*kx).toFixed(1)+','+(-v*ky).toFixed(1);}S('path',{d,fill:'none',stroke:css('--c-graph'),'stroke-width':2.5},svg);
+ const s=2*p0,y0=g(p0);S('line',{x1:(p0-1.2)*kx,y1:-(y0-1.2*s)*ky,x2:(p0+1.2)*kx,y2:-(y0+1.2*s)*ky,stroke:col,'stroke-width':2},svg);
+ const q=(g(p0+h)-y0)/h;S('line',{x1:(p0-0.6)*kx,y1:-(y0-0.6*q)*ky,x2:(p0+h+0.6)*kx,y2:-(y0+(h+0.6)*q)*ky,stroke:css('--c-h'),'stroke-width':1.5,'stroke-dasharray':'5 4'},svg);
+ S('circle',{cx:(p0+h)*kx,cy:-g(p0+h)*ky,r:4,fill:css('--c-h')},svg);S('circle',{cx:p0*kx,cy:-y0*ky,r:5,fill:col},svg);
+ const nm=dir==='x'?'∂f/∂x':'∂f/∂y';
+ $('t5out').innerHTML=`מקפיאים ${dir==='x'?LT('y = '+b):LT('x = '+a)} ⇐ ${LT('g('+dir+') = '+dir+'² + '+f3(other*other))}. <span class="${dir==='x'?'px':'py'}">${LT(nm+'('+a+', '+b+') = 2·'+p0+' = '+f3(s))}</span> (המשיק). מנת ההפרשים עם ${LT('h = '+h.toFixed(2))}: ${LT(f3(q))} (המיתר המקווקו). כש-h קטן היא מתקרבת ל-${LT(f3(s))}.`;fixBidi($('t5out'));}
+/* t6 */
+function draw6(){const th=+$('t6t').value;$('t6tv').textContent=th+'°';const c=Math.cos(th*Math.PI/180),s=Math.sin(th*Math.PI/180);
+ const fx=c**4+3*c*c*s*s,fy=-2*s*c**3;
+ $('t6out').innerHTML=`על הקרן בזווית ${LT(th+'°')} (כל r &gt; 0): <span class="px">${LT('f_x = '+fmt(fx))}</span>, <span class="py">${LT('f_y = '+fmt(fy))}</span>.<br>בראשית: ${LT('f_x(0,0) = 1')}, ${LT('f_y(0,0) = 0')}. `+(Math.abs(fx-1)<1e-9&&Math.abs(fy)<1e-9?'בזווית הזאת שתיהן מתאימות — אבל זה רק כיוון אחד.':'<b class="bad">לא מתאים לערך בראשית</b> ⇐ הנגזרות לא רציפות שם.');fixBidi($('t6out'));}
+/* t7 diagram */
+function draw7(){const svg=$('t7svg');svg.innerHTML='';const ink=css('--ink'),ln=css('--line'),cd=css('--card');
+ const box=(x,y,t,w=120)=>{S('rect',{x:x-w/2,y:y-17,width:w,height:34,rx:9,fill:cd,stroke:ln,'stroke-width':1.5},svg);const e=S('text',{x,y:y+5,'text-anchor':'middle',fill:ink,'font-size':14,'font-weight':700},svg);e.textContent=t;};
+ box(385,35,'חלקיות רציפות',130);box(230,35,'דיפרנציאבילית',130);box(75,35,'רציפה',110);box(230,115,'חלקיות קיימות',130);
+ arrowHead(svg,318,35,298,35,css('--c-ok'),2.5);arrowHead(svg,163,35,133,35,css('--c-ok'),2.5);arrowHead(svg,230,53,230,95,css('--c-ok'),2.5);
+ S('line',{x1:163,y1:110,x2:100,y2:55,stroke:css('--c-bad'),'stroke-width':2,'stroke-dasharray':'5 4'},svg);
+ const x=S('text',{x:125,y:92,fill:css('--c-bad'),'font-size':18,'font-weight':700},svg);x.textContent='✗';}
+/* t8 */
+function draw8(){const th=+$('t8t').value,r=Math.pow(10,+$('t8r').value);$('t8tv').textContent=th+'°';$('t8rv').textContent=fmt(r);
+ const c=Math.cos(th*Math.PI/180),s=Math.sin(th*Math.PI/180);const h=r*c,k=r*s,v=Math.cbrt(h*k)/r;
+ $('t8out').innerHTML=`צעד ${LT('(h, k) = ('+fmt(h)+', '+fmt(k)+')')}, אורך ${LT(fmt(r))}. ${LT('∛(hk)/√(h²+k²) = '+fmt(v))}. `+(Math.abs(c*s)<1e-9?'על ציר: המנה 0. (רק הצירים "רואים" את הנגזרות החלקיות.)':'<b class="bad">לא 0</b>, ומקטינים את r ⇐ המנה <b>גדלה</b> (כמו '+LT('r^(−1/3)')+').');fixBidi($('t8out'));}
+/* sims */
+const SIMS={
+sim1:{title:'פתרון צעד-צעד: מסלולים ישרים \\(y=mx\\)',steps:[
+ {t:'בוחרים מסלול: <span class="ln">הישר \\(y=mx\\)</span> דרך הראשית. מציבים \\(y=mx\\) בפונקציה.',s:'\\(\\frac{\\sin(x\\cdot mx)}{x^2+m^2x^2}=\\frac{\\sin(mx^2)}{(1+m^2)x^2}\\)'},
+ {t:'רוצים לקבל את הגבול המוכר \\(\\frac{\\sin u}{u}\\). במכנה חסר <span class="mm">m</span>, אז כופלים ומחלקים ב-m (בשביל \\(m\\neq0\\)).',s:'\\(=\\frac{m}{1+m^2}\\cdot\\frac{\\sin(mx^2)}{mx^2}\\)'},
+ {t:'כש-\\(x\\to0\\) גם \\(u=mx^2\\to0\\), ולכן \\(\\frac{\\sin u}{u}\\to1\\).',s:'\\(\\lim=\\frac{m}{1+m^2}\\cdot1=\\frac{m}{1+m^2}\\)'},
+ {t:'המקרה \\(m=0\\) (ציר x): \\(f(x,0)=\\frac{\\sin0}{x^2}=0\\). זה מתאים לנוסחה: \\(\\frac{0}{1}=0\\).',s:'\\(m=0\\ \\Rightarrow\\ 0\\)'},
+ {t:'מספרים: \\(m=1\\) ⇐ \\(\\frac12\\). \\(m=2\\) ⇐ \\(\\frac25\\). \\(m=-1\\) ⇐ \\(-\\frac12\\). כל m נותן ערך אחר!',s:'\\(0,\\ \\tfrac12,\\ \\tfrac25,\\ -\\tfrac12,\\dots\\)'},
+ {t:'הגבול תלוי ב-m, כלומר במסלול. אם היה גבול, הוא היה אותו דבר בכל מסלול.',s:'<span class="ans">הגבול לא קיים</span>'}]},
+sim2:{title:'פתרון צעד-צעד: טיילור + סנדוויץ׳ (כמו במחברת)',steps:[
+ {t:'פיתוח טיילור של \\(\\cos x\\) ליד 0 עד סדר 2: \\(\\cos x=1-\\frac{x^2}{2}+o(x^2)\\).',s:'\\(\\cos x=1-\\frac{x^2}{2}+\\color{#a16207}{o(x^2)}\\)'},
+ {t:'מציבים במונה. ה-1 וה-\\(\\frac{x^2}{2}\\) מתבטלים.',s:'\\(f=\\frac{1-\\frac{x^2}2+o(x^2)-1+\\frac{x^2}2}{x^2+y^2}=\\frac{o(x^2)}{x^2+y^2}\\)'},
+ {t:'חוסמים: \\(x^2+y^2\\ge x^2\\) (כי \\(y^2\\ge0\\)). מכנה גדול יותר ⇐ שבר קטן יותר.',s:'\\(0\\le\\left|\\frac{o(x^2)}{x^2+y^2}\\right|\\le\\left|\\frac{o(x^2)}{x^2}\\right|\\)'},
+ {t:'לפי ההגדרה של \\(o(x^2)\\): \\(\\frac{o(x^2)}{x^2}\\to0\\).',s:'\\(\\left|\\frac{o(x^2)}{x^2}\\right|\\to0\\)'},
+ {t:'סנדוויץ׳: \\(|f|\\) בין 0 לבין משהו שהולך ל-0 ⇐ \\(|f|\\to0\\). ו-\\(|f|\\to0\\Rightarrow f\\to0\\).',s:'<span class="ans">\\(\\displaystyle\\lim_{(x,y)\\to(0,0)}\\frac{\\cos x-1+\\frac{x^2}{2}}{x^2+y^2}=0\\)</span>'},
+ {t:'בדיקה במספרים (שלי): \\((x,y)=(0.1,0.1)\\): מונה \\(\\approx0.000004165\\), מכנה \\(0.02\\) ⇐ \\(f\\approx0.0002\\). קטן מאוד ✓',s:'\\(f(0.1,0.1)\\approx0.0002\\)'}]},
+sim3a:{title:'פתרון צעד-צעד: \\(\\left(\\frac{xy}{x^2+y^2}\\right)^{x^2}\\) באינסוף',steps:[
+ {t:'כש-x ו-y גדולים וחיוביים, הבסיס חיובי. לכן הביטוי ≥ 0 (חסם תחתון).',s:'\\(0\\le\\left(\\frac{xy}{x^2+y^2}\\right)^{x^2}\\)'},
+ {t:'מ-\\((x-y)^2\\ge0\\) מקבלים \\(xy\\le\\frac{x^2+y^2}2\\), ולכן הבסיס \\(\\le\\frac12\\).',s:'\\(\\frac{xy}{x^2+y^2}\\le\\frac{xy}{2xy}=\\frac12\\)'},
+ {t:'חזקה חיובית שומרת על הסדר: אם \\(0\\le a\\le b\\) ו-\\(p>0\\) אז \\(a^p\\le b^p\\). כאן \\(p=x^2\\).',s:'\\(0\\le(\\dots)^{x^2}\\le\\left(\\frac12\\right)^{x^2}=\\frac1{2^{x^2}}\\)'},
+ {t:'כש-\\(x\\to\\infty\\): \\(2^{x^2}\\to\\infty\\), ולכן \\(\\frac1{2^{x^2}}\\to0\\).',s:'\\(\\frac1{2^{x^2}}\\to0\\)'},
+ {t:'סנדוויץ׳. מספרים (שלי): \\(x=y=3\\): הבסיס בדיוק \\(\\frac12\\), והביטוי \\(\\left(\\frac12\\right)^9\\approx0.002\\).',s:'<span class="ans">הגבול = 0</span>'}]},
+sim3b:{title:'פתרון צעד-צעד: \\((x^2+y^2)^{x^2+y^2}\\)',steps:[
+ {t:'הפונקציה תלויה רק ב-\\(x^2+y^2\\). מציבים <span class="sub">\\(t=x^2+y^2\\)</span>. כש-\\((x,y)\\to(0,0)\\), \\(t\\to0^+\\) (חיובי, כי לא מגיעים לראשית עצמה).',s:'\\(\\lim_{t\\to0^+}t^t\\)'},
+ {t:'זה מקרה \\(0^0\\) — לא יודעים מראש. משתמשים ב-\\(a^b=e^{b\\ln a}\\).',s:'\\(t^t=e^{t\\ln t}\\)'},
+ {t:'מחשבים את החזקה לבד: \\(t\\ln t=\\frac{\\ln t}{1/t}\\). זה מקרה \\(\\frac{-\\infty}{\\infty}\\) ⇐ לופיטל.',s:'\\(\\lim_{t\\to0^+}\\frac{\\ln t}{1/t}\\)'},
+ {t:'גוזרים מונה ומכנה: \\(\\frac{1/t}{-1/t^2}=-t\\to0\\).',s:'\\(t\\ln t\\to0\\)'},
+ {t:'\\(e^x\\) רציפה, אז מכניסים את הגבול לחזקה: \\(e^0=1\\). מספרים: \\(t=0.01\\): \\(0.01^{0.01}=e^{-0.046}\\approx0.955\\).',s:'<span class="ans">הגבול = 1</span>'}]},
+sim4:{title:'פתרון צעד-צעד: לאילו m הפונקציה רציפה?',steps:[
+ {t:'רציפה בראשית ⇔ \\(\\lim f=f(0,0)=0\\). מנסים לחסום את \\(|f|\\).',s:'רוצים: \\(|f|\\to0\\)'},
+ {t:'ערך מוחלט של מנה ומכפלה, ו-\\(|\\sin y|\\le|y|\\).',s:'\\(|f|=\\frac{|x|^m|\\sin y|}{x^2+4y^2}\\le\\frac{|x|^m|y|}{x^2+4y^2}\\)'},
+ {t:'מ-\\((x-2y)^2\\ge0\\): \\(x^2+4y^2\\ge4|xy|\\). מכנה גדול יותר ⇐ שבר קטן יותר. (על הצירים \\(f=0\\), אז מניחים \\(xy\\neq0\\).)',s:'\\(\\le\\frac{|x|^m|y|}{4|x||y|}=\\frac14|x|^{m-1}\\)'},
+ {t:'אם <span class="mm">\\(m>1\\)</span>: החזקה \\(m-1>0\\), ולכן \\(|x|^{m-1}\\to0\\). סנדוויץ׳.',s:'<b class="ok">\\(m>1\\): רציפה</b>'},
+ {t:'אם <span class="mm">\\(m\\le1\\)</span>: החסם לא עוזר. מנסים להפריך עם המסלול \\(y=x\\).',s:'\\(f(x,x)=\\frac{x^m\\sin x}{5x^2}=\\frac15x^{m-1}\\cdot\\frac{\\sin x}{x}\\)'},
+ {t:'\\(\\frac{\\sin x}{x}\\to1\\). אם \\(m=1\\): \\(x^0=1\\) ⇐ הגבול \\(\\frac15\\neq0\\). אם \\(m<1\\): \\(x^{m-1}\\to\\pm\\infty\\) (לפי הצד).',s:'\\(m=1\\Rightarrow\\tfrac15;\\quad m<1\\Rightarrow\\pm\\infty\\)'},
+ {t:'בשני המקרים לא מקבלים 0 ⇐ לא רציפה.',s:'<span class="ans">f רציפה בראשית אם ורק אם \\(m>1\\)</span>'}]},
+sim6:{title:'פתרון צעד-צעד: הנגזרות החלקיות בכל נקודה',steps:[
+ {m:0,t:'מחוץ לראשית f אלמנטרית. גוזרים לפי x עם כלל המנה \\(\\left(\\frac uv\\right)\'=\\frac{u\'v-uv\'}{v^2}\\), כש-y קבוע.',s:'<span class="px">\\(f_x=\\frac{3x^2(x^2+y^2)-2x\\cdot x^3}{(x^2+y^2)^2}=\\frac{x^4+3x^2y^2}{(x^2+y^2)^2}\\)</span>'},
+ {m:0,t:'גוזרים לפי y: \\(x^3\\) הוא קבוע, ו-\\(\\left(\\frac1{x^2+y^2}\\right)\'_y=\\frac{-2y}{(x^2+y^2)^2}\\).',s:'<span class="py">\\(f_y=\\frac{-2yx^3}{(x^2+y^2)^2}\\)</span>'},
+ {m:1,t:'בראשית לפי ההגדרה, לפי x: הולכים על ציר x, \\(f(h,0)=\\frac{h^3}{h^2}=h\\).',s:'<span class="px">\\(f_x(0,0)=\\lim_{h\\to0}\\frac{h-0}{h}=1\\)</span>'},
+ {m:1,t:'לפי y: הולכים על ציר y, \\(f(0,h)=\\frac{0}{h^2}=0\\).',s:'<span class="py">\\(f_y(0,0)=\\lim_{h\\to0}\\frac{0-0}{h}=0\\)</span>'},
+ {m:2,t:'מחברים לתשובה אחת (פונקציה מפוצלת לכל נגזרת).',s:'\\(f_x=\\begin{cases}\\frac{x^4+3x^2y^2}{(x^2+y^2)^2}&\\neq(0,0)\\\\1&=(0,0)\\end{cases}\\quad f_y=\\begin{cases}\\frac{-2yx^3}{(x^2+y^2)^2}&\\neq(0,0)\\\\0&=(0,0)\\end{cases}\\)'},
+ {m:2,t:'בדיקה במספרים (שלי) בנקודה \\((1,1)\\): \\(f_x=\\frac{1+3}{4}=1\\), \\(f_y=\\frac{-2}{4}=-\\frac12\\). ובדיקה נומרית: \\(\\frac{f(1.001,1)-f(1,1)}{0.001}\\approx1.0\\) ✓',s:'\\(f_x(1,1)=1,\\ f_y(1,1)=-\\tfrac12\\)'},
+ {m:3,t:'סעיף ב (השלמה שלי). \\(f_x\\) רציפה בראשית אם \\(\\lim f_x=1\\). על ציר x (\\(y=0\\)): \\(\\frac{x^4}{x^4}=1\\). על ציר y (\\(x=0\\)): \\(\\frac{0}{y^4}=0\\).',s:'<span class="px">\\(f_x\\)</span>: מסלולים נותנים 1 ו-0 ⇐ <b class="bad">לא רציפה</b>'},
+ {m:3,t:'\\(f_y\\) רציפה בראשית אם \\(\\lim f_y=0\\). על \\(y=x\\): \\(\\frac{-2x\\cdot x^3}{(2x^2)^2}=\\frac{-2x^4}{4x^4}=-\\frac12\\neq0\\).',s:'<span class="py">\\(f_y\\)</span>: על \\(y=x\\) יוצא \\(-\\tfrac12\\) ⇐ <b class="bad">לא רציפה</b>'},
+ {m:3,t:'סיכום: שתי הנגזרות קיימות בכל נקודה, אבל אף אחת מהן לא רציפה בראשית.',s:'<span class="ans">\\(f_x(0,0)=1,\\ f_y(0,0)=0\\); שתיהן לא רציפות ב-\\((0,0)\\)</span>'}]},
+sim7:{title:'צעד-צעד: נגזרות חלקיות קיימות, אבל f לא רציפה',steps:[
+ {t:'לפי x בראשית: על ציר x \\(f(h,0)=\\frac{0}{h^2}=0\\).',s:'<span class="px">\\(f_x(0,0)=\\lim_{h\\to0}\\frac{0-0}{h}=0\\)</span>'},
+ {t:'לפי y: אותו דבר (הפונקציה סימטרית ב-x ו-y).',s:'<span class="py">\\(f_y(0,0)=0\\)</span> — שתיהן קיימות'},
+ {t:'רציפות? בודקים מסלול \\(y=x\\): \\(f(x,x)=\\frac{x^2}{2x^2}=\\frac12\\).',s:'\\(\\lim_{x\\to0}f(x,x)=\\frac12\\)'},
+ {t:'\\(\\frac12\\neq0=f(0,0)\\) ⇐ f לא רציפה בראשית. (ועל ציר x הערך 0 ⇐ אין גבול בכלל.)',s:'<span class="ans">חלקיות קיימות, אבל f <b class="bad">לא רציפה</b></span>'}]},
+sim8:{title:'פתרון צעד-צעד: \\(\\sqrt[3]{xy}\\) בראשית',steps:[
+ {m:0,t:'נגזרת חלקית לפי x: \\(f(h,0)=\\sqrt[3]{h\\cdot0}=0\\).',s:'<span class="px">\\(f_x(0,0)=\\lim\\frac{0-0}{h}=0\\)</span>, <span class="py">\\(f_y(0,0)=0\\)</span> (אותו דבר)'},
+ {m:1,t:'מציבים בהגדרה: \\(f(0+h,0+k)=\\sqrt[3]{hk}\\), \\(f(0,0)=0\\), והנגזרות 0.',s:'\\(\\lim_{(h,k)\\to(0,0)}\\frac{\\sqrt[3]{hk}-0-0\\cdot h-0\\cdot k}{\\sqrt{h^2+k^2}}=\\lim\\frac{\\sqrt[3]{hk}}{\\sqrt{h^2+k^2}}\\)'},
+ {m:2,t:'צריך לבדוק אם הגבול הוא 0. אם הוא קיים, הוא שווה בכל מסלול — אז מספיק מסלול אחד שלא נותן 0. בוחרים \\(h=k\\).',s:'\\(\\frac{\\sqrt[3]{h^2}}{\\sqrt{2h^2}}=\\frac{|h|^{2/3}}{\\sqrt2\\,|h|}=\\frac{1}{\\sqrt2\\,|h|^{1/3}}\\)'},
+ {m:2,t:'כש-\\(h\\to0\\) המכנה הולך ל-0 ⇐ המנה ל-∞. מספרים: \\(h=0.001\\): \\(\\sqrt[3]{10^{-6}}=0.01\\), \\(\\sqrt2\\cdot0.001\\approx0.00141\\) ⇐ \\(\\approx7.07\\).',s:'\\(\\to\\infty\\neq0\\)'},
+ {m:3,t:'הגבול בהגדרה לא 0 ⇐ f לא דיפרנציאבילית בראשית.',s:'<span class="ans">f לא דיפרנציאבילית ב-\\((0,0)\\); \\(f_x(0,0)=f_y(0,0)=0\\)</span>'}]}
+};
+const Q={
+1:[
+ {q:'על המסלול \\(y=3x\\), מה הגבול של \\(\\frac{\\sin(xy)}{x^2+y^2}\\)?',o:['\\(\\frac{3}{10}\\)','\\(\\frac{1}{3}\\)','\\(\\frac{3}{4}\\)','\\(3\\)'],a:0,h:'\\(\\frac{m}{1+m^2}\\) עם m=3.',e:'\\(\\frac{3}{1+9}=\\frac3{10}\\).'},
+ {q:'למה כופלים ומחלקים ב-m בסימולציה?',o:['כדי לבטל את המכנה \\(1+m^2\\)','כדי לקבל את הגבול המוכר \\(\\frac{\\sin u}{u}\\)','כדי שהביטוי יהיה חיובי לכל m','כדי להיפטר מהמשתנה x לגמרי'],a:1,h:'מה צריך להופיע במכנה ליד \\(x^2\\)?',e:'\\(u=mx^2\\), ו-\\(\\frac{\\sin u}u\\to1\\).'},
+ {q:'שני מסלולים נתנו גבול 0. מה אפשר להסיק?',o:['שהגבול קיים ושווה 0','שהגבול לא קיים בכלל','שצריך לבדוק עוד שני מסלולים ואז זה מוכח','עדיין כלום: מסלולים רק מפריכים'],a:3,h:'האם מסלולים יכולים להוכיח קיום?',e:'אפילו כל הישרים לא מספיקים (כמו \\(x^2y/(x^4+y^2)\\)). צריך חסם.'},
+ {q:'מה הערך של \\(\\frac{\\sin(xy)}{x^2+y^2}\\) על ציר x (חוץ מהראשית)?',o:['\\(\\frac12\\) בכל נקודה','\\(1\\) בכל נקודה','\\(0\\) בכל נקודה','לא מוגדר על ציר x'],a:2,h:'\\(y=0\\) ⇐ \\(\\sin 0\\).',e:'\\(\\sin0=0\\), והמכנה \\(x^2\\neq0\\).'}],
+2:[
+ {q:'מה נשאר במונה אחרי הצבת טיילור?',o:['\\(x^2+o(x^2)\\)','\\(o(x^2)\\) בלבד','\\(1-\\frac{x^2}{2}\\)','\\(-x^2+o(x^2)\\)'],a:1,h:'ה-1 וה-\\(\\frac{x^2}{2}\\) מתבטלים.',e:'\\(1-\\frac{x^2}2+o(x^2)-1+\\frac{x^2}2=o(x^2)\\).'},
+ {q:'למה מותר לכתוב \\(\\frac{|o(x^2)|}{x^2+y^2}\\le\\frac{|o(x^2)|}{x^2}\\)?',o:['כי \\(x^2+y^2\\ge x^2\\), ומכנה גדול נותן שבר קטן','כי \\(y^2\\le0\\) ולכן המכנה המקורי קטן יותר מ-\\(x^2\\)','כי ליד הראשית מתקיים \\(x^2+y^2=x^2\\) בדיוק','כי \\(o(x^2)\\) תמיד חיובי ליד 0, אז מותר לחלק'],a:0,h:'\\(y^2\\) — חיובי או שלילי?',e:'\\(y^2\\ge0\\) ⇐ המכנה המקורי גדול יותר.'},
+ {q:'מה הבעיה הקטנה בחסם של המחברת?',o:['החסם הפוך: צריך ≥ במקום ≤ בשורה הזאת','החסם נכון רק כש-\\(y>0\\) ולא בכלל','הוא מחלק ב-\\(x^2\\), שמתאפס על ציר y','הוא שוכח את הערך המוחלט במונה'],a:2,h:'מה קורה ב-\\(x=0\\)?',e:'שם המונה 0 בכל מקרה, אבל עדיף החסם \\(\\frac{x^2+y^2}{24}\\).'},
+ {q:'אם \\(|f|\\to0\\), מה ידוע על f?',o:['\\(f\\to0\\) גם כן','f הולכת ל-1 או ל-0','f יכולה לא להתכנס','\\(f\\to0\\) רק אם f חיובית'],a:0,h:'\\(-|f|\\le f\\le|f|\\).',e:'סנדוויץ׳ בין \\(-|f|\\) ל-\\(|f|\\).'}],
+3:[
+ {q:'למה \\(\\frac{xy}{x^2+y^2}\\le\\frac12\\) (עבור \\(x,y>0\\))?',o:['כי \\(x^2+y^2\\le2xy\\) לכל x ו-y חיוביים','כי \\((x-y)^2\\ge0\\) נותן \\(2xy\\le x^2+y^2\\)','כי \\((x+y)^2\\le0\\) לכל x, y','כי המכנה תמיד שווה ל-\\(2xy\\) באינסוף'],a:1,h:'פותחים ריבוע.',e:'\\(x^2-2xy+y^2\\ge0\\).'},
+ {q:'מה הערך של \\(\\left(\\frac{xy}{x^2+y^2}\\right)^{x^2}\\) ב-\\(x=y=2\\)?',o:['\\(\\frac1{8}\\)','\\(\\frac1{4}\\)','\\(\\frac1{2}\\)','\\(\\frac1{16}\\)'],a:3,h:'הבסיס \\(\\frac{4}{8}\\), החזקה 4.',e:'\\(\\left(\\frac12\\right)^4=\\frac1{16}\\).'},
+ {q:'למה מציבים \\(t=x^2+y^2\\) בדוגמה ב?',o:['כי f תלויה רק ב-\\(x^2+y^2\\)','כי כך מקבלים גבול באינסוף','כי \\(t\\) הוא תמיד שלילי ליד 0','כי זו הצבה שמבטלת את החזקה'],a:0,h:'מה מופיע בבסיס ובחזקה?',e:'שניהם \\(x^2+y^2\\) ⇐ גבול במשתנה אחד.'},
+ {q:'מה \\(\\lim_{t\\to0^+}t\\ln t\\)?',o:['\\(-\\infty\\)','\\(1\\)','\\(0\\)','\\(-1\\)'],a:2,h:'לופיטל על \\(\\frac{\\ln t}{1/t}\\).',e:'\\(\\frac{1/t}{-1/t^2}=-t\\to0\\), ולכן \\(t^t\\to e^0=1\\).'}],
+4:[
+ {q:'מה החסם על \\(|f|\\) שמתקבל בתרגיל?',o:['\\(\\frac14|x|^{m}\\)','\\(\\frac14|x|^{m-1}\\)','\\(\\frac15|x|^{m-1}\\)','\\(4|x|^{m-1}\\)'],a:1,h:'\\(|x|^m|y|\\) חלקי \\(4|x||y|\\).',e:'מצמצמים \\(|y|\\) ואחד מה-\\(|x|\\).'},
+ {q:'למה \\(|\\sin y|\\le|y|\\) ולא \\(\\sin y\\le y\\)?',o:['כי בלי ערך מוחלט זה לא נכון ל-\\(y<0\\)','כי \\(\\sin y\\) תמיד שלילי ליד 0','כי ליד 0 הערך \\(|y|\\) תמיד קטן מ-1','כי שתי הגרסאות שקולות לגמרי לכל y'],a:0,h:'נסו \\(y=-1\\).',e:'\\(\\sin(-1)\\approx-0.84>-1\\).'},
+ {q:'עם \\(m=1\\), לאן הולך f על המסלול \\(y=x\\)?',o:['\\(0\\)','\\(\\infty\\)','\\(\\frac14\\)','\\(\\frac15\\)'],a:3,h:'\\(\\frac15x^{0}\\cdot\\frac{\\sin x}{x}\\).',e:'\\(\\frac15\\cdot1\\cdot1=\\frac15\\neq0\\).'},
+ {q:'מה התשובה הסופית?',o:['רציפה לכל m טבעי בלי יוצא מן הכלל','רציפה רק כש-\\(m=1\\) בדיוק','רציפה אם ורק אם \\(m>1\\)','רציפה אם ורק אם \\(m\\le1\\)'],a:2,h:'מתי החסם \\(|x|^{m-1}\\) הולך ל-0?',e:'\\(m-1>0\\) ⇐ רציפה; \\(m\\le1\\) ⇐ המסלול \\(y=x\\) מפריך.'}],
+5:[
+ {q:'מה \\(f_y(1,2)\\) עבור \\(f=x^2+y^2\\)?',o:['\\(2\\)','\\(5\\)','\\(4\\)','\\(1\\)'],a:2,h:'מקפיאים x, גוזרים: \\(2y\\).',e:'\\(2\\cdot2=4\\).'},
+ {q:'מה עושים כדי לחשב \\(\\frac{\\partial f}{\\partial x}\\)?',o:['מקפיאים את x וגוזרים לפי כל המשתנים האחרים','מקפיאים את כל המשתנים חוץ מ-x וגוזרים לפי x','גוזרים לפי x ואחר כך לפי y ומחברים','מציבים \\(x=0\\) וגוזרים את מה שנשאר'],a:1,h:'"נגזרת חלקית לפי x".',e:'רק x זז; y (וכל השאר) קבועים.'},
+ {q:'בציור מהלוח, מה העקומה הירוקה \\(f(x,0)=x^2\\)?',o:['קו גובה של f בגובה 0','הגרף של \\(f_y\\) על ציר y','החיתוך של הגרף עם המישור \\(x=1\\)','החיתוך של הגרף עם המישור \\(y=0\\)'],a:3,h:'מקפיאים \\(y=0\\).',e:'השיפוע שלה = \\(f_x\\).'},
+ {q:'עם \\(h=0.1\\), מה מנת ההפרשים \\(\\frac{f(1.1,0)-f(1,0)}{0.1}\\) עבור \\(x^2+y^2\\)?',o:['\\(2.1\\)','\\(2\\)','\\(0.21\\)','\\(1.1\\)'],a:0,h:'\\(\\frac{1.21-1}{0.1}\\).',e:'\\(2.1\\) — מתקרב ל-2 כש-h קטן.'}],
+6:[
+ {q:'למה בראשית מחשבים את הנגזרות לפי ההגדרה?',o:['כי שם f לא רציפה, ולכן אין לה נוסחה','כי שם f מוגדרת בנפרד ואין נוסחה לגזור','כי כללי הגזירה עובדים רק ב-ℝ','כי בראשית כל נגזרת היא 0'],a:1,h:'מה הערך של f בראשית — מאיפה הוא בא?',e:'הנוסחה \\(\\frac{x^3}{x^2+y^2}\\) לא מוגדרת שם; f(0,0)=0 נקבע בנפרד.'},
+ {q:'מה \\(f(h,0)\\) עבור \\(f=\\frac{x^3}{x^2+y^2}\\)?',o:['\\(h^2\\)','\\(0\\)','\\(1\\)','\\(h\\)'],a:3,h:'\\(\\frac{h^3}{h^2}\\).',e:'ולכן \\(f_x(0,0)=\\lim\\frac{h}{h}=1\\).'},
+ {q:'מה \\(f_y(1,1)\\)?',o:['\\(-\\frac12\\)','\\(\\frac12\\)','\\(-2\\)','\\(1\\)'],a:0,h:'\\(\\frac{-2\\cdot1\\cdot1}{(1+1)^2}\\).',e:'\\(\\frac{-2}{4}=-\\frac12\\).'},
+ {q:'למה \\(f_x\\) לא רציפה בראשית?',o:['כי \\(f_x(0,0)\\) לא קיימת לפי ההגדרה','כי על ציר y היא 0, אבל \\(f_x(0,0)=1\\)','כי על ציר x היא שואפת לאינסוף','כי f עצמה לא רציפה בראשית'],a:1,h:'הציבו \\(x=0\\) בנוסחה של \\(f_x\\).',e:'\\(\\frac{0}{y^4}=0\\neq1\\).'}],
+7:[
+ {q:'עבור \\(\\frac{xy}{x^2+y^2}\\) — מה נכון בראשית?',o:['הנגזרות לא קיימות וגם f לא רציפה','הנגזרות קיימות וגם f רציפה','הנגזרות קיימות וגם f לא רציפה','הנגזרות לא קיימות וגם f רציפה'],a:2,h:'\\(f_x(0,0)=0\\); ועל \\(y=x\\)?',e:'חלקיות 0, אבל על \\(y=x\\) הערך \\(\\frac12\\).'},
+ {q:'בהגדרת הדיפרנציאביליות, לאיזה ערך הגבול צריך להיות שווה?',o:['ל-1','ל-\\(f(x_0,y_0)\\)','לסכום הנגזרות החלקיות','ל-0'],a:3,h:'השארית קטנה יותר מהר מאורך הצעד.',e:'השארית חלקי \\(\\|(h,k)\\|\\) ⇐ 0.'},
+ {q:'נתון: f דיפרנציאבילית בנקודה. מה בטוח נכון?',o:['f רציפה בה','הנגזרות החלקיות רציפות בה','\\(f=0\\) בנקודה','הנגזרות החלקיות שוות 0'],a:0,h:'המשפט בעמוד 6.',e:'דיפרנציאבילית ⇐ רציפה (ההפך לא).'},
+ {q:'נתון: f לא רציפה בנקודה. מה אפשר להסיק?',o:['שהנגזרות החלקיות לא קיימות שם','שאין לה גבול באף מסלול','שהיא לא דיפרנציאבילית שם','שאפשר לתקן אותה כך שתהיה גזירה'],a:2,h:'הכיוון השני של המשפט (קונטרה-פוזיטיב).',e:'אם הייתה דיפרנציאבילית — הייתה רציפה.'}],
+8:[
+ {q:'מה \\(f_x(0,0)\\) עבור \\(\\sqrt[3]{xy}\\)?',o:['לא קיימת','\\(0\\)','\\(1\\)','\\(\\infty\\)'],a:1,h:'\\(f(h,0)=\\sqrt[3]0\\).',e:'\\(\\frac{0-0}{h}=0\\).'},
+ {q:'על המסלול \\(h=k\\), למה שווה המנה בהגדרה (עבור \\(h>0\\))?',o:['\\(\\frac{h^{1/3}}{\\sqrt2}\\)','\\(\\frac{1}{\\sqrt2}\\)','\\(\\sqrt2\\,h^{1/3}\\)','\\(\\frac{1}{\\sqrt2\\,h^{1/3}}\\)'],a:3,h:'\\(\\frac{h^{2/3}}{\\sqrt2\\,h}\\).',e:'\\(h^{2/3-1}=h^{-1/3}\\).'},
+ {q:'האם \\(\\sqrt[3]{xy}\\) רציפה בראשית?',o:['כן, \\(|\\sqrt[3]{xy}|\\to0\\)','לא, כי היא לא דיפרנציאבילית','לא, כי השורש לא מוגדר לשליליים','לא, כי הנגזרות לא רציפות'],a:0,h:'שורש שלישי מוגדר לכל מספר.',e:'רציפה, ועדיין לא דיפרנציאבילית.'},
+ {q:'מה המסקנה מהתרגיל?',o:['רציפה וגם יש חלקיות ⇐ תמיד דיפרנציאבילית','דיפרנציאבילית ⇐ חלקיות רציפות','רציפה וחלקיות קיימות — לא מספיק','אם החלקיות קיימות ⇐ דיפרנציאבילית תמיד'],a:2,h:'מה היה לנו, ומה יצא?',e:'יש רציפות ויש חלקיות, ובכל זאת לא דיפרנציאבילית.'}],
+9:[
+ {q:'על \\(y=mx\\), \\(\\frac{x^2-y^2}{x^2+y^2}\\to\\frac{1-m^2}{1+m^2}\\). מה המסקנה?',o:['הגבול 1','הגבול 0','הגבול לא קיים','צריך לבדוק עם טיילור'],a:2,h:'האם התוצאה תלויה ב-m?',e:'m=0 ⇐ 1, m=1 ⇐ 0. שונים ⇐ אין גבול.'},
+ {q:'מה \\(\\lim_{(x,y)\\to(0,0)}(x^2+y^2)\\ln(x^2+y^2)\\)?',o:['\\(-\\infty\\)','\\(1\\)','לא קיים','\\(0\\)'],a:3,h:'\\(t=x^2+y^2\\), \\(t\\ln t\\).',e:'\\(t\\ln t\\to0\\), כמו בסעיף 3.'},
+ {q:'מה \\(f_x(0,0)\\) עבור \\(f=\\frac{x^2y}{x^2+y^2}\\) (ו-0 בראשית)?',o:['\\(0\\)','\\(1\\)','לא קיימת','\\(\\frac12\\)'],a:0,h:'\\(f(h,0)=\\frac{0}{h^2}\\).',e:'\\(\\frac{0-0}{h}=0\\).'},
+ {q:'איזו גרירה <b>נכונה</b>?',o:['חלקיות קיימות ⇐ דיפרנציאבילית','דיפרנציאבילית ⇐ רציפה','רציפה ⇐ דיפרנציאבילית','חלקיות קיימות ⇐ רציפה'],a:1,h:'המשפט בעמוד 6.',e:'השאר הופרכו בתרגול: \\(\\frac{xy}{x^2+y^2}\\) ו-\\(\\sqrt[3]{xy}\\).'}]
+};
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ show();}
+const KEY='t09-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}$('score').textContent=first+' / '+total;$('meter').style.width=(done/total*100)+'%';
+ $('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=i=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);upd();};
+  div.append(el);});
+ typeset(div);}
+$('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+function redrawAll(){draw1();draw2();draw3();draw4();draw5();draw6();draw7();draw8();}
+['t1m'].forEach(k=>$(k).oninput=draw1);$('t2r').oninput=draw2;$('t3t').oninput=draw3;$('t4m').onchange=draw4;$('t4x').oninput=draw4;['t5a','t5b','t5h'].forEach(k=>$(k).oninput=draw5);$('t5d').onchange=draw5;$('t6t').oninput=draw6;$('t8t').oninput=draw8;$('t8r').oninput=draw8;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();Object.keys(SIMS).forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+
+</script>
+</body>
+</html>

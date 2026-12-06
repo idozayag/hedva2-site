@@ -1,0 +1,419 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — הרצאה 25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+:root{--c-dd:#0f766e;--c-om:#c05621;--c-jj:#7a3fd1;--c-lo:#2f855a;--c-hi:#b7791f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-dd:#5eead4;--c-om:#fbad6e;--c-jj:#c4a0ff;--c-lo:#6fd49b;--c-hi:#f6c453}}
+:root[data-theme="dark"]{--c-dd:#5eead4;--c-om:#fbad6e;--c-jj:#c4a0ff;--c-lo:#6fd49b;--c-hi:#f6c453}
+.dd{color:var(--c-dd);font-weight:700}.om{color:var(--c-om);font-weight:700}.jj{color:var(--c-jj);font-weight:700}.lo{color:var(--c-lo);font-weight:700}.hi{color:var(--c-hi);font-weight:700}
+select{font:inherit;padding:2px 4px;border-radius:6px}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — הרצאה 25</h1>
+<div class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</div>
+<div class="pages">לנדסמן, 19/01/26 · סיכום בכתב יד, 2 עמודים · החלפת סדר אינטגרציה, החלפת משתנים באינטגרל כפול, יעקוביאן, קואורדינטות פולריות ואליפטיות</div>
+
+<div class="legend">
+ <span class="dd">התחום המקורי D (x,y)</span><span class="om">התחום החדש Ω (u,v)</span><span class="jj">יעקוביאן J</span><span class="lo">גבול תחתון</span><span class="hi">גבול עליון</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · החלפת סדר אינטגרציה</a></li>
+ <li><a href="#s2">2 · תזכורת: הצבה בחדו״א 1</a></li>
+ <li><a href="#s3">3 · משפט החלפת משתנים</a></li>
+ <li><a href="#s4">4 · דוגמה: u=xy, v=y/x</a></li>
+ <li><a href="#s5">5 · קואורדינטות פולריות</a></li>
+ <li><a href="#s6">6 · קואורדינטות אליפטיות</a></li>
+ <li><a href="#s7">7 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 7</span>
+<h2>החלפת סדר אינטגרציה</h2>
+<div class="pages">עמוד 1, למעלה</div>
+<p>בתחילת ההרצאה: אינטגרל משולש — ראו הרצאה 24. עכשיו: יש לנו <b>סכום</b> של שני אינטגרלים חוזרים, ורוצים <b>אינטגרל חוזר אחד</b> בסדר ההפוך.</p>
+<div class="box mine"><b>קודם עם מספרים (שלי)</b> \(\int_0^1\int_0^{x}f\,dy\,dx\) — המשולש מתחת ל-\(y=x\).
+<ol><li>מציירים: \(0\le x\le1\), \(0\le y\le x\).</li>
+<li>עכשיו מקבעים y (למשל \(y=0.3\)): x הולך מ-<span class="lo">0.3</span> עד <span class="hi">1</span>.</li>
+<li>באופן כללי: \(\int_0^1\int_y^1f\,dx\,dy\).</li></ol></div>
+<div class="box rule"><b>השיטה (3 צעדים)</b><ol><li>כותבים כל אינטגרל כתחום (\(D_1\), \(D_2\)) ומציירים.</li><li>מאחדים: \(D=D_1\cup D_2\), ומתארים אותו מחדש לפי המשתנה השני.</li><li>כותבים אינטגרל אחד בסדר ההפוך.</li></ol></div>
+<ol class="map" id="map1"><li>שני התחומים</li><li>ציור ואיחוד</li><li>תיאור לפי y</li><li>אינטגרל אחד</li></ol>
+<div class="sim" id="sim1"></div>
+<div class="tool"><h4>המחשה: אותו תחום, שני סוגי מוטות</h4>
+<div class="ctrl"><label>סדר: <select id="t1m"><option value="0">dy dx — מוט אנכי</option><option value="1">dx dy — מוט אופקי</option></select></label><label>מיקום = <input type="range" id="t1s" min="0" max="1" step="0.01" value="0.3"><b id="t1sv"></b></label></div>
+<svg class="pl" id="t1svg" viewBox="-20 -150 300 170" width="300" height="170"></svg>
+<div class="out" id="t1out"></div>
+</div>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 7</span>
+<h2>תזכורת: הצבה בחדו״א 1</h2>
+<div class="pages">עמוד 1, באמצע</div>
+<div class="box rule"><b>תזכורת</b>\(\int_a^bf(x)\,dx=\int_\alpha^\beta f(g(t))\,g'(t)\,dt\), אם \(x=g(t)\) גזירה ברציפות והפיכה ב-\([\alpha,\beta]\), עם \(a=g(\alpha)\), \(b=g(\beta)\). כלומר \(g:[\alpha,\beta]\to[a,b]\).</div>
+<div class="box mine"><b>עם מספרים (שלי)</b> \(\int_0^2x\,dx=2\). מציבים \(x=2t\), \(t\in[0,1]\):
+<ol><li>\(g'(t)=2\) — "כמה הקטע נמתח".</li>
+<li>\(\int_0^1(2t)\cdot2\,dt=4\cdot\frac12=2\) ✓</li></ol>
+הגורם \(g'(t)\) מתקן את זה שקטע באורך 1 של t הוא קטע באורך 2 של x. ב-2 ממדים, את התפקיד הזה ממלא <span class="jj">היעקוביאן</span>.</div>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 7</span>
+<h2>משפט החלפת משתנים באינטגרל כפול</h2>
+<div class="pages">עמוד 1, למטה</div>
+<div class="box mine"><b>קודם עם מספרים (שלי)</b> \(x=2u\), \(y=3v\). הריבוע <span class="om">\(\Omega=[0,1]^2\)</span> הולך למלבן <span class="dd">\(D=[0,2]\times[0,3]\)</span>.
+<ol><li>השטח של Ω הוא 1, השטח של D הוא 6. כל ריבוע קטן נמתח פי 6.</li>
+<li><span class="jj">\(J=\begin{vmatrix}x_u&x_v\\y_u&y_v\end{vmatrix}=\begin{vmatrix}2&0\\0&3\end{vmatrix}=6\)</span>.</li>
+<li>בדיקה: \(\iint_D1\,dx\,dy=\iint_\Omega1\cdot|J|\,du\,dv=6\cdot1=6\) ✓</li></ol></div>
+<div class="box rule"><b>משפט</b>f אינטגרבילית בתחום D בעל שטח. יהיו \(x(u,v)\), \(y(u,v)\) גזירות ברציפות, ונניח שהן מגדירות העתקה <b>חח״ע ועל</b> בין תחום בעל שטח <span class="om">Ω</span> במישור uv לבין <span class="dd">D</span>. אם
+\[J=\Big|\frac{\partial(x,y)}{\partial(u,v)}\Big|=\begin{vmatrix}x_u&x_v\\y_u&y_v\end{vmatrix}\neq0\]
+(פרט אולי לקבוצה בעלת שטח אפס), אז
+\[\iint_Df(x,y)\,dx\,dy=\iint_\Omega f(x(u,v),y(u,v))\,|J|\,du\,dv\]</div>
+<div class="box note"><b>מילים ומושגים</b><ul>
+<li><b>יעקוביאן:</b> הדטרמיננטה של מטריצת הנגזרות. הוא אומר <b>פי כמה</b> שטח קטן נמתח בהעתקה.</li>
+<li><b>למה \(|J|\) עם ערך מוחלט?</b> שטח הוא תמיד חיובי. סימן שלילי רק אומר שההעתקה "הופכת כיוון".</li>
+<li><b>חח״ע ועל:</b> כל נקודה ב-D מגיעה מנקודה <b>אחת</b> ב-Ω בדיוק. ככה לא סופרים שטח פעמיים.</li></ul></div>
+<div class="tool"><h4>המחשה: ריבוע קטן ב-uv והתמונה שלו ב-xy, בהעתקה \(x=u+av,\ y=bu+v\)</h4>
+<div class="ctrl"><label>a = <input type="range" id="t3a" min="-1.5" max="1.5" step="0.1" value="0.5"><b id="t3av"></b></label><label>b = <input type="range" id="t3b" min="-1.5" max="1.5" step="0.1" value="0"><b id="t3bv"></b></label></div>
+<svg class="pl" id="t3svg" viewBox="-130 -130 260 260" width="260" height="260"></svg>
+<div class="out" id="t3out"></div>
+</div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 7</span>
+<h2>דוגמה: \(\iint_Dy^2\) כאשר \(x\le y\le2x,\ 2\le xy\le3\)</h2>
+<div class="pages">עמוד 2, למעלה</div>
+<p>D חסום בין הישרים \(y=x\), \(y=2x\) והיפרבולות \(xy=2\), \(xy=3\). כדי לחשב ישירות צריך לפצל לשלושה תחומים פשוטים בכל נקודת מפגש — לא כיף. במקום זה: <b>מחליפים משתנים</b> כך שהתחום יהיה מלבן.</p>
+<ol class="map" id="map4"><li>D בשפה של y/x ו-xy</li><li>u=xy, v=y/x</li><li>x, y לפי u, v</li><li>היעקוביאן</li><li>האינטגרל</li></ol>
+<div class="sim" id="sim4"></div>
+<div class="box rule"><b>טריק: היעקוביאן ההפוך</b>לפעמים קל יותר לגזור את u, v לפי x, y. אז מחשבים \(J^*=\Big|\frac{\partial(u,v)}{\partial(x,y)}\Big|\), ו-<span class="jj">\(J=\frac1{J^*}\)</span>. כאן:
+\[J^*=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}=\begin{vmatrix}y&x\\-\frac y{x^2}&\frac1x\end{vmatrix}=\frac yx+\frac yx=2v\ \Rightarrow\ J=\frac1{2v}\]
+הסיבה: ההעתקה ההפוכה "מכווצת" בדיוק כמו שהמקורית "מותחת" (\(dx\,dy=|J|\,du\,dv\)).</div>
+<div class="tool"><h4>המחשה: D במישור xy ו-Ω במישור uv</h4>
+<div class="ctrl"><label>u = xy = <input type="range" id="t4u" min="2" max="3" step="0.01" value="2.5"><b id="t4uv"></b></label><label>v = y/x = <input type="range" id="t4v" min="1" max="2" step="0.01" value="1.5"><b id="t4vv"></b></label></div>
+<svg class="pl" id="t4svg" viewBox="0 -200 340 210" width="340" height="210"></svg>
+<div class="out" id="t4out"></div>
+</div>
+<div class="box warn"><b>הערה שלי על הסיכום</b>במטריצה של J בסיכום, האיברים כתובים בסדר קצת לא ברור. החישוב המלא: \(x_u=\frac1{2\sqrt{uv}}\), \(x_v=-\frac{\sqrt u}{2v\sqrt v}\), \(y_u=\frac{\sqrt v}{2\sqrt u}\), \(y_v=\frac{\sqrt u}{2\sqrt v}\). ואז \(J=\frac1{4v}+\frac1{4v}=\frac1{2v}\) — אותה תוצאה כמו בסיכום ✓</div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 7</span>
+<h2>קואורדינטות פולריות</h2>
+<div class="pages">עמוד 2, למטה</div>
+<p><b>תזכורת:</b> \(x=r\cos\theta\), \(y=r\sin\theta\), עם \(r>0\), \(0\le\theta<2\pi\) — העתקה חח״ע ועל בין \((r,\theta)\) ל-(x,y) (חוץ מהראשית).</p>
+<div class="box mine"><b>קודם עם מספרים (שלי)</b> "ריבוע" קטן בפולריות: r בין 2 ל-2.1, θ בין 0 ל-0.1.
+<ol><li>ב-(x,y) זו כמעט מלבן: אורך רדיאלי 0.1, אורך קשת \(r\cdot\Delta\theta\approx2\cdot0.1=0.2\).</li>
+<li>שטח \(\approx0.1\cdot0.2=0.02\), כלומר \(r\cdot\Delta r\cdot\Delta\theta\).</li>
+<li>אז שטח נמתח פי r — וזה בדיוק היעקוביאן.</li></ol></div>
+<div class="box rule"><b>היעקוביאן הפולרי</b>
+\[J=\begin{vmatrix}x_r&x_\theta\\y_r&y_\theta\end{vmatrix}=\begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix}=r\cos^2\theta+r\sin^2\theta=r\]
+\(J\neq0\) פרט לראשית (קבוצה בעלת שטח אפס). לכן:
+\[\iint_Df(x,y)\,dx\,dy=\iint_\Omega f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta\]</div>
+<div class="box mine"><b>הדוגמה מההרצאה: הטבעת \(1\le x^2+y^2\le4\)</b>
+<ol><li>\(1\le r^2\le4\) ⇔ \(1\le r\le2\).</li>
+<li><span class="om">\(\Omega=\{1\le r\le2,\ 0\le\theta\le2\pi\}\)</span> — מלבן!</li>
+<li>(שלי) השטח: \(\int_0^{2\pi}\int_1^2r\,dr\,d\theta=2\pi\cdot\frac{4-1}2=3\pi\). ובדיקה: \(4\pi-\pi=3\pi\) ✓</li>
+<li>(שלי) \(\iint_D(x^2+y^2)=\int_0^{2\pi}\int_1^2r^2\cdot r\,dr\,d\theta=2\pi\cdot\frac{16-1}4=\frac{15\pi}2\).</li></ol></div>
+<div class="box warn"><b>טעות נפוצה</b>שוכחים את ה-r! \(dx\,dy\) הוא <b>לא</b> \(dr\,d\theta\), אלא \(r\,dr\,d\theta\).</div>
+<div class="tool"><h4>המחשה: תא פולרי — שטח ≈ r·Δr·Δθ</h4>
+<div class="ctrl"><label>r = <input type="range" id="t5r" min="0.2" max="2" step="0.05" value="1.5"><b id="t5rv"></b></label><label>Δθ = <input type="range" id="t5t" min="0.1" max="1" step="0.05" value="0.5"><b id="t5tv"></b></label></div>
+<svg class="pl" id="t5svg" viewBox="-120 -120 240 240" width="240" height="240"></svg>
+<div class="out" id="t5out"></div>
+</div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 7</span>
+<h2>קואורדינטות אליפטיות</h2>
+<div class="pages">עמוד 2, בסוף</div>
+<div class="box rule"><b>מההרצאה</b>\(x=a\,r\cos\theta\), \(y=b\,r\sin\theta\) ⇐ <span class="jj">\(J=abr\)</span>.</div>
+<div class="box mine"><b>למה \(abr\)? (שלי)</b>
+<ol><li>\(J=\begin{vmatrix}a\cos\theta&-ar\sin\theta\\b\sin\theta&br\cos\theta\end{vmatrix}=abr\cos^2\theta+abr\sin^2\theta=abr\).</li>
+<li>האליפסה \(\frac{x^2}{a^2}+\frac{y^2}{b^2}\le1\) הופכת ל-\(r\le1\).</li>
+<li>השטח: \(\int_0^{2\pi}\int_0^1abr\,dr\,d\theta=ab\cdot\frac12\cdot2\pi=\pi ab\). עם a=b — העיגול \(\pi a^2\) ✓</li>
+<li>למשל \(\frac{x^2}8+\frac{y^2}2\le1\) (מהרצאה 23): \(a=2\sqrt2\), \(b=\sqrt2\), שטח \(4\pi\).</li></ol></div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 7</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>החלפת סדר</td><td>מציירים, מאחדים, מתארים לפי המשתנה השני</td></tr>
+<tr><td>הדוגמה</td><td>\(\int_0^1\int_0^{2x}+\int_1^5\int_0^{\sqrt{5-x}}=\int_0^2\int_{y/2}^{5-y^2}f\,dx\,dy\)</td></tr>
+<tr><td>החלפת משתנים</td><td>\(\iint_Df=\iint_\Omega f(x(u,v),y(u,v))\,|J|\,du\,dv\)</td></tr>
+<tr><td>יעקוביאן הפוך</td><td>\(J=1/J^*\)</td></tr>
+<tr><td>u=xy, v=y/x</td><td>\(J=\frac1{2v}\), \(\iint_Dy^2=\frac54\)</td></tr>
+<tr><td>פולריות</td><td>\(J=r\)</td></tr>
+<tr><td>אליפטיות</td><td>\(J=abr\), שטח אליפסה \(\pi ab\)</td></tr>
+</table></div>
+<div class="quiz" data-sec="7"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+/* ---------- theme ---------- */
+(function(){let t=null;try{t=localStorage.getItem('l25-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('l25-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- bidi ---------- */
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−\-][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+/* ---------- tools ---------- */
+function TX(svg,x,y,t,c,fs){const e=S('text',{x,y,fill:c,'font-size':fs||12,direction:'ltr'},svg);e.textContent=t;return e;}
+function poly(svg,pts,attrs){S('path',Object.assign({d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')},attrs),svg);}
+function draw1(){const md=+t1m.value,s=+t1s.value,svg=t1svg;svg.innerHTML='';const k=50;
+ S('line',{x1:-15,y1:0,x2:275,y2:0,stroke:css('--muted')},svg);S('line',{x1:0,y1:12,x2:0,y2:-140,stroke:css('--muted')},svg);
+ const top=x=>x<=1?2*x:Math.sqrt(5-x);const pts=[[0,0]];for(let x=0;x<=5.0001;x+=0.05)pts.push([x*k,-top(x)*k]);pts.push([5*k,0]);
+ poly(svg,pts,{fill:css('--c-dd'),'fill-opacity':0.2,stroke:css('--c-dd'),'stroke-width':2});
+ S('line',{x1:k,y1:0,x2:k,y2:-2*k,stroke:css('--muted'),'stroke-dasharray':'4 3'},svg);
+ TX(svg,8,-60,'y = 2x',css('--c-dd'));TX(svg,140,-80,'y = √(5 − x)',css('--c-dd'));TX(svg,20,-14,'D₁',css('--ink'));TX(svg,120,-20,'D₂',css('--ink'));TX(svg,k-3,14,'1',css('--muted'));TX(svg,5*k-3,14,'5',css('--muted'));
+ let html;if(md==0){const x=5*s;t1sv.textContent=f3(x);S('line',{x1:x*k,y1:0,x2:x*k,y2:-top(x)*k,stroke:css('--c-hi'),'stroke-width':4},svg);
+  html=`כש-${LT('x = '+f3(x))}: y מ-<span class="lo">0</span> עד <span class="hi">${x<=1?LT('2x = '+f3(2*x)):LT('√(5 − x) = '+f3(top(x)))}</span><br>${x<=1?'אנחנו ב-'+LT('D₁'):'אנחנו ב-'+LT('D₂')} — לכן בסדר הזה יש <b>שני</b> אינטגרלים.`;}
+ else{const y=2*s;t1sv.textContent=f3(y);S('line',{x1:y/2*k,y1:-y*k,x2:(5-y*y)*k,y2:-y*k,stroke:css('--c-hi'),'stroke-width':4},svg);
+  html=`כש-${LT('y = '+f3(y))}: x מ-<span class="lo">${LT('y/2 = '+f3(y/2))}</span> עד <span class="hi">${LT('5 − y² = '+f3(5-y*y))}</span><br>אותן שתי נוסחאות לכל y בין 0 ל-2 ⇐ אינטגרל <b>אחד</b>.`;}
+ t1out.innerHTML=html;fixBidi(t1out);}
+function draw3(){const a=+t3a.value,b=+t3b.value,svg=t3svg;svg.innerHTML='';t3av.textContent=a.toFixed(1);t3bv.textContent=b.toFixed(1);const k=50;
+ S('line',{x1:-125,y1:0,x2:125,y2:0,stroke:css('--muted')},svg);S('line',{x1:0,y1:125,x2:0,y2:-125,stroke:css('--muted')},svg);
+ poly(svg,[[0,0],[k,0],[k,-k],[0,-k],[0,0]],{fill:css('--c-om'),'fill-opacity':0.15,stroke:css('--c-om'),'stroke-width':2,'stroke-dasharray':'5 3'});
+ const M=(u,v)=>[(u+a*v)*k,-(b*u+v)*k];poly(svg,[M(0,0),M(1,0),M(1,1),M(0,1),M(0,0)],{fill:css('--c-dd'),'fill-opacity':0.25,stroke:css('--c-dd'),'stroke-width':2.5});
+ const J=1-a*b;
+ t3out.innerHTML=`<span class="om">ריבוע היחידה ב-uv (מקווקו), שטח 1</span><br><span class="dd">התמונה ב-xy: מקבילית</span><br><span class="jj">${LT('J = |1  '+a.toFixed(1)+' ; '+b.toFixed(1)+'  1| = 1 − ('+a.toFixed(1)+')('+b.toFixed(1)+') = '+J.toFixed(2))}</span> ⇐ שטח המקבילית ${LT('|J| = '+Math.abs(J).toFixed(2))}<br>`+(Math.abs(J)<0.01?'<b class="bad">J = 0: המקבילית נמעכת לקו — ההעתקה לא חח״ע, אסור.</b>':(J<0?'J שלילי: ההעתקה הופכת כיוון — לכן לוקחים ערך מוחלט.':''));fixBidi(t3out);}
+function draw4(){const u=+t4u.value,v=+t4v.value,svg=t4svg;svg.innerHTML='';t4uv.textContent=f3(u);t4vv.textContent=f3(v);
+ const P=(x,y)=>[10+(x-0.8)*120,-10-(y-1.2)*120],Q2=(uu,vv)=>[205+(uu-2)*120,-40-(vv-1)*120];const XY=(uu,vv)=>[Math.sqrt(uu/vv),Math.sqrt(uu*vv)];
+ const bd=[];for(let t=0;t<=1.0001;t+=0.05)bd.push(XY(2+t,1));for(let t=0;t<=1.0001;t+=0.05)bd.push(XY(3,1+t));for(let t=0;t<=1.0001;t+=0.05)bd.push(XY(3-t,2));for(let t=0;t<=1.0001;t+=0.05)bd.push(XY(2,2-t));
+ poly(svg,bd.map(p=>P(p[0],p[1])),{fill:css('--c-dd'),'fill-opacity':0.25,stroke:css('--c-dd'),'stroke-width':2});
+ poly(svg,[Q2(2,1),Q2(3,1),Q2(3,2),Q2(2,2),Q2(2,1)],{fill:css('--c-om'),'fill-opacity':0.25,stroke:css('--c-om'),'stroke-width':2});
+ TX(svg,20,-185,'D (x, y)',css('--c-dd'),13);TX(svg,215,-185,'Ω (u, v)',css('--c-om'),13);TX(svg,200,-20,'u: 2 → 3, v: 1 → 2',css('--muted'),11);
+ const [x,y]=XY(u,v);const p=P(x,y),q=Q2(u,v);S('circle',{cx:p[0],cy:p[1],r:5,fill:css('--c-x0')},svg);S('circle',{cx:q[0],cy:q[1],r:5,fill:css('--c-x0')},svg);
+ t4out.innerHTML=`${LT('(u, v) = ('+f3(u)+', '+f3(v)+')')} ⇐ ${LT('x = √(u/v) = '+f3(x))}, ${LT('y = √(uv) = '+f3(y))}<br>בדיקה: ${LT('xy = '+f3(x*y))}, ${LT('y/x = '+f3(y/x))} ✓<br><span class="jj">${LT('J = 1/(2v) = '+f3(1/(2*v)))}</span> · ${LT('y² = uv = '+f3(u*v))}`;fixBidi(t4out);}
+function draw5(){const r=+t5r.value,dt=+t5t.value,dr=0.2,svg=t5svg;svg.innerHTML='';t5rv.textContent=f3(r);t5tv.textContent=f3(dt);const k=50,t0=0.3;
+ S('line',{x1:-115,y1:0,x2:115,y2:0,stroke:css('--muted')},svg);S('line',{x1:0,y1:115,x2:0,y2:-115,stroke:css('--muted')},svg);
+ for(const R of [1,2])S('circle',{cx:0,cy:0,r:R*k,fill:'none',stroke:css('--muted'),'stroke-dasharray':'3 3'},svg);
+ const pts=[];for(let t=t0;t<=t0+dt+1e-9;t+=dt/20)pts.push([r*k*Math.cos(t),-r*k*Math.sin(t)]);for(let t=t0+dt;t>=t0-1e-9;t-=dt/20)pts.push([(r+dr)*k*Math.cos(t),-(r+dr)*k*Math.sin(t)]);pts.push(pts[0]);
+ poly(svg,pts,{fill:css('--c-jj'),'fill-opacity':0.35,stroke:css('--c-jj'),'stroke-width':2});
+ const ex=dt/2*((r+dr)**2-r*r),ap=r*dr*dt;
+ t5out.innerHTML=`תא: ${LT('r ∈ ['+f3(r)+', '+f3(r+dr)+']')}, ${LT('Δθ = '+f3(dt))}<br>שטח מדויק ${LT('= Δθ/2 · ((r+Δr)² − r²) = '+ex.toFixed(4))}<br><span class="jj">קירוב ${LT('r·Δr·Δθ = '+ap.toFixed(4))}</span><br><span style="font-size:14px">אותם Δr ו-Δθ, אבל ככל ש-r גדל — התא גדול יותר. בדיוק פי r.</span>`;fixBidi(t5out);}
+/* ---------- sims ---------- */
+const SIMS={
+sim1:{title:'החלפת סדר: \\(\\int_0^1\\int_0^{2x}f\\,dy\\,dx+\\int_1^5\\int_0^{\\sqrt{5-x}}f\\,dy\\,dx\\)',steps:[
+ {m:0,t:'קוראים את הגבולות של כל אינטגרל: החיצוני נותן את x, הפנימי את y.',s:'<span class="dd">\\(D_1=\\{0\\le x\\le1,\\ 0\\le y\\le2x\\},\\quad D_2=\\{1\\le x\\le5,\\ 0\\le y\\le\\sqrt{5-x}\\}\\)</span>'},
+ {m:1,t:'מציירים: \\(D_1\\) משולש מתחת ל-\\(y=2x\\). \\(D_2\\) מתחת לחצי-פרבולה \\(y=\\sqrt{5-x}\\). הם נפגשים ב-(1,2): \\(2\\cdot1=2=\\sqrt{5-1}\\).',s:'\\(D=D_1\\cup D_2\\) — "גבעה" אחת'},
+ {m:2,t:'הגובה המקסימלי הוא 2, אז \\(0\\le y\\le2\\). מהישר: \\(y\\le2x\\) ⇔ \\(x\\ge\\frac y2\\). מהפרבולה: \\(y\\le\\sqrt{5-x}\\) ⇔ \\(x\\le5-y^2\\).',s:'\\(D=\\{0\\le y\\le2,\\ \\frac y2\\le x\\le5-y^2\\}\\)'},
+ {m:2,t:'בדיקה עם מספרים: ב-\\(y=1\\) x הולך מ-0.5 עד 4. ב-\\(y=2\\) מ-1 עד 1 (הקודקוד). ✓',s:'הגבולות נכונים'},
+ {m:3,t:'כותבים אינטגרל אחד:',s:'<span class="ans">\\(\\int_0^2\\Big(\\int_{y/2}^{5-y^2}f(x,y)\\,dx\\Big)dy\\)</span>'}]},
+sim4:{title:'\\(\\iint_Dy^2\\), \\(D:\\ x\\le y\\le2x,\\ 2\\le xy\\le3\\)',steps:[
+ {m:0,t:'ב-D: \\(xy\\ge2>0\\) ו-\\(y\\ge x\\), אז x, y חיוביים. מחלקים ב-x: \\(x\\le y\\le2x\\) ⇔ \\(1\\le\\frac yx\\le2\\).',s:'<span class="dd">\\(D=\\{1\\le\\frac yx\\le2,\\ 2\\le xy\\le3\\}\\)</span>'},
+ {m:1,t:'מגדירים משתנים חדשים בדיוק לפי הביטויים האלה.',s:'\\(u=xy,\\ v=\\frac yx\\) ⇐ <span class="om">\\(\\Omega=\\{2\\le u\\le3,\\ 1\\le v\\le2\\}\\)</span> — מלבן!'},
+ {m:2,t:'כופלים: \\(uv=y^2\\). מחלקים: \\(\\frac uv=x^2\\). (שניהם חיוביים.)',s:'\\(y=\\sqrt{uv},\\quad x=\\sqrt{\\frac uv}\\)'},
+ {m:3,t:'עם הטריק: \\(J^*=\\begin{vmatrix}y&x\\\\-\\frac y{x^2}&\\frac1x\\end{vmatrix}=2\\frac yx=2v\\).',s:'<span class="jj">\\(J=\\frac1{2v}\\neq0\\)</span>'},
+ {m:4,t:'מציבים: \\(y^2=uv\\), \\(dx\\,dy=\\frac1{2v}du\\,dv\\). ה-v מצטמצם!',s:'\\(\\iint_\\Omega uv\\cdot\\frac1{2v}\\,du\\,dv=\\int_1^2\\int_2^3\\frac u2\\,du\\,dv\\)'},
+ {m:4,t:'פוביני על המלבן: \\(\\int_2^3\\frac u2du=\\frac{9-4}4\\), ואז כפול אורך הקטע של v (1).',s:'<span class="ans">\\(I=\\frac54\\)</span>'}]}
+};
+const Q={"1":[{"q":"מה התחום של \\(\\int_0^1\\int_0^{2x}f\\,dy\\,dx\\)?","o":["\\(0\\le y\\le1,\\ 0\\le x\\le2y\\)","\\(0\\le x\\le1,\\ 0\\le y\\le2x\\)","\\(0\\le x\\le2,\\ 0\\le y\\le1\\)","\\(0\\le x\\le1,\\ 0\\le y\\le2\\)"],"a":1,"h":"החיצוני — x.","e":"משולש מתחת ל-y=2x."},
+{"q":"בדוגמה, \\(y\\le\\sqrt{5-x}\\) שקול ל:","o":["\\(x\\le5-y\\)","\\(x\\ge5-y^2\\)","\\(x\\le5-y^2\\)","\\(x\\le\\sqrt{5-y}\\)"],"a":2,"h":"מעלים בריבוע (y ≥ 0).","e":"\\(y^2\\le5-x\\)."},
+{"q":"מה האינטגרל בסדר ההפוך של \\(\\int_0^1\\int_0^xf\\,dy\\,dx\\)?","o":["\\(\\int_0^1\\int_y^1f\\,dx\\,dy\\)","\\(\\int_0^1\\int_0^yf\\,dx\\,dy\\)","\\(\\int_0^x\\int_0^1f\\,dx\\,dy\\)","\\(\\int_0^1\\int_1^yf\\,dx\\,dy\\)"],"a":0,"h":"y קבוע: x מ-y עד 1.","e":"המשולש מתחת ל-y=x."},
+{"q":"למה בסדר dx dy יש רק אינטגרל אחד?","o":["כי f רציפה בכל התחום D","כי התחום סימטרי סביב y=x","כי D הוא מלבן במישור","כי לכל y הגבולות הם אותן נוסחאות"],"a":3,"h":"y/2 עד 5−y².","e":"אין צורך לפצל."}],
+"2":[{"q":"מה \\(\\int_0^1(2t)\\cdot2\\,dt\\)?","o":["1","4","2","\\(\\frac12\\)"],"a":2,"h":"\\(4\\cdot\\frac12\\).","e":"שווה ל-\\(\\int_0^2x\\,dx\\)."},
+{"q":"מה התפקיד של \\(g'(t)\\) בהצבה?","o":["כמה הקטע נמתח","הערך של f","גבול האינטגרל","הנגזרת של f"],"a":0,"h":"x=2t ⇐ פי 2.","e":"ב-2 ממדים — היעקוביאן."},
+{"q":"איזה תנאי צריך על g בהצבה?","o":["g פולינום","g חיובית בלבד","g קבועה","גזירה ברציפות והפיכה"],"a":3,"h":"התזכורת.","e":"וגם \\(g(\\alpha)=a,\\ g(\\beta)=b\\)."}],
+"3":[{"q":"מה היעקוביאן של \\(x=2u,\\ y=3v\\)?","o":["5","6","1","\\(\\frac16\\)"],"a":1,"h":"\\(2\\cdot3-0\\).","e":"שטח נמתח פי 6."},
+{"q":"למה לוקחים \\(|J|\\)?","o":["כי שטח תמיד חיובי","כי J תמיד שלילי","כי J תמיד שווה 1","כדי לבטל את f"],"a":0,"h":"סימן = כיוון.","e":"מינוס רק הופך כיוון."},
+{"q":"מה J של \\(x=u+v,\\ y=u-v\\)?","o":["2","0","1","−2"],"a":3,"h":"\\(1\\cdot(-1)-1\\cdot1\\).","e":"\\(J=-2\\), \\(|J|=2\\)."},
+{"q":"מה המשמעות של J=0 בנקודה?","o":["השטח נשמר בדיוק","ההעתקה הופכת כיוון","שטח קטן נמעך לאפס","f מתאפסת שם"],"a":2,"h":"הכלי בסעיף.","e":"מותר רק על קבוצה בעלת שטח אפס."}],
+"4":[{"q":"למה לא מחשבים ישירות ב-(x,y)?","o":["כי f לא רציפה","כי צריך לפצל לשלושה תחומים","כי D לא חסום","כי D לא בעל שטח"],"a":1,"h":"נקודות מפגש של 4 עקומים.","e":"עם u, v — מלבן."},
+{"q":"מה Ω בדוגמה?","o":["\\(1\\le u\\le2,\\ 2\\le v\\le3\\)","\\(0\\le u\\le3,\\ 0\\le v\\le2\\)","\\(2\\le u\\le3,\\ 1\\le v\\le2\\)","\\(x\\le u\\le2x,\\ 2\\le v\\le3\\)"],"a":2,"h":"u=xy, v=y/x.","e":"מלבן."},
+{"q":"אם \\(J^*=2v\\), מה J?","o":["\\(\\frac1{2v}\\)","\\(2v\\)","\\(-2v\\)","\\(v^2\\)"],"a":0,"h":"\\(J=1/J^*\\).","e":"\\(\\frac1{2v}\\)."},
+{"q":"מה \\(y^2\\) במשתנים u, v?","o":["\\(\\frac uv\\)","\\(u+v\\)","\\(u^2v\\)","\\(uv\\)"],"a":3,"h":"\\(xy\\cdot\\frac yx\\).","e":"\\(uv=y^2\\)."},
+{"q":"מה התוצאה \\(I\\)?","o":["\\(\\frac52\\)","\\(\\frac54\\)","\\(\\frac53\\)","1"],"a":1,"h":"\\(\\int_2^3\\frac u2du\\).","e":"\\(\\frac{9-4}{4}\\)."}],
+"5":[{"q":"מה היעקוביאן הפולרי?","o":["\\(r^2\\)","1","r","\\(\\theta\\)"],"a":2,"h":"\\(r\\cos^2\\theta+r\\sin^2\\theta\\).","e":"J=r."},
+{"q":"מה Ω של הטבעת \\(1\\le x^2+y^2\\le4\\)?","o":["\\(1\\le r\\le4\\)","\\(1\\le r\\le2,\\ 0\\le\\theta\\le2\\pi\\)","\\(0\\le r\\le2,\\ 0\\le\\theta\\le\\pi\\)","\\(1\\le\\theta\\le2\\)"],"a":1,"h":"\\(r^2\\) בין 1 ל-4.","e":"מלבן ב-\\((r,\\theta)\\)."},
+{"q":"מה השטח של הטבעת?","o":["\\(3\\pi\\)","\\(4\\pi\\)","\\(2\\pi\\)","\\(\\pi\\)"],"a":0,"h":"\\(2\\pi\\cdot\\frac{4-1}2\\).","e":"\\(4\\pi-\\pi\\)."},
+{"q":"מה \\(\\iint_D(x^2+y^2)\\) על הטבעת?","o":["\\(3\\pi\\)","\\(\\frac{15\\pi}4\\)","\\(15\\pi\\)","\\(\\frac{15\\pi}2\\)"],"a":3,"h":"\\(\\int r^2\\cdot r\\,dr\\).","e":"\\(2\\pi\\cdot\\frac{15}4\\)."}],
+"6":[{"q":"מה J של \\(x=ar\\cos\\theta,\\ y=br\\sin\\theta\\)?","o":["\\(abr\\)","\\(r\\)","\\(a+b\\)","\\(abr^2\\)"],"a":0,"h":"הוצאת a, b מהעמודות.","e":"\\(abr\\)."},
+{"q":"מה השטח של \\(\\frac{x^2}{9}+\\frac{y^2}{4}\\le1\\)?","o":["\\(36\\pi\\)","\\(13\\pi\\)","\\(6\\pi\\)","\\(5\\pi\\)"],"a":2,"h":"\\(\\pi ab\\), a=3, b=2.","e":"\\(6\\pi\\)."},
+{"q":"לאיזה תחום הופכת האליפסה \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}\\le1\\)?","o":["\\(r\\le ab\\)","\\(r\\le a\\)","\\(\\theta\\le1\\)","\\(r\\le1\\)"],"a":3,"h":"מציבים ומקבלים \\(r^2\\le1\\).","e":"עם כל θ."}],
+"7":[{"q":"מה שוכחים הכי הרבה בפולריות?","o":["את הגבול העליון של θ","את r ב-\\(r\\,dr\\,d\\theta\\)","את \\(\\cos\\theta\\)","את הסימן של f בתחום"],"a":1,"h":"היעקוביאן.","e":"\\(dx\\,dy=r\\,dr\\,d\\theta\\)."},
+{"q":"בהחלפת סדר, הצעד הראשון הוא:","o":["לחשב את J","להחליף לפולריות","לצייר את התחומים","לגזור את f"],"a":2,"h":"השיטה בסעיף 1.","e":"אחר כך מאחדים ומתארים מחדש."},
+{"q":"מתי בוחרים u, v חדשים?","o":["כשהתחום הופך למלבן","תמיד, בכל אינטגרל","רק כש-f פולינום","רק כש-J=1"],"a":0,"h":"דוגמה של סעיף 4.","e":"או כשהאינטגרנד מתפשט."},
+{"q":"מה צריך לקיים ההעתקה בין Ω ל-D?","o":["להיות העתקה לינארית","לשמור על השטח של כל תת-תחום","להיות חח״ע ועל","שיהיה J=1"],"a":2,"h":"תנאי המשפט.","e":"וגם J≠0 (חוץ מקבוצה בעלת שטח אפס)."}]
+};
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ typeset(box.querySelector('.head'));show();}
+const KEY='l25-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){done++;if(saved[k].f)first++;}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ if(done===total)document.getElementById('endmsg').textContent=`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`;else document.getElementById('endmsg').textContent='';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=(i,first)=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);if(s.ok)upd();else{let d=0;}};
+  div.append(el);});
+ typeset(div);}
+function upd2(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ document.getElementById('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+upd=upd2;
+document.getElementById('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+function redrawAll(){draw1();draw3();draw4();draw5();}
+t1m.onchange=draw1;t1s.oninput=draw1;[t3a,t3b].forEach(e=>e.oninput=draw3);[t4u,t4v].forEach(e=>e.oninput=draw4);[t5r,t5t].forEach(e=>e.oninput=draw5);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();['sim1','sim4'].forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>
+
+</body></html>

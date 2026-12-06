@@ -1,0 +1,730 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — הרצאה 14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — הרצאה 14</h1>
+<div class="pages">לנדסמן, 10/12/25 · סיכום בכתב יד, 3 עמודים · קווי גובה, מסלולים, שדות וקטוריים, גבול ורציפות בכמה משתנים</div>
+<div class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</div>
+
+<div class="legend">
+ <span class="lv">קו גובה / c</span><span class="pa">מסלול P(t)</span><span class="tt">הפרמטר t</span><span class="fi">שדה וקטורי F⃗</span><span class="ep">ε</span><span class="de">δ / סביבה</span><span class="li">הגבול L</span><span class="x0">הנקודה X₀</span><span class="ln">מסלול ישר y=kx</span><span class="pr">מסלול פרבולה y=ax²</span><span class="ok">מתקיים</span><span class="bad">נכשל</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · קווי גובה במרחב</a></li>
+ <li><a href="#s2">2 · קווי הגובה של (x²−y²)/(x²+y²)</a></li>
+ <li><a href="#s3">3 · פונקציות מ-ℝ ל-ℝⁿ (מסלולים)</a></li>
+ <li><a href="#s4">4 · שדות וקטוריים</a></li>
+ <li><a href="#s5">5 · רציפות בכמה משתנים</a></li>
+ <li><a href="#s6">6 · גבול בכמה משתנים</a></li>
+ <li><a href="#s7">7 · דוגמה: פונקציה רציפה</a></li>
+ <li><a href="#s8">8 · דוגמה: ישרים לא מספיקים</a></li>
+ <li><a href="#s9">9 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- ============ 1 ============ -->
+<section class="sec" id="s1">
+<span class="secno">1 / 9</span>
+<h2>קווי גובה — תזכורת ודוגמה במרחב</h2>
+<div class="pages">עמוד 1, למעלה</div>
+<p>תזכורת מהרצאה 13: יש פונקציה <span class="m">\(f:D\subseteq\mathbb{R}^n\to\mathbb{R}\)</span> ומספר <span class="lv">c</span>.</p>
+<p><span class="lv">קו הגובה c</span> הוא אוסף כל הנקודות בתחום שבהן הפונקציה שווה בדיוק ל-<span class="lv">c</span>:</p>
+<p>\[\{(x_1,\dots,x_n)\in D \;:\; f(x_1,\dots,x_n)=c\}\]</p>
+<p>אוסף כל קווי הגובה נקרא <b>מפה טופוגרפית</b> של f.</p>
+
+<div class="box mine"><b>מה זה קו גובה במרחב? (הסבר מההתחלה, דוגמה עם מספרים — הדוגמה מההרצאה)</b>
+<p>הפונקציה: \(f(x,y,z)=\dfrac{1}{\sqrt{x^2+y^2+z^2}}\).</p>
+<ol>
+<li><b>שלב 1 – התחום.</b> אסור לחלק ב-0. המכנה הוא 0 רק בראשית. לכן \(D=\mathbb{R}^3\setminus\{(0,0,0)\}\).</li>
+<li><b>שלב 2 – מציבים נקודה.</b> ניקח \((1,2,2)\). אז \(1+4+4=9\), השורש הוא 3, ולכן:
+<div class="st">f(1,2,2) = 1/3</div></li>
+<li><b>שלב 3 – עוד נקודות עם אותו ערך.</b> \((3,0,0)\) ו-\((0,0,3)\) נותנות גם 1/3. מה משותף? כולן במרחק 3 מהראשית.
+<div class="st">f(3,0,0) = 1/3
+f(0,0,3) = 1/3</div></li>
+<li><b>שלב 4 – הכלל.</b> \(\sqrt{x^2+y^2+z^2}\) הוא המרחק מהראשית. לכן f תלויה רק במרחק. אם \(c=\frac13\) אז המרחק הוא 3, וזו <b>ספֵירה</b> (מעטפת של כדור) ברדיוס 3.</li>
+<li><b>שלב 5 – כל c.</b> מעבירים אגפים: \(c=\frac{1}{\sqrt{x^2+y^2+z^2}}\iff x^2+y^2+z^2=\frac1{c^2}\). זו ספירה ברדיוס \(\frac1c\).</li>
+<li><b>שלב 6 – מה עם c≤0?</b> f תמיד חיובית (1 חלקי מספר חיובי). לכן עבור \(c\le0\) קו הגובה <b>ריק</b>.</li>
+</ol>
+</div>
+
+<div class="box note"><b>מילים ומושגים</b>
+<ul>
+<li><b>ספֵירה</b> = רק המעטפת של הכדור (כמו קליפה של כדור פינג-פונג). "כדור" במחברת כאן = המעטפת.</li>
+<li>עם 3 משתנים, "קו גובה" הוא בדרך כלל <b>משטח</b> (לא קו). לפעמים קוראים לו "משטח גובה".</li>
+<li>\(\mathbb{R}^3\setminus\{(0,0,0)\}\) = כל המרחב חוץ מהראשית. הסימן \(\setminus\) = "בלי".</li>
+</ul></div>
+
+<p><b>אנלוגיה:</b> בצל. כל שכבה של הבצל היא ספירה, ועל כל שכבה f מקבלת ערך אחד. שכבה פנימית (רדיוס קטן) ⇐ ערך גדול.</p>
+<p>שימו לב כמו במחברת: ככל ש-<span class="lv">c</span> גדל, הרדיוס \(\frac1c\) קטן. ערך גבוה = קרוב לראשית.</p>
+
+<div class="tool"><h4>המחשה: בחר c וראה את הספירה (חתך במישור z=0)</h4>
+<div class="ctrl"><label>c = <input type="range" id="t1c" min="-0.5" max="2" step="0.05" value="0.5"><b id="t1cv" class="lv"></b></label></div>
+<svg class="pl" id="t1svg" viewBox="-160 -160 320 320" width="300" height="300"></svg>
+<div class="out" id="t1out"></div>
+</div>
+
+<div class="box rule"><b>הכלל לזכור</b>קו גובה = "איפה f שווה c". כדי למצוא אותו: כותבים \(f=c\), ומפשטים עד שמזהים צורה מוכרת (ישר, מעגל, ספירה…). לא לשכוח לבדוק עבור אילו c התשובה ריקה.</div>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="sec" id="s2">
+<span class="secno">2 / 9</span>
+<h2>דוגמה: קווי הגובה של \(\frac{x^2-y^2}{x^2+y^2}\)</h2>
+<div class="pages">עמוד 1, באמצע ולמטה</div>
+<p>הפונקציה: \(f(x,y)=\dfrac{x^2-y^2}{x^2+y^2}\), מוגדרת לכל \((x,y)\neq(0,0)\). מחפשים את כל קווי הגובה.</p>
+
+<div class="box mine"><b>למה דווקא ישרים? (הדוגמה שלי, עם מספרים — לפני החישוב של המרצה)</b>
+<ol>
+<li><b>שלב 1.</b> בנקודה \((2,1)\): \(\frac{4-1}{4+1}=\frac35\).</li>
+<li><b>שלב 2.</b> בנקודה \((4,2)\) (פי 2): \(\frac{16-4}{16+4}=\frac{12}{20}=\frac35\). אותו ערך!</li>
+<li><b>שלב 3.</b> בנקודה \((-6,-3)\) (פי −3): \(\frac{36-9}{36+9}=\frac{27}{45}=\frac35\). שוב אותו ערך.</li>
+<li><b>שלב 4 – הסיבה.</b> אם כופלים את x ואת y באותו מספר \(s\neq0\), גם המונה וגם המכנה נכפלים ב-\(s^2\), וה-\(s^2\) מצטמצם:
+<div class="st">f(s·x, s·y) = s²(x²−y²) / s²(x²+y²) = f(x,y)</div></li>
+<li><b>שלב 5 – המסקנה.</b> הנקודות \((2,1),(4,2),(-6,-3)\) כולן על הישר \(y=\frac12x\). לכן f קבועה על כל ישר דרך הראשית (בלי הראשית עצמה). כך קווי הגובה יהיו ישרים.</li>
+</ol></div>
+
+<div class="tool"><h4>הדגמה: הזז את הנקודה על הישר — הערך לא משתנה</h4>
+<div class="ctrl"><label>s = <input type="range" id="t2bs" min="-3" max="3" step="0.1" value="1"><b id="t2bsv" class="tt"></b></label></div>
+<svg class="pl" id="t2bsvg" viewBox="-160 -160 320 320" width="300" height="300" style="cursor:crosshair"></svg>
+<div class="out" id="t2bout"></div>
+<p style="font-size:14px;color:var(--muted)">הסליידר s כופל את הנקודה ההתחלתית (2,1). לחץ בציור כדי לבחור נקודה התחלתית אחרת (ישר אחר). צבע הרקע = ערך f: כתום = חיובי, כחול = שלילי, כהה יותר = קרוב יותר ל-1 או ל-−1. שים לב שהצבע קבוע לאורך כל קרן שיוצאת מהראשית.</p>
+</div>
+
+<h3>החישוב של המרצה</h3>
+<p>יהי \(c\in\mathbb{R}\). נרשום \(c=\frac{x^2-y^2}{x^2+y^2}\). קודם שלושה ערכים מיוחדים:</p>
+<div class="tw"><table>
+<tr><th>c</th><th>המשוואה</th><th>אחרי פישוט</th><th>קו הגובה</th></tr>
+<tr><td class="m">\(c=0\)</td><td class="m">\(0=x^2-y^2\)</td><td class="m">\(y^2=x^2\)</td><td>\(y=\pm x\), בלי הראשית</td></tr>
+<tr><td class="m">\(c=1\)</td><td class="m">\(x^2+y^2=x^2-y^2\)</td><td class="m">\(2y^2=0\)</td><td>\(y=0\) (ציר x), בלי הראשית</td></tr>
+<tr><td class="m">\(c=-1\)</td><td class="m">\(-(x^2+y^2)=x^2-y^2\)</td><td class="m">\(2x^2=0\)</td><td>\(x=0\) (ציר y), בלי הראשית</td></tr>
+</table></div>
+
+<p><b>מפת שלבים</b> לחישוב הכללי (כדי לדעת באיזה שלב כל שורה):</p>
+<ol class="map" id="map2"><li>כופלים במכנה</li><li>מקבצים x² ו-y²</li><li>מחלקים ב-x²</li><li>מוציאים שורש</li><li>בודקים מתי זה אפשרי</li></ol>
+<div class="sim" id="sim2"></div>
+
+<div class="box warn"><b>הערה שלי על המחברת (בעדינות)</b>
+<ul>
+<li>במחברת כתוב שצריך \(\frac{1-c}{1+c}>0\). בעצם מספיק \(\ge0\): עבור \(c=1\) השבר שווה 0, ויוצא \(y=0\) — בדיוק מה שמצאנו בטבלה.</li>
+<li>עבור \(c=-1\) המכנה \(1+c\) הוא 0, אז הנוסחה הכללית לא עובדת. זה בגלל ששלב 3 (חילוק ב-\(x^2\)) מניח \(x\neq0\), וקו הגובה של \(-1\) הוא בדיוק \(x=0\). לכן המרצה בדק אותו בנפרד.</li>
+<li>הסיכום המלא: קו הגובה <b>לא ריק</b> בדיוק כש-\(-1\le c\le 1\). עבור \(|c|>1\) הוא ריק.</li>
+</ul></div>
+
+<div class="box mine"><b>עוד דרך לראות את זה (שלי): הזווית</b>
+<p>אם הנקודה בזווית \(\theta\) מציר x, אז \(x=r\cos\theta,\ y=r\sin\theta\), ו-\(r^2\) מצטמצם:</p>
+<p>\[f=\frac{r^2(\cos^2\theta-\sin^2\theta)}{r^2}=\cos 2\theta\]</p>
+<p>כלומר f תלויה רק בזווית. לכן היא בין −1 ל-1, וקווי הגובה הם ישרים דרך הראשית. לדוגמה בזווית 45° יוצא \(\cos90^\circ=0\) — הישר \(y=x\), כמו בטבלה.</p></div>
+
+<div class="tool"><h4>המחשה: הזז את c וראה את קו הגובה</h4>
+<div class="ctrl"><label>c = <input type="range" id="t2c" min="-1.2" max="1.2" step="0.05" value="0.5"><b id="t2cv" class="lv"></b></label></div>
+<svg class="pl" id="t2svg" viewBox="-160 -160 320 320" width="300" height="300"></svg>
+<div class="out" id="t2out"></div>
+<p style="font-size:14px;color:var(--muted)">הקווים האפורים: קווי הגובה של c = −0.8, −0.4, 0, 0.4, 0.8 (כמו הציור במחברת). העיגול הריק בראשית = הנקודה לא בתחום.</p>
+</div>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="sec" id="s3">
+<span class="secno">3 / 9</span>
+<h2>פונקציות מ-ℝ ל-ℝⁿ — מסלולים</h2>
+<div class="pages">עמוד 2, למעלה</div>
+<p>עד עכשיו: הרבה משתנים נכנסים, מספר אחד יוצא. עכשיו הפוך: <b>מספר אחד נכנס</b> (<span class="tt">t</span>), ו<b>נקודה</b> ב-ℝⁿ יוצאת.</p>
+<p>\[P:[a,b]\to\mathbb{R}^n,\qquad P(t)=\big(x_1(t),x_2(t),\dots,x_n(t)\big)\]</p>
+<p>כאשר כל \(x_k:[a,b]\to\mathbb{R}\) היא פונקציה רגילה של משתנה אחד.</p>
+<p>אם חושבים על <span class="tt">t</span> כעל <b>זמן</b>, אז <span class="pa">P(t)</span> מתארת חלקיק שזז במרחב לאורך זמן: ב-\(t=a\) הוא ב-\(P(a)\), וב-\(t=b\) הוא ב-\(P(b)\). לכן פונקציה כזו נקראת <span class="pa">מסלול</span>.</p>
+
+<div class="box mine"><b>מה זה מסלול? (הסבר מההתחלה, עם מספרים — דוגמה 1 מההרצאה)</b>
+<p>\(P(t)=(\cos t,\sin t)\), \(0\le t\le2\pi\).</p>
+<ol>
+<li><b>שלב 1 – t=0:</b> \(P(0)=(\cos0,\sin0)=(1,0)\).<div class="st">t = 0      →  (1, 0)</div></li>
+<li><b>שלב 2 – t=π/2:</b> \((0,1)\). הלכנו רבע סיבוב למעלה.<div class="st">t = π/2    →  (0, 1)</div></li>
+<li><b>שלב 3 – t=π:</b> \((-1,0)\).<div class="st">t = π      →  (-1, 0)</div></li>
+<li><b>שלב 4 – t=3π/2:</b> \((0,-1)\), ואז ב-\(t=2\pi\) חוזרים ל-\((1,0)\).</li>
+<li><b>שלב 5 – למה מעגל?</b> בכל t: \(x^2+y^2=\cos^2t+\sin^2t=1\). כל הנקודות במרחק 1 מהראשית.</li>
+<li><b>שלב 6 – הכיוון:</b> מ-(1,0) ל-(0,1) = <b>נגד כיוון השעון</b>.</li>
+</ol></div>
+
+<div class="box note"><b>מילים ומושגים</b>
+<ul>
+<li><b>פרמטר</b> = המשתנה <span class="tt">t</span>. הוא לא אחת הקואורדינטות, הוא "השעון" שקובע איפה אנחנו.</li>
+<li><b>מסלול / עקום</b> = אותו דבר כאן. הציור הוא רק <b>התמונה</b> של P (אוסף הנקודות), אבל P יודעת גם את הסדר והמהירות.</li>
+<li>הבדל ממה שהיה: בהרצאה 13 \(F(x,y)=(xy,\dots)\) — כמה משתנים נכנסים. כאן נכנס <b>רק t</b>.</li>
+</ul></div>
+
+<h3>שלוש הדוגמאות מההרצאה</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>המסלול</th><th>מה הוא מצייר</th></tr>
+<tr><td>1</td><td class="m">\((\cos t,\sin t),\ 0\le t\le2\pi\)</td><td>מעגל ברדיוס 1, נגד כיוון השעון, סיבוב אחד</td></tr>
+<tr><td>2</td><td class="m">\((\cos t,\sin t,t),\ 0\le t\le4\pi\)</td><td>סליל (קפיץ) ב-ℝ³: מסתובב סביב ציר z ועולה. שני סיבובים, מגובה 0 עד \(4\pi\approx12.57\)</td></tr>
+<tr><td>3</td><td class="m">\((t,f(t)),\ t\in[a,b]\)</td><td>הגרף של f — חלקיק שזז לאורך הגרף משמאל לימין</td></tr>
+</table></div>
+
+<div class="box mine"><b>דוגמה 2 עם מספרים (שלי)</b>
+<div class="st">t = 0    →  (1, 0, 0)
+t = π/2  →  (0, 1, 1.57)
+t = π    →  (-1, 0, 3.14)
+t = 2π   →  (1, 0, 6.28)   one full turn, z went up by 2π</div>
+<p>ההטלה על המישור xy היא בדיוק המעגל מדוגמה 1. הרכיב השלישי \(z=t\) "מרים" אותו — לכן קפיץ.</p>
+<p>דוגמה 3 עם \(f(t)=t^2\): \(t=-1\to(-1,1)\), \(t=2\to(2,4)\). כל נקודה על הפרבולה.</p></div>
+
+<div class="tool"><h4>המחשה: הזז את t וראה את החלקיק זז</h4>
+<div class="ctrl"><label>מסלול: <select id="t3p"><option value="0">מעגל (cos t, sin t)</option><option value="1">סליל (cos t, sin t, t)</option><option value="2">גרף (t, t²)</option></select></label>
+<label>t = <input type="range" id="t3t" min="0" max="1" step="0.005" value="0.3"><b id="t3tv" class="tt"></b></label></div>
+<svg class="pl" id="t3svg" viewBox="-160 -160 320 320" width="300" height="300"></svg>
+<div class="out" id="t3out"></div>
+</div>
+
+<div class="box rule"><b>הכלל לזכור</b>מסלול = פונקציה שמקבלת מספר <span class="tt">t</span> ומחזירה נקודה. כדי להבין מה הוא מצייר: מציבים כמה ערכים של t, ומחפשים קשר בין הרכיבים (כמו \(x^2+y^2=1\)).</div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="sec" id="s4">
+<span class="secno">4 / 9</span>
+<h2>פונקציות מ-ℝⁿ ל-ℝⁿ — שדות וקטוריים</h2>
+<div class="pages">עמוד 2, למטה</div>
+<p>פונקציה \(\vec F:D\subseteq\mathbb{R}^n\to\mathbb{R}^n\) — <b>אותו מספר</b> רכיבים נכנס ויוצא. מציירים אותה כך: בכל נקודה X שמים <b>חץ</b> (וקטור) \(\vec F(X)\). לכן קוראים לה <span class="fi">שדה וקטורי</span>. יש לזה שימושים רבים בפיזיקה (כוח כבידה, שדה חשמלי, זרימת מים, רוח).</p>
+
+<div class="box note"><b>הסימון i, j, k</b>
+<p>\(\vec i=(1,0,0),\ \vec j=(0,1,0),\ \vec k=(0,0,1)\) — הבסיס הסטנדרטי מהרצאה 10. לכן \(a\vec i+b\vec j+c\vec k\) הוא פשוט הווקטור \((a,b,c)\). המחברת כותבת את השדות בשתי הצורות.</p></div>
+
+<h3>דוגמה 1 — שדה חשמלי (ℝ³)</h3>
+<p>\[\vec F(x,y,z)=\frac{(x,y,z)}{\sqrt{(x^2+y^2+z^2)^3}}=\frac{x}{(x^2+y^2+z^2)^{3/2}}\vec i+\frac{y}{(x^2+y^2+z^2)^{3/2}}\vec j+\frac{z}{(x^2+y^2+z^2)^{3/2}}\vec k\]</p>
+<div class="box mine"><b>עם מספרים (שלי): בנקודה (1,2,2)</b>
+<ol>
+<li>\(x^2+y^2+z^2=9\), ו-\(9^{3/2}=27\).</li>
+<li>\(\vec F=\frac{(1,2,2)}{27}\). זה חץ <b>באותו כיוון</b> כמו הנקודה — כלומר <b>החוצה</b> מהראשית.</li>
+<li>האורך: \(|\vec F|=\frac{3}{27}=\frac19=\frac{1}{3^2}\). באופן כללי \(|\vec F|=\frac{r}{r^3}=\frac1{r^2}\) כאשר r המרחק מהראשית. זה חוק קולון: חלש פי 4 כשהמרחק כפול.</li>
+</ol></div>
+
+<h3>דוגמה 2 — שדה כבידה דו-ממדי</h3>
+<p>\[\vec F(x,y)=-\frac{x}{x^2+y^2}\vec i-\frac{y}{x^2+y^2}\vec j\]</p>
+<p>\[|\vec F(x,y)|=\sqrt{\frac{x^2+y^2}{(x^2+y^2)^2}}=\frac1{\sqrt{x^2+y^2}}\]</p>
+<p>המינוס אומר שהחץ מצביע <b>פנימה</b>, אל הראשית (כמו בציור במחברת — חצים סגולים לכיוון המרכז).</p>
+<ol class="map" id="map4"><li>מציבים את הנקודה</li><li>מחשבים x²+y²</li><li>מחשבים את הרכיבים</li><li>מחשבים את האורך</li><li>בודקים את הכיוון</li></ol>
+<div class="sim" id="sim4"></div>
+
+<div class="tool"><h4>המחשה: החצים של השדה. לחץ על נקודה כדי לחשב</h4>
+<div class="ctrl"><label>שדה: <select id="t4f"><option value="0">כבידה דו-ממדי (פנימה)</option><option value="1">חשמלי, חתך z=0 (החוצה)</option></select></label></div>
+<svg class="pl" id="t4svg" viewBox="-160 -160 320 320" width="300" height="300" style="cursor:crosshair"></svg>
+<div class="out" id="t4out">לחץ על נקודה בציור.</div>
+<p style="font-size:14px;color:var(--muted)">שים לב: כדי שהציור יהיה קריא, כל החצים מצוירים באותו אורך, והצבע כהה יותר כשהשדה חזק יותר. האורך האמיתי מופיע בחישוב.</p>
+</div>
+
+<div class="tw"><table>
+<tr><th>סוג פונקציה</th><th>נכנס</th><th>יוצא</th><th>איך מציירים</th></tr>
+<tr><td>סקלרית (הרצאה 13)</td><td>נקודה ב-ℝⁿ</td><td>מספר</td><td>גרף / קווי גובה</td></tr>
+<tr><td>מסלול</td><td>מספר t</td><td>נקודה ב-ℝⁿ</td><td>עקום</td></tr>
+<tr><td>שדה וקטורי</td><td>נקודה ב-ℝⁿ</td><td>וקטור ב-ℝⁿ</td><td>חץ בכל נקודה</td></tr>
+</table></div>
+<div class="box rule"><b>הכלל לזכור</b>שדה וקטורי = "בכל נקודה חץ". הכיוון בא מהסימן ומהרכיבים, והאורך מהנוסחה \(|\vec F|=\sqrt{F_1^2+\dots+F_n^2}\).</div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="sec" id="s5">
+<span class="secno">5 / 9</span>
+<h2>רציפות של פונקציה בכמה משתנים</h2>
+<div class="pages">עמוד 3, למעלה</div>
+<p><b>תזכורת מחדו״א 1:</b> f רציפה ב-x אם לכל שגיאה \(\varepsilon>0\) שנבחר, נוכל למצוא רמת דיוק \(\delta>0\) כך ש:</p>
+<p>\[|x-y|<\delta\ \Rightarrow\ |f(x)-f(y)|<\varepsilon\]</p>
+<p><b>ההגדרה החדשה</b> זהה. רק מחליפים את הערך המוחלט במרחק \(d\):</p>
+<div class="box rule"><b>הגדרה</b>\(F:D\subseteq\mathbb{R}^n\to\mathbb{R}^m\) <b>רציפה</b> ב-\(X_0\in D\) אם לכל \(\varepsilon>0\) קיים \(\delta>0\) כך שלכל \(X\in D\):
+\[d(X,X_0)<\delta\ \Rightarrow\ d\big(F(X),F(X_0)\big)<\varepsilon\]</div>
+
+<div class="box mine"><b>מה זה אומר? (הסבר מההתחלה, דוגמה עם מספרים — שלי)</b>
+<p>הפונקציה: \(F(x,y)=(2x,2y)\) (מ-ℝ² ל-ℝ²), הנקודה \(X_0=(0,0)\), אז \(F(X_0)=(0,0)\).</p>
+<ol>
+<li><b>שלב 1 – מישהו בוחר ε.</b> נגיד \(\varepsilon=0.2\): "אני רוצה שהפלט יהיה במרחק פחות מ-0.2 מ-(0,0)".</li>
+<li><b>שלב 2 – מה הפונקציה עושה למרחק?</b> \(d(F(X),(0,0))=\sqrt{4x^2+4y^2}=2\,d(X,(0,0))\). היא מכפילה מרחקים ב-2.</li>
+<li><b>שלב 3 – בוחרים δ.</b> אם הקלט במרחק פחות מ-δ, הפלט במרחק פחות מ-\(2\delta\). צריך \(2\delta\le\varepsilon\), אז \(\delta=\varepsilon/2=0.1\).</li>
+<li><b>שלב 4 – בדיקה בנקודה.</b> \(X=(0.03,0.04)\):<div class="st">d(X, X0)   = 0.05 < 0.1  (δ)
+F(X)        = (0.06, 0.08)
+d(F(X),0)   = 0.1  < 0.2  (ε)   ✓</div></li>
+<li><b>שלב 5 – לכל ε.</b> תמיד \(\delta=\varepsilon/2\) עובד. לכן F רציפה ב-(0,0).</li>
+</ol></div>
+
+<div class="box note"><b>מילים ומושגים</b>
+<ul>
+<li>\(d(X,X_0)\) = המרחק האוקלידי (הרצאה 10): \(\sqrt{(x_1-a_1)^2+\dots+(x_n-a_n)^2}\).</li>
+<li>שני המרחקים <b>במרחבים שונים</b>: \(d(X,X_0)\) ב-ℝⁿ (הקלט), ו-\(d(F(X),F(X_0))\) ב-ℝᵐ (הפלט).</li>
+<li>\(d(X,X_0)<\delta\) = "X בתוך הכדור הפתוח ברדיוס δ סביב \(X_0\)" (הרצאה 12).</li>
+<li>הסדר חשוב: <b>קודם</b> ε, ו<b>אחר כך</b> δ. ה-δ מותר להיות תלוי ב-ε.</li>
+</ul></div>
+<p><b>אנלוגיה:</b> קליעה למטרה. <span class="ep">ε</span> = גודל המטרה (כמה מותר לפלט לטעות). <span class="de">δ</span> = כמה יציבה היד צריכה להיות (כמה קרוב הקלט). פונקציה רציפה = לכל מטרה, קטנה ככל שתהיה, יש יציבות יד שמספיקה.</p>
+
+<div class="tool" id="edtool"><h4>משחק ε–δ: בחר פונקציה, ε ו-δ. הכלי בודק 3000 נקודות בכדור</h4>
+<div class="ctrl"><label>פונקציה: <select id="edf"><option value="0">F(x,y) = (2x, 2y)</option><option value="1">x·sin(1/y) + y·sin(1/x)  (סעיף 7)</option><option value="2">x²y / (x⁴ + y²)  (סעיף 8)</option></select></label></div>
+<div class="ctrl"><label><span class="ep">ε</span> = <input type="range" id="ede" min="0.05" max="1" step="0.05" value="0.2"><b id="edev" class="ep"></b></label>
+<label><span class="de">δ</span> = <input type="range" id="edd" min="0.01" max="1" step="0.01" value="0.3"><b id="eddv" class="de"></b></label></div>
+<svg class="pl" id="edsvg" viewBox="-130 -130 260 260" width="260" height="260"></svg>
+<div class="out" id="edout"></div>
+<p style="font-size:14px;color:var(--muted)">נקודה ירוקה = הפלט קרוב מספיק (פחות מ-ε). אדומה = נכשל. הנקודה בראשית היא X₀ (בפונקציות 2–3 ערך הפונקציה שם הוא 0).</p>
+</div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="sec" id="s6">
+<span class="secno">6 / 9</span>
+<h2>גבול של פונקציה בכמה משתנים</h2>
+<div class="pages">עמוד 3, באמצע</div>
+<div class="box rule"><b>הגדרה</b>תהי \(F:D\subseteq\mathbb{R}^n\to\mathbb{R}^m\) מוגדרת <b>בסביבה מנוקבת</b> של \(X_0\). נאמר ש-\(L\in\mathbb{R}^m\) הוא <span class="li">הגבול</span> של F כאשר \(X\to X_0\), ונסמן \(\lim_{X\to X_0}F(X)=L\), אם לכל \(\varepsilon>0\) קיים \(\delta>0\) כך ש:
+\[0\lt d(X,X_0)\lt\delta\ \Rightarrow\ d\big(F(X),L\big)\lt\varepsilon\]</div>
+<div class="box note"><b>מילים ומושגים</b>
+<ul>
+<li><b>סביבה מנוקבת</b> = כדור סביב \(X_0\) <b>בלי</b> \(X_0\) עצמה ("עם חור"). לכן כתוב \(0\lt d(X,X_0)\): את \(X_0\) עצמה לא בודקים.</li>
+<li>המשמעות: לגבול <b>לא אכפת</b> מה קורה ב-\(X_0\) — אפילו אם F לא מוגדרת שם.</li>
+<li>L הוא נקודה ב-\(\mathbb{R}^m\) (במרחב של הפלט). אם m=1, L הוא מספר.</li>
+</ul></div>
+<div class="box mine"><b>ההבדל בין גבול לרציפות (דוגמה עם מספרים — שלי)</b>
+<p>\(g(x,y)=x^2+y^2\) כאשר \((x,y)\neq(0,0)\), ו-\(g(0,0)=5\).</p>
+<ol>
+<li><b>שלב 1.</b> ליד הראשית: \(g(0.1,0)=0.01\), \(g(0.01,0.01)=0.0002\). הערכים הולכים ל-0.</li>
+<li><b>שלב 2.</b> לכן \(\lim_{(x,y)\to(0,0)}g=0\) (כי \(|g-0|=d^2<\varepsilon\) כש-\(\delta=\sqrt\varepsilon\)).</li>
+<li><b>שלב 3.</b> אבל \(g(0,0)=5\neq0\). הגבול קיים, ו<b>לא שווה</b> לערך.</li>
+<li><b>שלב 4.</b> לכן g <b class="bad">לא רציפה</b> ב-(0,0). אם נשנה ל-\(g(0,0)=0\) — היא תהיה רציפה.</li>
+</ol></div>
+<div class="box rule"><b>המסקנה במחברת</b>F רציפה ב-\(X_0\) ⇔ \(\displaystyle\lim_{X\to X_0}F(X)=F(X_0)\).</div>
+<div class="tw"><table>
+<tr><th></th><th>רציפות ב-X₀</th><th>גבול ב-X₀</th></tr>
+<tr><td>F מוגדרת ב-X₀?</td><td>חייבת</td><td>לא חייבת</td></tr>
+<tr><td>אילו X בודקים</td><td class="m">\(d(X,X_0)<\delta\)</td><td class="m">\(0\lt d(X,X_0)\lt\delta\)</td></tr>
+<tr><td>למה הפלט צריך להיות קרוב</td><td class="m">\(F(X_0)\)</td><td class="m">\(L\)</td></tr>
+</table></div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="sec" id="s7">
+<span class="secno">7 / 9</span>
+<h2>דוגמה: פונקציה שרציפה בראשית</h2>
+<div class="pages">עמוד 3, באמצע</div>
+<p>\[f(x,y)=\begin{cases}x\sin\frac1y+y\sin\frac1x, & xy\neq0\\[2pt] 0, & \text{otherwise}\end{cases}\]</p>
+<p>צריך להראות לפי ההגדרה ש-f רציפה ב-(0,0).</p>
+<div class="box note"><b>למה ההגדרה בשני חלקים?</b> כש-\(x=0\) או \(y=0\) (על הצירים), \(\sin\frac10\) לא מוגדר. לכן על הצירים מגדירים f=0.</div>
+<div class="box mine"><b>למה זה בכלל יכול לעבוד?</b> \(\sin\frac1y\) משתולל ליד 0 (קופץ בין −1 ל-1 מהר מאוד). אבל הוא <b>חסום</b> ב-1, והוא מוכפל ב-x שהולך ל-0. "חסום כפול משהו שהולך ל-0 = הולך ל-0".</div>
+<p><b>מפת שלבים</b> להוכחה:</p>
+<ol class="map" id="map7"><li>מה צריך להוכיח</li><li>בוחרים δ</li><li>|x|,|y| קטנים מ-δ</li><li>אי-שוויון המשולש + |sin|≤1</li><li>מסיימים: פחות מ-ε</li><li>המקרה על הצירים</li></ol>
+<div class="sim" id="sim7"></div>
+<div class="box rule"><b>הטריק לזכור</b>\(|x|\le\sqrt{x^2+y^2}\) ו-\(|y|\le\sqrt{x^2+y^2}\). כך מחליפים כל רכיב במרחק, ומקבלים חסם שתלוי רק ב-δ.</div>
+<p>אפשר לבדוק את זה במשחק ε–δ בסעיף 5 (בחר פונקציה 2, וקח \(\delta=\varepsilon/2\)).</p>
+<div class="quiz" data-sec="7"></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="sec" id="s8">
+<span class="secno">8 / 9</span>
+<h2>דוגמה: ישרים לא מספיקים</h2>
+<div class="pages">עמוד 3, למטה</div>
+<p>\[f(x,y)=\begin{cases}\dfrac{x^2y}{x^4+y^2}, & (x,y)\neq(0,0)\\[4pt] 0, & (x,y)=(0,0)\end{cases}\]</p>
+<p><b>מה עשה המרצה:</b> התקרב לראשית לאורך כל ישר \(y=kx\) (\(k\in\mathbb{R}\)):</p>
+<p>\[g(x)=f(x,kx)=\frac{kx^3}{x^4+k^2x^2}=\frac{kx}{x^2+k^2}\ \xrightarrow{x\to0}\ 0\]</p>
+<p>על כל ישר הערכים הולכים לאפס, וזה בדיוק \(f(0,0)\). <b>ובכל זאת</b> f <b class="bad">לא רציפה</b> בראשית! הסיבה: לא מספיק לבדוק רק ישרים. צריך לבדוק <b>כל</b> דרך להתקרב.</p>
+
+<ol class="map" id="map8"><li>ישר y=kx</li><li>הצירים</li><li>פרבולה y=x²</li><li>משווים</li><li>מסקנה</li></ol>
+<div class="sim" id="sim8"></div>
+
+<div class="box warn"><b>הערות שלי על המחברת (בעדינות)</b>
+<ul>
+<li>המחברת אומרת שהפונקציה לא רציפה, אבל <b>לא מראה מסלול</b> שמוכיח את זה. השלמתי: לאורך \(y=x^2\) הערך הוא תמיד \(\frac12\).</li>
+<li>כתוב ש-\(g(x)=\frac{kx}{x^2+k^2}\) היא "פונקציה רציפה". מה שבאמת חשוב: \(\lim_{x\to0}g(x)=0=f(0,0)\) (כש-\(k\neq0\)). עבור \(k=0\) (ציר x) ועבור ציר y הפונקציה פשוט 0.</li>
+</ul></div>
+
+<div class="tool"><h4>המחשה: בחר מסלול לראשית וראה את הערכים</h4>
+<div class="ctrl"><label>מסלול: <select id="t8p"><option value="0">ישר y = kx</option><option value="1">פרבולה y = ax²</option></select></label>
+<label><span id="t8pl">k</span> = <input type="range" id="t8k" min="-3" max="3" step="0.1" value="1"><b id="t8kv"></b></label></div>
+<canvas class="pl" id="t8cv" width="280" height="280"></canvas>
+<div class="out" id="t8out"></div>
+<p style="font-size:14px;color:var(--muted)">צבע הרקע = ערך f (כהה = קרוב ל-½ או ל-−½, בהיר = קרוב ל-0). שים לב: הצורות שבהן הצבע קבוע הן פרבולות — הן קווי הגובה של f!</p>
+</div>
+
+<h3>איך בודקים גבול בשני משתנים — כל הדרכים שבהן הבדיקה נגמרת</h3>
+<div class="tw"><table>
+<tr><th>מה קרה</th><th>מה מסיקים</th><th>נגמר?</th></tr>
+<tr><td>שני מסלולים נותנים ערכים <b>שונים</b> (כאן: 0 על ישר, ½ על פרבולה)</td><td class="bad">אין גבול ⇒ לא רציפה</td><td>כן</td></tr>
+<tr><td>מסלול אחד שבו אין גבול בכלל</td><td class="bad">אין גבול</td><td>כן</td></tr>
+<tr><td>מצאנו חסם \(|f-L|\le\) משהו שתלוי רק במרחק והולך ל-0 (כמו סעיף 7)</td><td class="ok">הגבול הוא L</td><td>כן</td></tr>
+<tr><td>כל הישרים (או כל המסלולים שניסינו) נותנים אותו ערך</td><td>עדיין <b>כלום</b> — רק "מועמד" לגבול</td><td>לא — מנסים פרבולות, או מחפשים חסם</td></tr>
+</table></div>
+<div class="box rule"><b>הכלל לזכור</b>מסלולים יכולים רק <b>להפריך</b> גבול (שני ערכים שונים). כדי <b>להוכיח</b> גבול צריך חסם לפי ההגדרה.</div>
+<div class="quiz" data-sec="8"></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="sec" id="s9">
+<span class="secno">9 / 9</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>קו גובה</td><td>\(\{f=c\}\). עבור \(1/\sqrt{x^2+y^2+z^2}\): ספירות ברדיוס 1/c (c&gt;0).</td></tr>
+<tr><td>\(\frac{x^2-y^2}{x^2+y^2}\)</td><td>ישרים דרך הראשית \(y=\pm\sqrt{\frac{1-c}{1+c}}\,x\), לא ריק רק כש-\(-1\le c\le1\).</td></tr>
+<tr><td>מסלול</td><td>\(P:[a,b]\to\mathbb{R}^n\). מעגל, סליל, גרף.</td></tr>
+<tr><td>שדה וקטורי</td><td>\(\vec F:\mathbb{R}^n\to\mathbb{R}^n\), חץ בכל נקודה. חשמלי: החוצה, \(1/r^2\). כבידה דו-ממדי: פנימה, \(1/r\).</td></tr>
+<tr><td>רציפות</td><td>\(d(X,X_0)<\delta\Rightarrow d(F(X),F(X_0))<\varepsilon\).</td></tr>
+<tr><td>גבול</td><td>\(0\lt d(X,X_0)\lt\delta\Rightarrow d(F(X),L)\lt\varepsilon\). רציפה ⇔ גבול = ערך.</td></tr>
+<tr><td>הוכחת רציפות</td><td>\(|x|,|y|\le\sqrt{x^2+y^2}<\delta\) + חסם.</td></tr>
+<tr><td>הפרכה</td><td>שני מסלולים עם ערכים שונים. ישרים לבד לא מספיקים!</td></tr>
+</table></div>
+<div class="quiz" data-sec="9"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+/* ---------- theme ---------- */
+(function(){let t=null;try{t=localStorage.getItem('l14-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('l14-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- bidi ---------- */
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−\-][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+/* ---------- tool 1: spheres ---------- */
+function draw1(){const c=+t1c.value,svg=t1svg;svg.innerHTML='';t1cv.textContent=c.toFixed(2);const sc=40;axes(svg,150);
+ for(const cc of [0.5,1,2]){S('circle',{cx:0,cy:0,r:sc/cc,fill:'none',stroke:css('--line'),'stroke-width':1},svg);}
+ let out;
+ if(c<=0){out=`עבור ${LT('c = '+c.toFixed(2))} אין אף נקודה: f תמיד חיובית. קו הגובה <b class="bad">ריק</b>.`;}
+ else{const r=1/c;if(r*sc<150)S('circle',{cx:0,cy:0,r:r*sc,fill:'none',stroke:css('--c-level'),'stroke-width':3},svg);
+  S('circle',{cx:0,cy:0,r:4,fill:'none',stroke:css('--ink')},svg);
+  out=`ספירה ברדיוס <b class="lv">${LT('1/c = '+f3(r))}</b>. לדוגמה בנקודה ${LT('('+f3(r)+', 0, 0)')} מקבלים ${LT('f = 1/'+f3(r)+' = '+f3(c))} ✓`+(r*sc>=150?' (הספירה גדולה מהציור)':'');}
+ t1out.innerHTML=out;fixBidi(t1out);}
+/* ---------- tool 2: level lines ---------- */
+function draw2(){const c=+t2c.value,svg=t2svg;svg.innerHTML='';t2cv.textContent=c.toFixed(2);axes(svg,150);const L=150;
+ const lineFor=(cc,col,w)=>{if(cc<-1-1e-9||cc>1+1e-9)return;if(Math.abs(cc+1)<1e-9){S('line',{x1:0,y1:-L,x2:0,y2:L,stroke:col,'stroke-width':w},svg);return;}
+  const m=Math.sqrt((1-cc)/(1+cc));for(const s of [1,-1]){let x2=L,y2=s*m*L;if(Math.abs(y2)>L){y2=s*L*Math.sign(y2)*Math.sign(s);x2=L/m;y2=s*L;}S('line',{x1:-x2,y1:y2,x2:x2,y2:-y2,stroke:col,'stroke-width':w},svg);}};
+ for(const cc of [-0.8,-0.4,0,0.4,0.8])lineFor(cc,css('--line'),1);
+ lineFor(c,css('--c-level'),3);
+ S('circle',{cx:0,cy:0,r:5,fill:css('--card'),stroke:css('--ink')},svg);
+ let out;
+ if(c<-1||c>1)out=`עבור ${LT('c = '+c.toFixed(2))} השבר ${LT('(1−c)/(1+c) = '+f3((1-c)/(1+c)))} שלילי, אין שורש. קו הגובה <b class="bad">ריק</b>.`;
+ else if(Math.abs(c+1)<1e-9)out='עבור '+LT('c = −1')+': הישר '+LT('x = 0')+' (ציר y), בלי הראשית. כאן הנוסחה הכללית לא עובדת (חילוק ב-0).';
+ else{const m=Math.sqrt((1-c)/(1+c)),th=Math.atan(m);out=`הישרים ${LT('y = ±'+f3(m)+'·x')}.<br>בדיקה בנקודה ${LT('(1, '+f3(m)+')')}: ${LT('(1−'+f3(m*m)+')/(1+'+f3(m*m)+') = '+f3((1-m*m)/(1+m*m)))} ✓<br>הזווית ${LT('θ = '+f3(th*180/Math.PI)+'°')}, ובדיקה: ${LT('cos 2θ = '+f3(Math.cos(2*th)))}`;}
+ t2out.innerHTML=out;fixBidi(t2out);}
+/* ---------- tool 2b: point moving on a line ---------- */
+let t2b=[2,1];
+function draw2b(){const s=+t2bs.value,svg=t2bsvg;svg.innerHTML='';t2bsv.textContent=s.toFixed(1);const sc=22,R=230;
+ const N=90;for(let i=0;i<N;i++){const a1=2*Math.PI*i/N,a2=2*Math.PI*(i+1)/N,v=Math.cos(a1+a2);
+  S('path',{d:`M0,0 L${(R*Math.cos(a1)).toFixed(1)},${(-R*Math.sin(a1)).toFixed(1)} L${(R*Math.cos(a2)).toFixed(1)},${(-R*Math.sin(a2)).toFixed(1)}Z`,fill:v>=0?css('--c-level'):css('--c-delta'),'fill-opacity':(Math.abs(v)*0.35).toFixed(3)},svg);}
+ axes(svg,150);
+ const [bx,by]=t2b,m=Math.hypot(bx,by),ux=bx/m,uy=by/m;
+ S('line',{x1:-R*ux,y1:R*uy,x2:R*ux,y2:-R*uy,stroke:css('--c-line'),'stroke-width':2.5},svg);
+ S('circle',{cx:bx*sc,cy:-by*sc,r:4,fill:'none',stroke:css('--c-x0'),'stroke-width':2},svg);
+ S('circle',{cx:0,cy:0,r:5,fill:css('--card'),stroke:css('--ink')},svg);
+ const f0=(bx*bx-by*by)/(bx*bx+by*by);
+ if(Math.abs(s)<1e-9){t2bout.innerHTML=`${LT('s = 0')} נותן את הראשית ${LT('(0, 0)')}. שם המכנה ${LT('0² + 0² = 0')} — חילוק ב-0, הנקודה <b class="bad">לא בתחום</b>. לכן כתוב "בלי הראשית".`;fixBidi(t2bout);return;}
+ const x=s*bx,y=s*by,num=x*x-y*y,den=x*x+y*y,f=num/den;
+ S('circle',{cx:x*sc,cy:-y*sc,r:6.5,fill:css('--c-t'),stroke:css('--card'),'stroke-width':1.5},svg);
+ const off=Math.abs(x*sc)>150||Math.abs(y*sc)>150;
+ t2bout.innerHTML=`הנקודה: ${LT(f3(s)+'·('+f3(bx)+', '+f3(by)+') = ('+f3(x)+', '+f3(y)+')')}${off?' (מחוץ לציור)':''}<br>`+
+  `${LT('f = ('+f3(x*x)+' − '+f3(y*y)+') / ('+f3(x*x)+' + '+f3(y*y)+') = '+f3(num)+' / '+f3(den)+' = ')}<b class="lv">${LT(f3(f))}</b><br>`+
+  `המונה והמכנה שניהם פי ${LT('s² = '+f3(s*s))} מהנקודה ההתחלתית: ${LT(f3(num)+' = '+f3(s*s)+'·'+f3(bx*bx-by*by))} ו-${LT(f3(den)+' = '+f3(s*s)+'·'+f3(bx*bx+by*by))}.`+
+  (s<0?' (גם כש-s שלילי, s² חיובי.)':'')+
+  `<br>ה-${LT('s²')} מצטמצם ⇐ אותו ערך כמו בנקודה ההתחלתית, ${LT('f = '+f3(f0))} ✓ — בכל הישר.`;
+ fixBidi(t2bout);}
+t2bsvg.addEventListener('click',e=>{const p=t2bsvg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(t2bsvg.getScreenCTM().inverse());const bx=Math.round(q.x/22*2)/2,by=Math.round(-q.y/22*2)/2;if(bx===0&&by===0)return;t2b=[bx,by];t2bs.value=1;draw2b();});
+/* ---------- tool 3: paths ---------- */
+const PATHS=[{T:2*Math.PI,f:t=>[Math.cos(t),Math.sin(t)],sc:100,nm:'2π'},{T:4*Math.PI,f:t=>[Math.cos(t),Math.sin(t),t],nm:'4π'},{T:4,a:-2,f:t=>[t,t*t],sc:30,nm:''}];
+function proj(p){if(p.length===2)return p;const [x,y,z]=p;return [ (y-0.55*x)*55 , -(z*9 - 0.35*x*55/9*9/55*0) ];}
+function draw3(){const k=+t3p.value,P=PATHS[k],u=+t3t.value,svg=t3svg;svg.innerHTML='';const a=P.a||0,t=a+u*P.T;t3tv.textContent=t.toFixed(2);
+ let toS;
+ if(k===0){axes(svg,150);toS=p=>[p[0]*P.sc,-p[1]*P.sc];}
+ else if(k===2){toS=p=>[p[0]*35,-(p[1]*35-120)];S('line',{x1:-150,y1:120,x2:150,y2:120,stroke:css('--muted')},svg);S('line',{x1:0,y1:150,x2:0,y2:-150,stroke:css('--muted')},svg);}
+ else{toS=p=>[(p[1]-0.5*p[0])*55,-(p[2]*10-60)+0.35*p[0]*55];
+  const o=toS([0,0,0]);const ax=(v,c,l)=>{const e=toS(v);S('line',{x1:o[0],y1:o[1],x2:e[0],y2:e[1],stroke:c,'stroke-width':1.2},svg);const tx=S('text',{x:e[0]+3,y:e[1]+4,fill:c,'font-size':13},svg);tx.textContent=l;};
+  ax([2,0,0],css('--x'),'x');ax([0,1.8,0],css('--y'),'y');ax([0,0,13.5],css('--z'),'z');}
+ const N=300;let d1='',d2='';for(let i=0;i<=N;i++){const tt=a+P.T*i/N;const s=toS(P.f(tt));d1+=(i?'L':'M')+s[0].toFixed(1)+','+s[1].toFixed(1);if(tt<=t)d2+=(d2?'L':'M')+s[0].toFixed(1)+','+s[1].toFixed(1);}
+ S('path',{d:d1,fill:'none',stroke:css('--line'),'stroke-width':2},svg);if(d2)S('path',{d:d2,fill:'none',stroke:css('--c-path'),'stroke-width':3},svg);
+ const pt=P.f(t),s=toS(pt);S('circle',{cx:s[0],cy:s[1],r:6,fill:css('--c-t')},svg);
+ const st=toS(P.f(a));S('circle',{cx:st[0],cy:st[1],r:3,fill:css('--ink')},svg);
+ t3out.innerHTML=`<b class="tt">${LT('t = '+t.toFixed(2))}</b> ⇐ <b class="pa">${LT('P(t) = ('+pt.map(f3).join(', ')+')')}</b><br>`+(k<2?`בדיקה: ${LT('x² + y² = '+f3(pt[0]**2+pt[1]**2))}`:`בדיקה: ${LT('y = x²')} ✓`);fixBidi(t3out);}
+/* ---------- tool 4: vector field ---------- */
+let t4pt=null;
+function field(k,x,y){const r2=x*x+y*y;if(k===0)return [-x/r2,-y/r2];const r3=Math.pow(r2,1.5);return [x/r3,y/r3];}
+function draw4(){const k=+t4f.value,svg=t4svg;svg.innerHTML='';axes(svg,150);const sc=45;
+ for(let i=-3;i<=3;i+=0.75)for(let j=-3;j<=3;j+=0.75){if(Math.abs(i)<1e-9&&Math.abs(j)<1e-9)continue;const F=field(k,i,j),m=Math.hypot(F[0],F[1]);const L=0.42;const ux=F[0]/m*L,uy=F[1]/m*L;
+  const X=i*sc,Y=-j*sc;const op=Math.min(1,0.35+0.65*Math.min(1,m/(k?1:1.2)));const g=S('g',{opacity:op.toFixed(2)},svg);
+  arrowHead(g,X-ux*sc/2,Y+uy*sc/2,X+ux*sc/2,Y-uy*sc/2,css('--c-field'),1.6);}
+ S('circle',{cx:0,cy:0,r:4,fill:css('--ink')},svg);
+ if(t4pt){const [x,y]=t4pt;S('circle',{cx:x*sc,cy:-y*sc,r:6,fill:'none',stroke:css('--c-x0'),'stroke-width':2.5},svg);
+  const r2=x*x+y*y;if(r2<1e-6){t4out.textContent='בראשית השדה לא מוגדר (חילוק ב-0).';return;}
+  const F=field(k,x,y),m=Math.hypot(F[0],F[1]);
+  t4out.innerHTML=`נקודה ${LT('('+f3(x)+', '+f3(y)+')')}<br>${LT('x² + y² = '+f3(r2))}<br><b class="fi">${LT('F = ('+f3(F[0])+', '+f3(F[1])+')')}</b><br>${LT('|F| = '+f3(m)+' = 1/'+f3(k?r2:Math.sqrt(r2)))}<br>כיוון: ${k?'החוצה מהראשית':'פנימה, אל הראשית'}`;fixBidi(t4out);}}
+t4svg.addEventListener('click',e=>{const p=t4svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(t4svg.getScreenCTM().inverse());t4pt=[Math.round(q.x/45*4)/4,Math.round(-q.y/45*4)/4];draw4();});
+/* ---------- eps-delta tool ---------- */
+const EDF=[(x,y)=>Math.hypot(2*x,2*y),(x,y)=>(x*y===0?0:Math.abs(x*Math.sin(1/y)+y*Math.sin(1/x))),(x,y)=>Math.abs(x*x*y/(x**4+y*y))];
+function drawED(){const k=+edf.value,e=+ede.value,d=+edd.value,svg=edsvg;svg.innerHTML='';edev.textContent=e.toFixed(2);eddv.textContent=d.toFixed(2);
+ const sc=110/d;S('circle',{cx:0,cy:0,r:110,fill:'none',stroke:css('--c-delta'),'stroke-width':2,'stroke-dasharray':'5 4'},svg);
+ let bad=0,max=0,seed=12345;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+ const ok=css('--c-ok'),bc=css('--c-bad');
+ for(let i=0;i<3000;i++){const r=d*Math.sqrt(rnd()),a=2*Math.PI*rnd();let x=r*Math.cos(a),y=r*Math.sin(a);if(k===2&&i%10===0){x=(rnd()*2-1)*Math.min(d*0.7,Math.sqrt(d*0.7));y=x*x*(rnd()<0.5?1:-1)*(0.5+rnd());if(Math.hypot(x,y)>=d)continue;}
+  if(r===0)continue;const v=EDF[k](x,y);if(v>max)max=v;const good=v<e;if(!good)bad++;if(i%4===0||!good)S('circle',{cx:x*sc,cy:-y*sc,r:good?1.4:2,fill:good?ok:bc},svg);}
+ S('circle',{cx:0,cy:0,r:3.5,fill:css('--c-x0')},svg);
+ const tip=['כאן δ = ε/2 תמיד עובד.','כאן δ = ε/2 תמיד עובד (סעיף 7).','כאן אין δ שעובד עבור ε ≤ 0.5: בכל כדור, קטן ככל שיהיה, יש נקודות על y = x² שבהן f = ½.'][k];
+ edout.innerHTML=`הערך הכי רחוק שנמצא: ${LT(max.toFixed(3))} · נקודות שנכשלו: ${LT(bad)} · ${bad?'<b class="bad">δ הזה לא מספיק</b>':'<b class="ok">כל הנקודות בתוך ε ✓</b>'}<br><span style="font-size:14px;color:var(--muted)">${tip}</span>`;fixBidi(edout);}
+/* ---------- tool 8: paths heatmap ---------- */
+function draw8(){const k=+t8p.value,v=+t8k.value,cv=t8cv,ctx=cv.getContext('2d');t8pl.textContent=k?'a':'k';t8kv.textContent=v.toFixed(1);
+ const W=cv.width,R=1;const img=ctx.createImageData(W,W);const dark=getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0,3).reduce((a,b)=>a+ +b,0)<300;
+ for(let i=0;i<W;i++)for(let j=0;j<W;j++){const x=(i/W*2-1)*R,y=-(j/W*2-1)*R;let f=(x||y)?x*x*y/(x**4+y*y):0;const t=Math.min(1,Math.abs(f)*2);const p=(j*W+i)*4;
+  if(dark){img.data[p]=28+(f>0?150:40)*t;img.data[p+1]=34+40*t;img.data[p+2]=48+(f<0?160:60)*t;}else{img.data[p]=255-(f>0?30:150)*t;img.data[p+1]=255-120*t;img.data[p+2]=255-(f>0?150:30)*t;}img.data[p+3]=255;}
+ ctx.putImageData(img,0,0);const toP=(x,y)=>[(x/R+1)/2*W,(1-y/R)/2*W];
+ ctx.strokeStyle=css('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,W/2);ctx.lineTo(W,W/2);ctx.moveTo(W/2,0);ctx.lineTo(W/2,W);ctx.stroke();
+ ctx.strokeStyle=k?css('--c-par'):css('--c-line');ctx.lineWidth=3;ctx.beginPath();for(let s=-1;s<=1.0001;s+=0.01){const y=k?v*s*s:v*s;const [px,py]=toP(s,y);s<=-1?ctx.moveTo(px,py):ctx.lineTo(px,py);}ctx.stroke();
+ const rows=[0.5,0.1,0.01,0.001].map(x=>{const y=k?v*x*x:v*x;const f=(x||y)?x*x*y/(x**4+y*y):0;return `<tr><td>${x}</td><td>${+y.toPrecision(4)}</td><td>${f.toFixed(5)}</td></tr>`;}).join('');
+ const lim=k?v/(1+v*v):0;
+ t8out.innerHTML=`<div class="tw"><table style="direction:ltr"><tr><th>x</th><th>y</th><th>f(x,y)</th></tr>${rows}</table></div>`+
+ (k?`לאורך ${LT('y = '+v.toFixed(1)+'x²')} הערך הוא תמיד ${LT('a/(1+a²) = ')}<b class="pr">${LT(f3(lim))}</b>.`:`לאורך ${LT('y = '+v.toFixed(1)+'x')} הערכים הולכים לאפס.`)+
+ (k&&Math.abs(lim)>1e-9?' זה לא 0 — לכן אין גבול בראשית.':'');fixBidi(t8out);}
+/* ---------- step simulations ---------- */
+const SIMS={
+sim2:{title:'סימולציה: קו הגובה הכללי (צעד אחר צעד)',steps:[
+ {m:0,t:'מתחילים מהמשוואה. מותר לכפול במכנה כי \\(x^2+y^2\\neq0\\) (הראשית לא בתחום).',s:'\\(c=\\dfrac{x^2-y^2}{x^2+y^2}\\)'},
+ {m:0,t:'כופלים את שני האגפים ב-\\(x^2+y^2\\).',s:'\\(cx^2+cy^2=x^2-y^2\\)'},
+ {m:1,t:'מעבירים את כל ה-\\(x^2\\) לצד אחד ואת כל ה-\\(y^2\\) לצד השני. מוציאים גורם משותף.',s:'\\((1+c)\\,y^2=(1-c)\\,x^2\\)'},
+ {m:2,t:'מחלקים ב-\\(x^2\\) (מניחים \\(x\\neq0\\)) וב-\\(1+c\\) (מניחים \\(c\\neq-1\\)). כך מקבלים ריבוע של השיפוע \\(\\frac yx\\).',s:'\\(\\left(\\dfrac yx\\right)^2=\\dfrac{1-c}{1+c}\\)'},
+ {m:3,t:'מוציאים שורש. יש שני סימנים (פלוס ומינוס) — לכן שני ישרים.',s:'\\(y=\\pm\\sqrt{\\dfrac{1-c}{1+c}}\\;x\\)'},
+ {m:4,t:'שורש קיים רק כשהשבר \\(\\ge0\\). או ששני החלקים חיוביים (\\(1+c>0\\) וגם \\(1-c>0\\)), או ששניהם שליליים.',s:'\\(\\dfrac{1-c}{1+c}\\ge0\\)'},
+ {m:4,t:'שניהם שליליים: \\(c<-1\\) וגם \\(c>1\\) — בלתי אפשרי (∅). שניהם חיוביים: \\(-1\\lt c\\lt 1\\). עם המקרים \\(c=\\pm1\\) מהטבלה:',s:'<span class="ans">\\(-1\\le c\\le1\\)</span>: שני ישרים דרך הראשית (בלי הראשית). אחרת: ריק.'},
+ {m:4,t:'בדיקה עם מספרים: \\(c=\\frac12\\) נותן \\(\\frac{1/2}{3/2}=\\frac13\\), כלומר \\(y=\\pm\\frac{x}{\\sqrt3}\\). בנקודה \\((\\sqrt3,1)\\): \\(\\frac{3-1}{3+1}=\\frac12\\) ✓',s:'\\(c=\\tfrac12:\\ y=\\pm\\dfrac{x}{\\sqrt3}\\)'}]},
+sim4:{title:'סימולציה: שדה הכבידה בנקודה (3,4)',steps:[
+ {m:0,t:'הנקודה שלנו: \\(x=3,\\ y=4\\).',s:'\\((x,y)=(3,4)\\)'},
+ {m:1,t:'המכנה המשותף לשני הרכיבים.',s:'\\(x^2+y^2=9+16=25\\)'},
+ {m:2,t:'מציבים ברכיבים. שימו לב למינוס בכל רכיב.',s:'\\(\\vec F(3,4)=-\\tfrac{3}{25}\\vec i-\\tfrac4{25}\\vec j=\\left(-0.12,\\,-0.16\\right)\\)'},
+ {m:3,t:'האורך: שורש סכום הריבועים. יוצא בדיוק \\(1/\\sqrt{25}\\), כמו הנוסחה במחברת.',s:'\\(|\\vec F|=\\sqrt{0.0144+0.0256}=\\sqrt{0.04}=0.2=\\tfrac15\\)'},
+ {m:4,t:'\\(\\vec F=-\\frac1{25}(3,4)\\): זה מינוס כפול וקטור המקום. לכן החץ מצביע <b>מהנקודה אל הראשית</b>. בנקודה \\((6,8)\\) (רחוק פי 2) האורך יהיה \\(\\frac1{10}\\) — חצי.',s:'כיוון: פנימה · <span class="ans">\\(|\\vec F|=\\tfrac15\\)</span>'}]},
+sim7:{title:'סימולציה: הוכחת הרציפות, עם \\(\\varepsilon=0.2\\)',steps:[
+ {m:0,t:'צריך: לכל ε למצוא δ כך שאם \\(\\sqrt{x^2+y^2}<\\delta\\) אז \\(|f(x,y)-f(0,0)|<\\varepsilon\\). כאן \\(f(0,0)=0\\).',s:'מטרה: \\(|f(x,y)-0|<\\varepsilon\\)'},
+ {m:1,t:'יהי \\(\\varepsilon>0\\). בוחרים \\(\\delta=\\frac\\varepsilon2\\). (למה דווקא חצי? נראה בשלב 5 שהחסם יוצא \\(2\\delta\\).) עם המספרים שלנו:',s:'\\(\\varepsilon=0.2\\ \\Rightarrow\\ \\delta=0.1\\)'},
+ {m:2,t:'אם \\(\\sqrt{x^2+y^2}<\\delta\\), אז גם \\(|x|<\\delta\\) וגם \\(|y|<\\delta\\), כי \\(x^2\\le x^2+y^2\\). דוגמה: \\((0.06,-0.05)\\) במרחק \\(\\approx0.078<0.1\\).',s:'\\(|x|\\le\\sqrt{x^2+y^2}<\\delta,\\quad |y|\\le\\sqrt{x^2+y^2}<\\delta\\)'},
+ {m:3,t:'כאשר \\(xy\\neq0\\): אי-שוויון המשולש (\\(|a+b|\\le|a|+|b|\\)), ואז \\(|\\sin u|\\le1\\) לכל u.',s:'\\(\\left|x\\sin\\tfrac1y+y\\sin\\tfrac1x\\right|\\le|x|\\left|\\sin\\tfrac1y\\right|+|y|\\left|\\sin\\tfrac1x\\right|\\le|x|+|y|\\)'},
+ {m:4,t:'מחברים את שלב 3: \\(|x|+|y|<\\delta+\\delta=2\\delta=\\varepsilon\\). זו הסיבה שבחרנו \\(\\delta=\\varepsilon/2\\).',s:'\\(|f(x,y)-0|\\le|x|+|y|<2\\delta=\\varepsilon\\)'},
+ {m:4,t:'בדיקה עם המספרים: בנקודה \\((0.06,-0.05)\\): \\(f\\approx0.06\\sin(-20)-0.05\\sin(16.67)\\approx-0.0139\\). והחסם: \\(|x|+|y|=0.11<0.2\\) ✓',s:'\\(|f|\\approx0.0139\\ \\le\\ 0.11\\ <\\ 0.2\\)'},
+ {m:5,t:'המקרה \\(x=0\\) או \\(y=0\\) (הכוכבית במחברת): שם f=0, אז \\(|f-0|=0<\\varepsilon\\). שני המקרים עובדים.',s:'<span class="ans">\\(\\displaystyle\\lim_{(x,y)\\to(0,0)}f(x,y)=0=f(0,0)\\)</span> ⇐ f רציפה'}]},
+sim8:{title:'סימולציה: למה \\(\\frac{x^2y}{x^4+y^2}\\) לא רציפה',steps:[
+ {m:0,t:'מציבים \\(y=kx\\) (עם \\(k\\neq0\\)). מצמצמים \\(x^2\\) (כי \\(x\\neq0\\)).',s:'\\(f(x,kx)=\\dfrac{kx^3}{x^4+k^2x^2}=\\dfrac{kx}{x^2+k^2}\\)'},
+ {m:0,t:'כש-\\(x\\to0\\): המונה \\(\\to0\\), המכנה \\(\\to k^2\\neq0\\). לדוגמה \\(k=1,\\ x=0.01\\): \\(\\frac{0.01}{1.0001}\\approx0.01\\).',s:'\\(\\lim_{x\\to0}\\dfrac{kx}{x^2+k^2}=0\\)'},
+ {m:1,t:'על ציר x (\\(y=0\\)) ועל ציר y (\\(x=0\\)) המונה הוא 0, אז f=0. כל הישרים דרך הראשית נותנים 0.',s:'כל הישרים: הערכים \\(\\to0\\)'},
+ {m:2,t:'עכשיו מסלול אחר: הפרבולה \\(y=x^2\\). מציבים:',s:'\\(f(x,x^2)=\\dfrac{x^2\\cdot x^2}{x^4+x^4}=\\dfrac{x^4}{2x^4}=\\dfrac12\\)'},
+ {m:3,t:'על הפרבולה הערך <b>תמיד</b> ½, גם קרוב מאוד לראשית: \\(f(0.001,\\,0.000001)=\\frac12\\). על הישרים: 0.',s:'ישר: \\(\\to0\\) · פרבולה: \\(=\\tfrac12\\)'},
+ {m:4,t:'אם היה גבול L, כל מסלול היה צריך להתקרב ל-L. אבל יש שני מסלולים עם ערכים שונים. לכן אין גבול, ובטח f לא רציפה.',s:'<span class="ans">הגבול לא קיים ⇐ f לא רציפה ב-(0,0)</span>'}]}
+};
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ typeset(box.querySelector('.head'));show();}
+/* ---------- quiz ---------- */
+const Q={
+1:[
+ {q:'בפונקציה \\(f=\\frac1{\\sqrt{x^2+y^2+z^2}}\\), מה קו הגובה של \\(c=\\frac14\\)?',o:['ספירה ברדיוס 4 סביב הראשית','ספירה ברדיוס ¼ סביב הראשית','ספירה ברדיוס 16 סביב הראשית','ספירה ברדיוס 2 סביב הראשית'],a:0,h:'קו הגובה הוא \\(x^2+y^2+z^2=1/c^2\\). מה הרדיוס?',e:'\\(1/c^2=16\\), אז הרדיוס הוא \\(\\sqrt{16}=4=1/c\\).'},
+ {q:'באותה פונקציה, באיזה קו גובה נמצאת הנקודה \\((2,3,6)\\)?',o:['\\(c=\\frac1{49}\\)','\\(c=\\frac1{11}\\)','\\(c=\\frac17\\)','\\(c=7\\)'],a:2,h:'קודם \\(4+9+36\\), ואז שורש.',e:'\\(\\sqrt{49}=7\\), ולכן \\(f=\\frac17\\).'},
+ {q:'למה קו הגובה ריק עבור \\(c\\le0\\)?',o:['כי הראשית לא נמצאת בתחום ההגדרה','כי f תמיד חיובית, אז לא מגיעה לאפס','כי המכנה יכול להיות שלילי בחלק מהמרחב','כי ספירה עם רדיוס שלילי לא מוגדרת כלל'],a:1,h:'מה הסימן של 1 חלקי שורש?',e:'שורש הוא חיובי, ו-1 חלקי מספר חיובי הוא חיובי. לכן f>0 תמיד.'},
+ {q:'עם שלושה משתנים, איך נראה בדרך כלל "קו גובה"?',o:['קו עקום אחד שעובר במרחב','נקודה בודדת או שתי נקודות','משטח (כמו ספירה או מישור)','אזור מלא בתוך כדור'],a:2,h:'משוואה אחת עם 3 משתנים מורידה ממד אחד.',e:'משוואה אחת ב-ℝ³ נותנת בדרך כלל משטח — כמו הספירות בדוגמה.'}],
+2:[
+ {q:'כמה זה \\(f(3,1)\\) עבור \\(f=\\frac{x^2-y^2}{x^2+y^2}\\)?',o:['\\(\\frac35\\)','\\(\\frac89\\)','\\(\\frac12\\)','\\(\\frac45\\)'],a:3,h:'מונה 9−1, מכנה 9+1.',e:'\\(\\frac{8}{10}=\\frac45\\).'},
+ {q:'מה קו הגובה של \\(c=\\frac12\\)?',o:['\\(y=\\pm x/\\sqrt3\\)','\\(y=\\pm\\sqrt3\\,x\\)','\\(y=\\pm\\frac x3\\)','\\(y=\\pm\\frac x2\\)'],a:0,h:'\\(\\frac{1-c}{1+c}=\\frac{1/2}{3/2}\\), ואז שורש.',e:'\\(\\left(\\frac yx\\right)^2=\\frac13\\), אז \\(y=\\pm\\frac{x}{\\sqrt3}\\).'},
+ {q:'מה קו הגובה של \\(c=2\\)?',o:['הישרים \\(y=\\pm\\frac{x}{\\sqrt3}\\)','הישר \\(y=0\\) בלי הראשית','קבוצה ריקה, השבר שלילי','הישר \\(x=0\\) בלי הראשית'],a:2,h:'חשב \\(\\frac{1-2}{1+2}\\).',e:'\\(-\\frac13<0\\), אין שורש. f תמיד בין −1 ל-1.'},
+ {q:'למה \\(f(2,1)=f(4,2)\\) בפונקציה הזו?',o:['כי כפל של x ו-y באותו מספר מצטמצם','כי שתי הנקודות באותו מרחק מהראשית','כי המונה שווה בשתי הנקודות האלה','כי f היא פונקציה זוגית בשני המשתנים'],a:0,h:'מה קורה ל-\\(x^2\\) ול-\\(y^2\\) כשכופלים ב-2?',e:'גם מונה וגם מכנה נכפלים ב-4, וה-4 מצטמצם. לכן f קבועה על ישרים דרך הראשית.'},
+ {q:'למה הראשית לא נמצאת באף קו גובה?',o:['כי בראשית f שווה 0 בדיוק','כי שם מתחלפים הסימנים של c','כי בראשית המכנה 0, היא לא בתחום','כי כל הישרים חותכים שם זה את זה'],a:2,h:'מה המכנה ב-(0,0)?',e:'\\(0^2+0^2=0\\) — חילוק ב-0, הנקודה לא בתחום.'}],
+3:[
+ {q:'עבור \\(P(t)=(\\cos t,\\sin t)\\), מה \\(P(\\pi)\\)?',o:['\\((0,-1)\\)','\\((1,0)\\)','\\((0,1)\\)','\\((-1,0)\\)'],a:3,h:'\\(\\cos\\pi\\) ו-\\(\\sin\\pi\\).',e:'\\(\\cos\\pi=-1,\\ \\sin\\pi=0\\).'},
+ {q:'באיזה כיוון נע החלקיק במסלול \\((\\cos t,\\sin t)\\)?',o:['עם כיוון השעון, מ-(1,0) ל-(0,−1)','נגד כיוון השעון, מ-(1,0) ל-(0,1)','לאורך ציר x, מ-(1,0) ל-(−1,0)','עם כיוון השעון, מ-(0,1) ל-(1,0)'],a:1,h:'הצב t=0 ואז t=π/2.',e:'מ-(1,0) ל-(0,1): למעלה ושמאלה — נגד כיוון השעון.'},
+ {q:'בסליל \\((\\cos t,\\sin t,t)\\) עם \\(0\\le t\\le4\\pi\\): כמה סיבובים, ולאיזה גובה מגיעים?',o:['סיבוב אחד, עד גובה \\(4\\pi\\)','שני סיבובים, עד גובה \\(2\\pi\\)','ארבעה סיבובים, עד גובה \\(4\\pi\\)','שני סיבובים, עד גובה \\(4\\pi\\)'],a:3,h:'כל \\(2\\pi\\) של t = סיבוב. הגובה הוא z=t.',e:'\\(4\\pi/2\\pi=2\\) סיבובים, ובסוף \\(z=4\\pi\\).'},
+ {q:'מה מצייר המסלול \\(P(t)=(t,f(t))\\)?',o:['את הגרף של f, משמאל לימין','את קווי הגובה של f במישור','את הנגזרת של f לאורך הזמן','מעגל שהרדיוס שלו הוא f(t)'],a:0,h:'כל נקודה היא \\((x,f(x))\\) עם x=t.',e:'הנקודות \\((t,f(t))\\) הן בדיוק הגרף של f.'},
+ {q:'במסלול \\(P:[a,b]\\to\\mathbb R^n\\), מה נכנס ומה יוצא?',o:['נכנסת נקודה ב-ℝⁿ, יוצא מספר אחד','נכנס מספר t, יוצאת נקודה ב-ℝⁿ','נכנסת נקודה ב-ℝⁿ, יוצא וקטור ב-ℝⁿ','נכנסים n מספרים, יוצא קטע [a,b]'],a:1,h:'מה כתוב לפני החץ ומה אחריו?',e:'התחום הוא [a,b] (מספרים), והטווח ℝⁿ (נקודות).'}],
+4:[
+ {q:'בשדה הכבידה הדו-ממדי, מה \\(\\vec F(0,2)\\)?',o:['\\((0,\\frac12)\\)','\\((0,-2)\\)','\\((0,-\\frac12)\\)','\\((0,-\\frac14)\\)'],a:2,h:'\\(x^2+y^2=4\\), ואז \\(-\\frac{y}{4}\\).',e:'\\(-\\frac24=-\\frac12\\). החץ מצביע למטה, אל הראשית.'},
+ {q:'בשדה הכבידה הדו-ממדי, מה \\(|\\vec F|\\) בנקודה \\((5,12)\\)?',o:['\\(\\frac1{169}\\)','\\(\\frac1{13}\\)','\\(\\frac1{17}\\)','\\(13\\)'],a:1,h:'\\(|\\vec F|=1/\\sqrt{x^2+y^2}\\).',e:'\\(\\sqrt{25+144}=13\\), אז \\(\\frac1{13}\\).'},
+ {q:'לאן מצביעים החצים בשדה החשמלי \\(\\frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}\\)?',o:['החוצה מהראשית, כמו וקטור המקום','פנימה לראשית, הפוך לווקטור המקום','סביב הראשית, ניצב לווקטור המקום','תמיד למעלה, בכיוון ציר z'],a:0,h:'המכנה חיובי. מה הכיוון של \\((x,y,z)\\)?',e:'זה וקטור המקום חלקי מספר חיובי — אותו כיוון, החוצה.'},
+ {q:'מה האורך של השדה החשמלי במרחק r מהראשית?',o:['\\(\\frac1r\\), כמו בשדה הדו-ממדי','\\(\\frac1{r^3}\\), לפי החזקה במכנה','\\(r^2\\), כי השדה גדל ככל שמתרחקים','\\(\\frac1{r^2}\\), מונה r חלקי \\(r^3\\)'],a:3,h:'אורך המונה הוא r, והמכנה \\(r^3\\).',e:'\\(\\frac{r}{r^3}=\\frac1{r^2}\\).'},
+ {q:'מה ההבדל בין שדה וקטורי למסלול?',o:['בשדה נכנסת נקודה ויוצא וקטור, במסלול נכנס t','בשדה נכנס t ויוצאת נקודה, במסלול נכנסת נקודה','בשדה יוצא מספר, ובמסלול יוצא וקטור','אין הבדל, אלה שני שמות לאותו מושג'],a:0,h:'השווה \\(\\mathbb R^n\\to\\mathbb R^n\\) עם \\([a,b]\\to\\mathbb R^n\\).',e:'שדה: \\(\\mathbb R^n\\to\\mathbb R^n\\). מסלול: \\([a,b]\\to\\mathbb R^n\\).'}],
+5:[
+ {q:'בהגדרת רציפות ב-ℝⁿ, מה מחליף את \\(|x-y|\\) מחדו״א 1?',o:['ההפרש בין הרכיב הראשון של כל נקודה','המכפלה הסקלרית בין שתי הנקודות האלה','המרחק \\(d(X,X_0)\\) בין הנקודות','סכום כל הרכיבים של \\(X-X_0\\)'],a:2,h:'מה מודד "כמה קרוב"?',e:'המרחק האוקלידי \\(d\\) — בממד 1 הוא בדיוק \\(|x-y|\\).'},
+ {q:'עבור \\(F(x,y)=(2x,2y)\\) ב-(0,0) ועם \\(\\varepsilon=0.5\\), מה ה-δ הגדול ביותר שעובד?',o:['\\(\\delta=1\\)','\\(\\delta=0.25\\)','\\(\\delta=0.5\\)','\\(\\delta=0.125\\)'],a:1,h:'F מכפילה מרחקים ב-2.',e:'צריך \\(2\\delta\\le0.5\\), אז \\(\\delta=0.25\\).'},
+ {q:'מה הסדר הנכון בהגדרה?',o:['קודם δ, ואז ε שתלוי ב-δ','ε ו-δ חייבים להיות שווים תמיד','קודם ε, ואז δ שמותר לו לתלות ב-ε','δ אחד שמתאים לכל ε בבת אחת'],a:2,h:'"לכל ε קיים δ".',e:'נותנים ε, ואז מוצאים δ. ה-δ יכול להשתנות עם ε.'},
+ {q:'כדי לדבר על רציפות ב-\\(X_0\\), מה צריך?',o:['ש-\\(X_0\\) תהיה בתחום D של F','ש-\\(X_0\\) תהיה הראשית (0,…,0)','ש-F תהיה פונקציה ל-ℝ בלבד','ש-F תהיה מוגדרת רק סביב \\(X_0\\)'],a:0,h:'בהגדרה מופיע \\(F(X_0)\\).',e:'צריך את הערך \\(F(X_0)\\), לכן \\(X_0\\in D\\).'}],
+6:[
+ {q:'למה בהגדרת הגבול כתוב \\(0\\lt d(X,X_0)\\)?',o:['כדי שהמרחק לא יהיה שלילי בחישוב','כי δ חייב להיות גדול מ-0 תמיד','כדי ש-L יהיה שונה מ-\\(F(X_0)\\)','כדי לא לבדוק את \\(X_0\\) עצמה'],a:3,h:'מתי \\(d(X,X_0)=0\\)?',e:'המרחק 0 רק כש-\\(X=X_0\\). כך מוציאים את \\(X_0\\) מהבדיקה (סביבה מנוקבת).'},
+ {q:'עבור g שבדוגמה (\\(x^2+y^2\\) ו-\\(g(0,0)=5\\)), מה הגבול בראשית?',o:['5, הערך של הפונקציה בנקודה','0, כי ליד הראשית הערכים קטנים','לא קיים, כי יש קפיצה בראשית','\\(\\sqrt5\\), שורש הערך בנקודה'],a:1,h:'לגבול לא אכפת מה קורה בנקודה עצמה.',e:'ליד הראשית \\(x^2+y^2\\to0\\). הערך 5 לא משנה את הגבול.'},
+ {q:'מתי F רציפה ב-\\(X_0\\)?',o:['כשהגבול קיים, בלי קשר לערך','כש-F מוגדרת בסביבה מנוקבת','כשהגבול קיים ושווה ל-\\(F(X_0)\\)','כש-\\(F(X_0)=0\\) והגבול קיים'],a:2,h:'המשפט בסוף ההגדרה במחברת.',e:'רציפה ⇔ \\(\\lim_{X\\to X_0}F(X)=F(X_0)\\).'},
+ {q:'עבור \\(F:\\mathbb R^2\\to\\mathbb R^3\\), איפה נמצא הגבול L?',o:['ב-ℝ³, במרחב של הפלט','ב-ℝ², במרחב של הקלט','ב-ℝ, הוא תמיד מספר','ב-ℝ⁵, בשני המרחבים יחד'],a:0,h:'L צריך להיות קרוב ל-\\(F(X)\\).',e:'L משווים ל-\\(F(X)\\), שהוא ב-ℝ³.'}],
+7:[
+ {q:'למה בחרו \\(\\delta=\\frac\\varepsilon2\\) בהוכחה?',o:['כי \\(|\\sin u|\\le\\frac12\\) לכל מספר ממשי u','כי החסם יצא \\(2\\delta\\), וצריך שיהיה ε','כי יש שני מקרים בהגדרת הפונקציה','כי המרחק תמיד קטן פי 2 מ-\\(|x|\\)'],a:1,h:'מה החסם בשלב 5?',e:'\\(|f|\\le|x|+|y|<2\\delta\\). כדי ש-\\(2\\delta=\\varepsilon\\) צריך \\(\\delta=\\varepsilon/2\\).'},
+ {q:'למה \\(|x|\\le\\sqrt{x^2+y^2}\\)?',o:['כי \\(\\sqrt{x^2+y^2}=|x|+|y|\\) תמיד','כי \\(x\\le x^2\\) לכל מספר ממשי x','כי \\(x^2\\le x^2+y^2\\), ומוציאים שורש','כי \\(y^2\\) תמיד קטן מ-\\(x^2\\) ליד 0'],a:2,h:'העלה את שני הצדדים בריבוע.',e:'\\(x^2\\le x^2+y^2\\), ומוציאים שורש משני הצדדים.'},
+ {q:'כמה זה \\(f(0,0.3)\\)?',o:['\\(0.3\\sin\\frac1{0.3}\\)','\\(0.3\\)','\\(\\sin\\frac10\\), לא מוגדר','\\(0\\)'],a:3,h:'מה ההגדרה כש-\\(xy=0\\)?',e:'על הצירים (\\(x=0\\)) מוגדר \\(f=0\\).'},
+ {q:'עם \\(\\varepsilon=0.01\\), איזה δ נותנת ההוכחה?',o:['\\(\\delta=0.005\\)','\\(\\delta=0.02\\)','\\(\\delta=0.01\\)','\\(\\delta=0.0001\\)'],a:0,h:'\\(\\delta=\\varepsilon/2\\).',e:'\\(0.01/2=0.005\\).'},
+ {q:'איזו עובדה על sin נדרשת בהוכחה?',o:['ש-\\(\\sin u\\to0\\) כאשר \\(u\\to\\infty\\)','ש-\\(\\sin\\) היא פונקציה אי-זוגית','ש-\\(\\sin u\\approx u\\) ליד \\(u=0\\)','ש-\\(|\\sin u|\\le1\\) לכל u'],a:3,h:'\\(\\frac1y\\) גדול מאוד ליד 0.',e:'\\(\\sin\\frac1y\\) לא הולך לשום מקום, אבל הוא חסום ב-1.'}],
+8:[
+ {q:'עבור \\(f=\\frac{x^2y}{x^4+y^2}\\), מה הגבול לאורך \\(y=2x\\)?',o:['\\(\\frac12\\)','\\(\\frac25\\)','\\(0\\)','\\(2\\)'],a:2,h:'\\(\\frac{kx}{x^2+k^2}\\) עם k=2.',e:'\\(\\frac{2x}{x^2+4}\\to\\frac04=0\\).'},
+ {q:'מה ערך f לאורך \\(y=3x^2\\)?',o:['\\(\\frac3{10}\\)','\\(\\frac13\\)','\\(\\frac34\\)','\\(0\\)'],a:0,h:'\\(\\frac{a}{1+a^2}\\) עם a=3.',e:'\\(\\frac{x^2\\cdot3x^2}{x^4+9x^4}=\\frac3{10}\\).'},
+ {q:'מה המסקנה מכך שעל ישרים מקבלים 0 ועל \\(y=x^2\\) מקבלים ½?',o:['הגבול הוא 0, כי רוב המסלולים נותנים 0','הגבול הוא ½, כי הפרבולה קרובה יותר','הגבול לא קיים, כי יש שני ערכים שונים','לא ניתן לדעת עד שבודקים עוד מסלולים'],a:2,h:'אם יש גבול L, כל מסלול חייב להגיע ל-L.',e:'שני מסלולים עם ערכים שונים ⇐ אין גבול ⇐ לא רציפה.'},
+ {q:'נניח שעל <b>כל</b> הישרים דרך הראשית הערך הולך ל-0. מה זה מוכיח?',o:['שהגבול קיים ושווה 0','שהפונקציה רציפה בראשית','שהגבול לא קיים בראשית','כלום, צריך עוד בדיקה'],a:3,h:'מה קרה בדוגמה של המרצה?',e:'בדיוק זה קרה כאן: כל הישרים 0, ובכל זאת אין גבול.'},
+ {q:'איך <b>מוכיחים</b> שגבול קיים?',o:['בודקים את כל הישרים דרך הנקודה','מוצאים חסם שתלוי רק במרחק ושואף ל-0','מציבים את הנקודה עצמה בפונקציה','בודקים ישר אחד ופרבולה אחת'],a:1,h:'כמו בסעיף 7.',e:'מסלולים רק מפריכים. הוכחה = חסם לפי ההגדרה (\\(|f-L|\\le\\) משהו שהולך ל-0).'}],
+9:[
+ {q:'מהם קווי הגובה של \\(f(x,y)=x+y\\)?',o:['מעגלים \\(x^2+y^2=c\\)','ישרים \\(x+y=c\\)','ישרים \\(y=cx\\)','פרבולות \\(y=cx^2\\)'],a:1,h:'כתוב \\(f=c\\).',e:'\\(x+y=c\\) — ישרים מקבילים עם שיפוע −1.'},
+ {q:'מה מצייר \\(P(t)=(2\\cos t,2\\sin t)\\), \\(0\\le t\\le2\\pi\\)?',o:['מעגל ברדיוס 1, פעמיים','סליל שעולה עד גובה 2','מעגל ברדיוס 4, פעם אחת','מעגל ברדיוס 2, פעם אחת'],a:3,h:'\\(x^2+y^2=?\\)',e:'\\(4\\cos^2t+4\\sin^2t=4\\), רדיוס 2.'},
+ {q:'עבור \\(f=\\frac{xy}{x^2+y^2}\\), מה הערך לאורך \\(y=kx\\)?',o:['\\(\\frac{k}{1+k^2}\\), תלוי ב-k — אין גבול','\\(0\\) לכל k — הגבול 0','\\(k\\), גדל עם k — אין גבול','\\(\\frac1{1+k}\\), תלוי ב-k — אין גבול'],a:0,h:'\\(\\frac{kx^2}{x^2+k^2x^2}\\).',e:'\\(\\frac{k}{1+k^2}\\): עבור k=0 יוצא 0, עבור k=1 יוצא ½. ערכים שונים ⇐ אין גבול.'},
+ {q:'איזו פונקציה (עם ערך 0 בראשית) <b>רציפה</b> ב-(0,0)?',o:['\\(\\frac{xy}{x^2+y^2}\\)','\\(\\frac{x^2y}{x^4+y^2}\\)','\\(\\frac{x^3}{x^2+y^2}\\)','\\(\\frac{x^2-y^2}{x^2+y^2}\\)'],a:2,h:'חפש חסם: \\(\\frac{x^2}{x^2+y^2}\\le1\\).',e:'\\(\\left|\\frac{x^3}{x^2+y^2}\\right|\\le|x|\\le\\sqrt{x^2+y^2}\\to0\\). לשאר יש מסלולים עם ערכים שונים.'}]
+};
+const KEY='l14-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){done++;if(saved[k].f)first++;}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ if(done===total)document.getElementById('endmsg').textContent=`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`;else document.getElementById('endmsg').textContent='';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=(i,first)=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);if(s.ok)upd();else{let d=0;}};
+  div.append(el);});
+ typeset(div);}
+function upd2(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ document.getElementById('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+upd=upd2;
+document.getElementById('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+/* ---------- init ---------- */
+function redrawAll(){draw1();draw2();draw2b();draw3();draw4();drawED();draw8();}
+t1c.oninput=draw1;t2c.oninput=draw2;t2bs.oninput=draw2b;t3p.onchange=draw3;t3t.oninput=draw3;t4f.onchange=draw4;edf.onchange=drawED;ede.oninput=drawED;edd.oninput=drawED;
+t8p.onchange=()=>{t8k.value=1;draw8();};t8k.oninput=draw8;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();['sim2','sim4','sim7','sim8'].forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>
+
+</body></html>

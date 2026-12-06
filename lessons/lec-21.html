@@ -1,0 +1,435 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — הרצאה 21</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+
+:root{--c-gr2:#1e3a8a;--c-mx:#6b7f1a;--c-mn:#c53030;--c-cr:#b83280;--c-bd:#e8590c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-gr2:#93b4ff;--c-mx:#b5c94a;--c-mn:#fc8181;--c-cr:#f08ac0;--c-bd:#ff9f6b}}
+:root[data-theme="dark"]{--c-gr2:#93b4ff;--c-mx:#b5c94a;--c-mn:#fc8181;--c-cr:#f08ac0;--c-bd:#ff9f6b}
+.gr2{color:var(--c-gr2);font-weight:700}.mx{color:var(--c-mx);font-weight:700}.mn{color:var(--c-mn);font-weight:700}.cr{color:var(--c-cr);font-weight:700}.bd{color:var(--c-bd);font-weight:700}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — הרצאה 21</h1>
+<div class="pages">לנדסמן, 05/01/26 · סיכום בכתב יד, 3 עמודים · בעיות קיצון: פרמה, ערך ממוצע, נקודות קריטיות וחשודות, שלוש דוגמאות, משפט שוורץ</div>
+<div class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</div>
+
+<div class="legend">
+ <span class="mx">מקסימום</span><span class="mn">מינימום</span><span class="cr">נקודה קריטית</span><span class="bd">שפה / אילוץ</span><span class="gr2">גרדיאנט</span><span class="ok">מתקיים</span><span class="bad">נכשל</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · מקסימום ומינימום — הגדרות</a></li>
+ <li><a href="#s2">2 · משפט פרמה ב-n משתנים</a></li>
+ <li><a href="#s3">3 · משפט הערך הממוצע ב-n משתנים</a></li>
+ <li><a href="#s4">4 · נקודות קריטיות וחשודות</a></li>
+ <li><a href="#s5">5 · דוגמה 1: תחום פתוח</a></li>
+ <li><a href="#s6">6 · דוגמה 2: עיגול סגור</a></li>
+ <li><a href="#s7">7 · דוגמה 3: על היפרבולה</a></li>
+ <li><a href="#s8">8 · משפט שוורץ</a></li>
+ <li><a href="#s9">9 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 9</span>
+<h2>מקסימום ומינימום — הגדרות</h2>
+<div class="pages">עמוד 1, למעלה</div>
+<div class="box rule"><b>הגדרות</b>
+<ol><li>\(x_0\) נקודת <span class="mn">מינימום</span> (<span class="mx">מקסימום</span>) <b>מוחלט / גלובלי</b> של f אם \(f(x_0)\le f(x)\) (\(f(x_0)\ge f(x)\)) <b>לכל</b> x בתחום של f.</li>
+<li>\(x_0\) נקודת מינימום (מקסימום) <b>מקומי</b> של f אם קיימת קבוצה פתוחה D עם \(x_0\in D\), כך ש-\(x_0\) מינימום (מקסימום) מוחלט של f <b>מצומצמת</b> ל-D. (במחברת: "\(f|_D\)" = הצמצום של הפונקציה לקבוצה D.)</li></ol></div>
+<div class="box mine"><b>דוגמה עם מספרים (שלי)</b>
+<ol><li>\(f=x^2+y^2\): \(f(0,0)=0\), ובכל נקודה אחרת \(f>0\) ⇐ (0,0) מינימום <b>מוחלט</b> (ובפרט מקומי).</li>
+<li>במשתנה אחד \(h(x)=x^3-3x\): ב-\(x=-1\) הערך 2, וליד −1 הערכים קטנים יותר ⇐ מקסימום <b>מקומי</b>. אבל \(h(3)=18>2\) ⇐ לא מוחלט.</li></ol></div>
+<p><b>אנלוגיה:</b> מקסימום מקומי = פסגה של גבעה (הכי גבוה <b>בסביבה</b>). מקסימום מוחלט = הפסגה הכי גבוהה <b>בכל המפה</b>.</p>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 9</span>
+<h2>משפט פרמה ב-n משתנים</h2>
+<div class="pages">עמוד 1</div>
+<div class="box rule"><b>משפט</b>אם \(f:\mathbb R^n\to\mathbb R\) דיפרנציאבילית, ו-\(x_0\) נקודת קיצון מקומי של f, אז <span class="gr2">\(\vec\nabla f(x_0)=\vec0\)</span>.</div>
+<p>כמו בחדו״א 1: בפסגה או בבור, המשיק "שטוח" (\(f'=0\)). כאן — המישור המשיק אופקי.</p>
+<div class="sim" id="sim2"></div>
+<div class="box warn"><b>הכיוון ההפוך לא נכון</b> (שלי): \(f=x^2-y^2\) (אוכף): \(\vec\nabla f(0,0)=\vec0\), אבל (0,0) לא קיצון — לאורך ציר x עולה, לאורך ציר y יורדת. כמו \(x^3\) בחדו״א 1.</div>
+<p><b>שאלה מהמחברת:</b> מה קורה לפונקציה אם \(\vec\nabla f(x)=\vec0\) <b>בכל</b> נקודה? — התשובה בסעיף הבא.</p>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 9</span>
+<h2>משפט הערך הממוצע ב-n משתנים</h2>
+<div class="pages">עמוד 1</div>
+<div class="box rule"><b>משפט</b>אם \(f:\mathbb R^n\to\mathbb R\) דיפרנציאבילית בכדור B ו-\(X_0,X\in B\), אז יש \(0<c<1\) כך ש:
+\[\vec\nabla f\big((1-c)X_0+cX\big)\cdot(X-X_0)=f(X)-f(X_0).\]</div>
+<p>הנקודה \((1-c)X_0+cX\) נמצאת על <b>הקטע</b> בין \(X_0\) ל-X (כמו בהרצאה 15 — הכדור קמור, אז הקטע בפנים).</p>
+<div class="sim" id="sim3"></div>
+<div class="box warn"><b>הערה שלי</b> במחברת: "אם \(\vec\nabla f=\vec0\) בקבוצה פתוחה D אז f קבועה בה". צריך שגם D תהיה <b>קשירה</b> (הרצאה 15). דוגמה נגדית: D = שני עיגולים נפרדים, f=0 באחד ו-f=1 בשני — הגרדיאנט 0 בכל מקום, אבל f לא קבועה. (מה שהמשפט נותן ישר: f קבועה בכל <b>כדור</b> בתוך D.)</div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 9</span>
+<h2>נקודות קריטיות ונקודות חשודות</h2>
+<div class="pages">עמוד 1 למטה – עמוד 2</div>
+<p>בחדו״א 1, עבור f רציפה ב-\([a,b]\), היה "אלגוריתם" למציאת מינימום ומקסימום. בכמה משתנים, עבור f רציפה בקבוצה <b>קומפקטית</b> D, ויירשטראס (הרצאה 15) מבטיח שהם קיימים. איך מוצאים?</p>
+<div class="box rule"><b>הגדרה</b>\(f:S\to\mathbb R\). נקודה P היא <span class="cr">נקודה קריטית</span> של f אם: (1) P נקודה פנימית של S ו-f דיפרנציאבילית ב-P; (2) \(\vec\nabla f(P)=\vec0\).</div>
+<div class="box note"><b>חשוב (מהמחברת)</b> גם בנקודות שבהן f <b>לא גזירה</b>, וגם בנקודות <b>שפה</b>, יכול להיות קיצון. לכן <b>"נקודות חשודות"</b> = קריטיות + לא-גזירות + שפה. בודקים את כולן.</div>
+<h3>מפת שלבים — מציאת מקסימום/מינימום בקבוצה קומפקטית</h3>
+<ol class="map"><li>נקודות קריטיות בפנים</li><li>נקודות שבהן f לא גזירה</li><li>נקודות חשודות על השפה</li><li>מציבים את כולן ב-f</li><li>הגדול = מקס, הקטן = מין</li></ol>
+<h3>שלוש הבעיות שבהרצאה — מה ההבדל?</h3>
+<div class="tw"><table>
+<tr><th>בעיה</th><th>התחום</th><th>מה עושים</th></tr>
+<tr><td>1</td><td>\(\{x,y>0\}\) — <b>פתוח</b></td><td>מינימום (אם קיים) חייב להיות נקודה קריטית — אין שפה בתוך התחום</td></tr>
+<tr><td>2</td><td>\(\{x^2+y^2\le1\}\) — <b>קומפקטי</b></td><td>יש פנים ושפה. על השפה הקיצון לא חייב להיות נקודה קריטית — בודקים בנפרד</td></tr>
+<tr><td>3</td><td>\(\{(x,\frac1x):x>0\}\) — <b>עקומה</b> (סגורה, לא חסומה)</td><td>בעיה עם <span class="bd">אילוץ</span>: מציבים \(y=\frac1x\) ומקבלים פונקציה של משתנה אחד</td></tr>
+</table></div>
+<div class="box note"><b>אילוצים (מהמחברת)</b> לפעמים מחפשים קיצון בתנאי מסוים, למשל על השפה. אם האילוץ \(x+y=3\), אפשר להציב \(y=3-x\) ולקבל \(g(x)=f(x,3-x)\). אבל באילוץ כמו \(x^3+xy+y^3=0\) אי אפשר לחלץ — נצטרך שיטה אחרת (תגיע בהמשך).</div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 9</span>
+<h2>דוגמה 1: \(f=\frac1{x^2}+\frac3y+xy\) על \(\{x,y>0\}\)</h2>
+<div class="pages">עמוד 2–3</div>
+<p>השאלה: האם f מקבלת מינימום מוחלט? איפה, ומה הוא?</p>
+<div class="sim" id="sim5"></div>
+<div class="box warn"><b>הערה שלי — למה זה באמת מינימום?</b> המחברת מסיקה "מינימום מוחלט" מיד. צריך נימוק: (1) כש-\(x\to0^+\) או \(y\to0^+\): \(f\to\infty\) (בגלל \(\frac1{x^2}\) או \(\frac3y\)); (2) כש-x או y גדלים (והשני לא מתאפס): \(xy\to\infty\). אז f גדולה "בקצוות", ולכן יש מינימום בפנים — והוא חייב להיות נקודה קריטית. יש רק אחת, אז זה הוא.</div>
+<div class="tool"><h4>המחשה: מפת חום של f (כהה = קטן). הנקודה = המינימום</h4>
+<canvas class="pl" id="t5cv" width="280" height="280" style="cursor:crosshair"></canvas>
+<div class="out" id="t5out">לחץ על נקודה כדי לראות את f שם.</div>
+</div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 9</span>
+<h2>דוגמה 2: \(f=\frac{2x^2+y^2}{x^2+y^2+1}\) על העיגול \(x^2+y^2\le1\)</h2>
+<div class="pages">עמוד 3</div>
+<p>הקבוצה קומפקטית ו-f רציפה ⇐ ויירשטראס: יש מינימום ומקסימום. איפה?</p>
+<ol class="map" id="map6"><li>קריטיות בפנים</li><li>לא-גזירות</li><li>שפה ⇐ משתנה אחד</li><li>טבלת ערכים</li></ol>
+<div class="sim" id="sim6"></div>
+<div class="tool"><h4>המחשה: ערכי f על העיגול (כהה = קטן), והערכים על השפה</h4>
+<div class="ctrl"><label>נקודה על השפה, זווית = <input type="range" id="t6a" min="0" max="360" step="5" value="30"><b id="t6av"></b></label></div>
+<canvas class="pl" id="t6cv" width="260" height="260"></canvas>
+<div class="out" id="t6out"></div>
+</div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 9</span>
+<h2>דוגמה 3: הנקודה הקרובה לראשית על \(y=\frac1x\)</h2>
+<div class="pages">עמוד 3</div>
+<p>הקבוצה \(\{(x,\frac1x):x>0\}\) סגורה (לא חסומה, לא פתוחה). האם יש נקודה עם \(\|(x,\frac1x)\|\) מינימלי?</p>
+<div class="sim" id="sim7"></div>
+<div class="tool"><h4>המחשה: זזים על ההיפרבולה ורואים את המרחק</h4>
+<div class="ctrl"><label>x = <input type="range" id="t7x" min="0.2" max="4" step="0.02" value="2"><b id="t7xv"></b></label></div>
+<svg class="pl" id="t7svg" viewBox="-20 -230 250 250" width="260" height="260"></svg>
+<div class="out" id="t7out"></div>
+</div>
+<div class="box note"><b>מהמחברת</b> אם האילוץ היה אחר, למשל \((x+1)y^2=1\), התוצאה הייתה אחרת — כל אילוץ דורש חישוב משלו.</div>
+<div class="quiz" data-sec="7"></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s8">
+<span class="secno">8 / 9</span>
+<h2>סיווג נקודות קריטיות — משפט שוורץ</h2>
+<div class="pages">עמוד 3, למטה</div>
+<p>אחרי שמצאנו נקודה קריטית, איך יודעים אם היא מינימום, מקסימום או אוכף? (כמו \(f''\) בחדו״א 1.) לשם כך צריך <b>נגזרות שניות</b>. ההרצאה מתחילה עם משפט עליהן:</p>
+<div class="box rule"><b>משפט (שוורץ / קלרו)</b>אם \(f:D\subseteq\mathbb R^n\to\mathbb R\) <b>גזירה פעמיים ברציפות</b> ב-D הפתוחה, אז לכל \(x_0\in D\):
+\[\frac{\partial^2f}{\partial x_i\,\partial x_j}(x_0)=\frac{\partial^2f}{\partial x_j\,\partial x_i}(x_0)\]
+כלומר: הסדר שבו גוזרים לא משנה.</div>
+<div class="box mine"><b>בדיקה עם מספרים (שלי):</b> \(f=x^2y^3\).
+<ol><li>קודם לפי x: \(f_x=2xy^3\), ואז לפי y: \(f_{xy}=6xy^2\).</li>
+<li>קודם לפי y: \(f_y=3x^2y^2\), ואז לפי x: \(f_{yx}=6xy^2\). שווה ✓</li>
+<li>ב-(1,2): \(6\cdot1\cdot4=24\) בשני הסדרים.</li></ol></div>
+<div class="box note"><b>סימון</b> \(\frac{\partial^2f}{\partial x\,\partial y}\) = גוזרים פעמיים: פעם לפי x ופעם לפי y. "גזירה פעמיים ברציפות" = כל הנגזרות השניות קיימות ורציפות.</div>
+<div class="quiz" data-sec="8"></div>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="s9">
+<span class="secno">9 / 9</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>פרמה</td><td>קיצון מקומי + גזירה ⇐ \(\vec\nabla f=\vec0\). ההפך לא (אוכף)</td></tr>
+<tr><td>ערך ממוצע</td><td>\(f(X)-f(X_0)=\vec\nabla f(\text{נקודה על הקטע})\cdot(X-X_0)\); גרדיאנט 0 בכדור ⇐ קבועה</td></tr>
+<tr><td>נקודות חשודות</td><td>קריטיות (פנים, \(\vec\nabla f=\vec0\)) + לא-גזירות + שפה</td></tr>
+<tr><td>דוגמה 1</td><td>\(x=\sqrt[5]{4/3}\approx1.059\), \(y=2/x^3\approx1.683\), \(f\approx4.457\)</td></tr>
+<tr><td>דוגמה 2</td><td>מין 0 ב-(0,0), מקס 1 ב-\((\pm1,0)\)</td></tr>
+<tr><td>דוגמה 3</td><td>(1,1), מרחק \(\sqrt2\)</td></tr>
+<tr><td>שוורץ</td><td>\(f_{xy}=f_{yx}\) כש-f גזירה פעמיים ברציפות</td></tr>
+</table></div>
+<div class="quiz" data-sec="9"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+/* ---------- theme ---------- */
+(function(){let t=null;try{t=localStorage.getItem('l21-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('l21-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- bidi ---------- */
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−\-][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+/* ---------- tools ---------- */
+function heat(cv,f,X,Y,lo,hi){const ctx=cv.getContext('2d'),W=cv.width;const img=ctx.createImageData(W,W);const dark=getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0,3).reduce((a,b)=>a+ +b,0)<300;
+ for(let i=0;i<W;i++)for(let j=0;j<W;j++){const x=X[0]+(X[1]-X[0])*i/W,y=Y[1]-(Y[1]-Y[0])*j/W;const v=f(x,y);const p=(j*W+i)*4;if(!isFinite(v)){img.data[p]=img.data[p+1]=img.data[p+2]=dark?30:240;img.data[p+3]=255;continue;}
+  const t=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));if(dark){img.data[p]=30+180*t;img.data[p+1]=40+150*t;img.data[p+2]=80+120*t;}else{img.data[p]=40+215*t;img.data[p+1]=60+190*t;img.data[p+2]=120+130*t;}img.data[p+3]=255;}
+ ctx.putImageData(img,0,0);return ctx;}
+const f5=(x,y)=>1/(x*x)+3/y+x*y,X5=[0.3,3],Y5=[0.3,4];let t5pt=null;
+function draw5(){const cv=t5cv,ctx=heat(cv,f5,X5,Y5,4.4,9),W=cv.width;const toP=(x,y)=>[(x-X5[0])/(X5[1]-X5[0])*W,(Y5[1]-y)/(Y5[1]-Y5[0])*W];
+ const mx=Math.pow(4/3,0.2),my=2/mx**3;const [px,py]=toP(mx,my);ctx.fillStyle=css('--c-mn');ctx.beginPath();ctx.arc(px,py,6,0,7);ctx.fill();
+ if(t5pt){const [a,b]=toP(...t5pt);ctx.strokeStyle=css('--ink');ctx.lineWidth=2;ctx.beginPath();ctx.arc(a,b,6,0,7);ctx.stroke();
+  t5out.innerHTML=`${LT('f('+t5pt[0].toFixed(2)+', '+t5pt[1].toFixed(2)+') = '+f5(...t5pt).toFixed(3))} · המינימום: ${LT('f('+mx.toFixed(3)+', '+my.toFixed(3)+') ≈ 4.457')}`;fixBidi(t5out);}}
+t5cv.addEventListener('click',e=>{const r=t5cv.getBoundingClientRect();t5pt=[X5[0]+(e.clientX-r.left)/r.width*(X5[1]-X5[0]),Y5[1]-(e.clientY-r.top)/r.height*(Y5[1]-Y5[0])];draw5();});
+const f6=(x,y)=>(2*x*x+y*y)/(x*x+y*y+1);
+function draw6(){const a=+t6a.value*Math.PI/180;t6av.textContent=t6a.value+'°';const cv=t6cv,W=cv.width;const ctx=heat(cv,(x,y)=>x*x+y*y<=1?f6(x,y):NaN,[-1.1,1.1],[-1.1,1.1],0,1);
+ const toP=(x,y)=>[(x+1.1)/2.2*W,(1.1-y)/2.2*W];ctx.strokeStyle=css('--c-bd');ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,W/2,W/2.2,0,7);ctx.stroke();
+ const dot=(x,y,c,r)=>{const [px,py]=toP(x,y);ctx.fillStyle=c;ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill();};
+ dot(0,0,css('--c-mn'),6);dot(1,0,css('--c-mx'),6);dot(-1,0,css('--c-mx'),6);dot(0,1,css('--c-cr'),5);dot(0,-1,css('--c-cr'),5);
+ const x=Math.cos(a),y=Math.sin(a);dot(x,y,css('--ink'),4);
+ t6out.innerHTML=`על השפה: ${LT('('+f3(x)+', '+f3(y)+')')} ⇐ ${LT('f = (x² + 1)/2 = '+f3((x*x+1)/2))}<br>על השפה הערכים בין ${LT('½')} (ב-${LT('(0,±1)')}) ל-${LT('1')} (ב-${LT('(±1,0)')}). בפנים המינימום 0 בראשית.`;fixBidi(t6out);}
+function draw7(){const x=+t7x.value,svg=t7svg;svg.innerHTML='';t7xv.textContent=x.toFixed(2);const k=50;
+ S('line',{x1:-15,y1:0,x2:225,y2:0,stroke:css('--muted')},svg);S('line',{x1:0,y1:15,x2:0,y2:-225,stroke:css('--muted')},svg);
+ let d='';for(let i=0;i<=200;i++){const t=0.22+4*i/200;d+=(i?'L':'M')+(t*k).toFixed(1)+','+(-1/t*k).toFixed(1);}S('path',{d,fill:'none',stroke:css('--c-bd'),'stroke-width':2.5},svg);
+ S('circle',{cx:0,cy:0,r:Math.SQRT2*k,fill:'none',stroke:css('--c-mn'),'stroke-dasharray':'4 4'},svg);
+ S('line',{x1:0,y1:0,x2:x*k,y2:-1/x*k,stroke:css('--c-gr2'),'stroke-width':2.5},svg);S('circle',{cx:x*k,cy:-1/x*k,r:6,fill:css('--c-x0')},svg);S('circle',{cx:k,cy:-k,r:4,fill:css('--c-mn')},svg);
+ const g=x*x+1/(x*x);t7out.innerHTML=`${LT('(x, 1/x) = ('+x.toFixed(2)+', '+(1/x).toFixed(2)+')')} · ${LT('‖·‖² = x² + 1/x² = '+g.toFixed(3))} · ${LT('‖·‖ = '+Math.sqrt(g).toFixed(3))}<br>המינימום ${LT('√2 ≈ 1.414')} ב-${LT('(1,1)')} — המעגל המקווקו נוגע בהיפרבולה רק שם.`;fixBidi(t7out);}
+/* ---------- sims ---------- */
+const SIMS={
+sim2:{title:'הוכחת משפט פרמה (בשלילה)',steps:[
+ {t:'נניח בשלילה ש-\\(\\vec\\nabla f(x_0)\\neq\\vec0\\).',s:'<span class="gr2">\\(\\vec\\nabla f(x_0)\\neq\\vec0\\)</span>'},
+ {t:'ניקח \\(V=-\\frac{\\vec\\nabla f(x_0)}{\\|\\vec\\nabla f(x_0)\\|}\\) (וקטור יחידה, הפוך לגרדיאנט). מהרצאה 19: \\(D_Vf(x_0)=-\\|\\vec\\nabla f(x_0)\\|<0\\).',s:'\\(D_Vf(x_0)<0\\) ⇐ f <b>יורדת</b> בכיוון V'},
+ {t:'אם f יורדת כשזזים קצת בכיוון V, יש ליד \\(x_0\\) נקודות עם ערך קטן יותר ⇐ \\(x_0\\) <b>לא</b> מינימום מקומי.',s:'לא מינימום'},
+ {t:'באותו אופן \\(U=+\\frac{\\vec\\nabla f}{\\|\\vec\\nabla f\\|}\\): \\(D_Uf=\\|\\vec\\nabla f\\|>0\\), f עולה ⇐ לא מקסימום מקומי.',s:'לא מקסימום'},
+ {t:'אז \\(x_0\\) לא קיצון — סתירה להנחה.',s:'<span class="ans">\\(\\vec\\nabla f(x_0)=\\vec0\\)</span> (מש״ל)'}]},
+sim3:{title:'הוכחת משפט הערך הממוצע ב-n משתנים',steps:[
+ {t:'מגדירים פונקציה של משתנה אחד: הולכים על הקטע מ-\\(X_0\\) (t=0) ל-X (t=1).',s:'\\(g(t)=f\\big((1-t)X_0+tX\\big)\\)'},
+ {t:'g רציפה ב-[0,1] וגזירה ב-(0,1). לפי לגרנז׳ (חדו״א 1) יש \\(0<c<1\\) עם:',s:'\\(g\'(c)=\\dfrac{g(1)-g(0)}{1-0}=f(X)-f(X_0)\\)'},
+ {t:'מצד שני, לפי כלל השרשרת (הרצאה 19): המסלול \\((1-t)X_0+tX\\) והנגזרת שלו \\(X-X_0\\).',s:'\\(g\'(c)=\\vec\\nabla f\\big((1-c)X_0+cX\\big)\\cdot(X-X_0)\\)'},
+ {t:'משווים את שני הביטויים ל-\\(g\'(c)\\).',s:'<span class="ans">\\(\\vec\\nabla f((1-c)X_0+cX)\\cdot(X-X_0)=f(X)-f(X_0)\\)</span>'},
+ {t:'<b>מסקנה:</b> אם \\(\\vec\\nabla f=\\vec0\\) בכדור, אגף שמאל תמיד 0 ⇐ \\(f(X)=f(X_0)\\) לכל X בכדור — f קבועה. זו התשובה לשאלה מסעיף 2.',s:'\\(\\vec\\nabla f\\equiv\\vec0\\) ⇐ f קבועה (בכדור)'}]},
+sim5:{title:'מציאת הנקודה הקריטית',steps:[
+ {t:'נגזרת לפי x: \\(-\\frac2{x^3}+y\\). לפי y: \\(-\\frac3{y^2}+x\\). משווים ל-0.',s:'\\(\\begin{cases}-\\frac2{x^3}+y=0\\\\-\\frac3{y^2}+x=0\\end{cases}\\)'},
+ {t:'מהראשונה: \\(y=\\frac2{x^3}\\).',s:'\\(y=\\dfrac2{x^3}\\)'},
+ {t:'מציבים בשנייה: \\(y^2=\\frac4{x^6}\\), אז \\(x-\\frac3{4/x^6}=x-\\frac{3x^6}4=0\\). מחלקים ב-x (חיובי): \\(x^5=\\frac43\\).',s:'\\(x=\\sqrt[5]{4/3}\\approx1.0592\\)'},
+ {t:'חוזרים ל-y: \\(y=\\frac2{x^3}=\\frac2{\\sqrt[5]{(4/3)^3}}=\\frac2{\\sqrt[5]{64/27}}\\).',s:'\\(y\\approx1.6829\\)'},
+ {t:'הערך: \\(\\frac1{1.1219}+\\frac3{1.6829}+1.0592\\cdot1.6829\\approx0.891+1.783+1.783\\).',s:'<span class="ans">מינימום מוחלט \\(f\\approx4.457\\) ב-\\(\\big(\\sqrt[5]{4/3},\\ \\frac2{\\sqrt[5]{64/27}}\\big)\\)</span>'}]},
+sim6:{title:'פתרון דוגמה 2',steps:[
+ {m:0,t:'נקודות קריטיות: \\(f_x=\\frac{2x(y^2+2)}{(x^2+y^2+1)^2}\\), \\(f_y=\\frac{2y(1-x^2)}{(x^2+y^2+1)^2}\\). (המחברת: "לבדוק בבית" — בדקתי.)',s:'\\(f_x=0\\iff x=0\\); אז \\(f_y=0\\iff y=0\\)'},
+ {m:0,t:'הנקודה הקריטית היחידה: (0,0). היא בפנים ✓.',s:'<span class="cr">(0,0)</span>'},
+ {m:1,t:'f מנה של פולינומים והמכנה ≥1 — גזירה בכל מקום. אין נקודות לא-גזירות.',s:'אין'},
+ {m:2,t:'שפה \\(x^2+y^2=1\\): המונה \\(2x^2+y^2=x^2+(x^2+y^2)=x^2+1\\), המכנה \\(1+1=2\\). פונקציה של x בלבד, \\(x\\in[-1,1]\\).',s:'<span class="bd">\\(g(x)=\\frac{x^2+1}2\\)</span>'},
+ {m:2,t:'\\(g\'(x)=x=0\\) ⇐ x=0 ⇐ \\((0,\\pm1)\\). ועוד קצוות הקטע \\(x=\\pm1\\) ⇐ \\((\\pm1,0)\\).',s:'חשודות על השפה: \\((0,\\pm1),(\\pm1,0)\\)'},
+ {m:3,t:'מציבים: \\(f(0,0)=0\\), \\(f(0,\\pm1)=\\frac12\\), \\(f(\\pm1,0)=\\frac22=1\\).',s:'<span class="ans"><span class="mn">מין 0 ב-(0,0)</span>, <span class="mx">מקס 1 ב-\\((\\pm1,0)\\)</span></span>'}]},
+sim7:{title:'פתרון דוגמה 3',steps:[
+ {t:'טריק: \\(\\|(x,y)\\|\\) מינימלי ⇔ \\(\\|(x,y)\\|^2\\) מינימלי (שורש עולה). ככה נפטרים מהשורש.',s:'\\(f=x^2+y^2\\) עם האילוץ \\(xy=1,\\ x>0\\)'},
+ {t:'מציבים \\(y=\\frac1x\\).',s:'<span class="bd">\\(g(x)=x^2+\\frac1{x^2},\\ x>0\\)</span>'},
+ {t:'גוזרים: \\(g\'(x)=2x-\\frac2{x^3}=0\\) ⇐ \\(x^4=1\\) ⇐ \\(x=\\pm1\\), ו-\\(x>0\\) ⇐ \\(x=1\\).',s:'\\(x=1,\\ y=1\\)'},
+ {t:'מינימום? \\(g\\to\\infty\\) כש-\\(x\\to0^+\\) וכש-\\(x\\to\\infty\\), ויש נקודה קריטית אחת ⇐ מינימום מוחלט. \\(g(1)=2\\).',s:'<span class="ans">(1,1), מרחק מינימלי \\(\\sqrt2\\)</span>'}]}
+};
+/* ---------- quiz ---------- */
+const Q={"1":[{"q":"\\(h(x)=x^3-3x\\). מה \\(x=1\\)?","o":["מקסימום מוחלט בתחום","מקסימום מקומי בלבד","לא נקודת קיצון","מינימום מקומי בלבד"],"a":3,"h":"\\(h(1)=-2\\), וליד 1 גדול יותר. ו-\\(h(-3)=-18\\).","e":"מינימום מקומי בלבד — יש ערכים קטנים יותר רחוק."},
+{"q":"מה ההבדל בין מקומי למוחלט?","o":["מקומי — בסביבה; מוחלט — בכל התחום","מקומי — רק בנקודות שפה של התחום","מוחלט — רק בקבוצות פתוחות","אין הבדל במשתנים רבים"],"a":0,"h":"\"קיימת קבוצה פתוחה D\".","e":"מוחלט ⇐ מקומי (אם בפנים), לא ההפך."},
+{"q":"מינימום מוחלט של \\(x^2+y^2\\)?","o":["אין","1 ב-(1,0)","0 ב-(0,0)","0 בכל ציר x"],"a":2,"h":"סכום ריבועים ≥ 0.","e":"0, רק בראשית."}],
+"2":[{"q":"\\(\\vec\\nabla f(x_0)=\\vec0\\). מה בטוח?","o":["\\(x_0\\) מינימום","שום דבר מהשניים","\\(x_0\\) קיצון","\\(x_0\\) מקסימום"],"a":1,"h":"אוכף \\(x^2-y^2\\).","e":"גרדיאנט 0 הוא תנאי <b>הכרחי</b>, לא מספיק."},
+{"q":"בהוכחת פרמה, למה \\(D_Vf<0\\) מראה שזה לא מינימום?","o":["כי הגרדיאנט שלילי בנקודה","כי f יורדת בכיוון V ליד \\(x_0\\)","כי V לא וקטור יחידה כאן","כי f לא רציפה בנקודה"],"a":1,"h":"מה המשמעות של נגזרת כיוונית שלילית?","e":"זזים קצת ב-V — הערך קטן."},
+{"q":"ב-\\(x^2-y^2\\), למה (0,0) לא קיצון?","o":["כי הגרדיאנט שם שונה מ-0","כי f לא גזירה בראשית","כי (0,0) היא נקודת שפה","כי עולה בכיוון אחד, יורדת בשני"],"a":3,"h":"\\(f(t,0)=t^2\\), \\(f(0,t)=-t^2\\).","e":"אוכף: מינימום בכיוון אחד, מקסימום בשני."}],
+"3":[{"q":"איפה נמצאת הנקודה \\((1-c)X_0+cX\\)?","o":["על הקטע בין \\(X_0\\) ל-X","תמיד בנקודה \\(X_0\\) עצמה","מחוץ לכדור B תמיד","בראשית של המרחב"],"a":0,"h":"c בין 0 ל-1.","e":"ממוצע משוקלל — על הקטע."},
+{"q":"אם \\(\\vec\\nabla f=\\vec0\\) בכדור, מה f?","o":["לינארית בכדור","אפס בכל הכדור","קבועה בכדור","לא גזירה בכדור"],"a":2,"h":"אגף שמאל 0.","e":"\\(f(X)=f(X_0)\\) לכל X."},
+{"q":"למה צריך D קשירה כדי ש-\\(\\vec\\nabla f=\\vec0\\Rightarrow\\) f קבועה בכל D?","o":["כי בלי קשירות f לא גזירה","כי הגרדיאנט לא מוגדר בלי זה","בכל חלק נפרד — קבוע אחר","כי D חייבת להיות כדור תמיד"],"a":2,"h":"שני עיגולים נפרדים.","e":"f=0 בעיגול אחד ו-1 בשני — גרדיאנט 0 בכל מקום."}],
+"4":[{"q":"מהן \"נקודות חשודות\" לקיצון?","o":["רק הנקודות הקריטיות","קריטיות, לא-גזירות ושפה","רק נקודות השפה של התחום","רק נקודות שבהן f=0"],"a":1,"h":"המחברת: גם לא-גזירות וגם שפה.","e":"אם מפספסים אחת מהקבוצות — אפשר לפספס קיצון."},
+{"q":"למה בתחום פתוח (בעיה 1) המינימום חייב להיות נקודה קריטית?","o":["כי תחום פתוח הוא קומפקטי","כי בתחום פתוח אין מינימום","כי f חיובית בכל התחום","כי כל נקודה בו פנימית"],"a":3,"h":"אין שפה בתוך התחום.","e":"כל נקודה פנימית ⇐ קיצון מקומי ⇐ \\(\\vec\\nabla f=\\vec0\\)."},
+{"q":"באילוץ \\(x+y=3\\), איך מצמצמים לפונקציה של משתנה אחד?","o":["\\(g(x)=f(x,3-x)\\)","\\(g(x)=f(x,x)\\)","\\(g(x)=f(x,3+x)\\)","\\(g(x)=f(3,x)\\)"],"a":0,"h":"\\(y=3-x\\).","e":"מציבים את האילוץ."}],
+"5":[{"q":"מה \\(f_x\\) של \\(\\frac1{x^2}+\\frac3y+xy\\)?","o":["\\(\\frac2{x^3}+y\\)","\\(-\\frac1{x^3}+y\\)","\\(-\\frac2{x^3}+x\\)","\\(-\\frac2{x^3}+y\\)"],"a":3,"h":"\\((x^{-2})'=-2x^{-3}\\).","e":"\\(-\\frac2{x^3}+y\\)."},
+{"q":"מה \\(x^5\\) בנקודה הקריטית?","o":["\\(\\frac43\\)","\\(\\frac34\\)","2","3"],"a":0,"h":"\\(x=\\frac{3x^6}4\\).","e":"\\(x^5=\\frac43\\)."},
+{"q":"למה הנקודה הקריטית היא מינימום מוחלט (ולא סתם קריטית)?","o":["כי f גזירה בכל התחום","כי \\(f_{xx}>0\\) בנקודה","היא יחידה, ו-f גדלה בקצוות","כי התחום קומפקטי"],"a":2,"h":"מה קורה ליד x=0, y=0, ובאינסוף?","e":"f גדולה בקצוות ⇐ יש מינימום בפנים ⇐ הוא הנקודה הקריטית היחידה."}],
+"6":[{"q":"על השפה \\(x^2+y^2=1\\), למה \\(2x^2+y^2=x^2+1\\)?","o":["כי על השפה \\(y=0\\)","כי \\(x^2+(x^2+y^2)\\)","כי על השפה \\(x=1\\)","כי על השפה \\(y^2=x^2\\)"],"a":1,"h":"פרק את \\(2x^2\\).","e":"\\(x^2+1\\) עם \\(x^2+y^2=1\\)."},
+{"q":"למה בודקים גם את \\((\\pm1,0)\\)?","o":["כי שם \\(g'=0\\)","כי הם קצוות הקטע","כי הם קריטיות של f","כי f לא גזירה שם"],"a":1,"h":"g מוגדרת על קטע סגור.","e":"כמו בחדו״א 1 — בודקים גם קצוות."},
+{"q":"מה המקסימום של f על העיגול?","o":["½, ב-\\((0,\\pm1)\\)","2, ב-(1,1)","אין מקסימום","1, ב-\\((\\pm1,0)\\)"],"a":3,"h":"השווה את הערכים.","e":"\\(f(\\pm1,0)=1\\)."}],
+"7":[{"q":"למה מחפשים מינימום של \\(\\|\\cdot\\|^2\\) במקום \\(\\|\\cdot\\|\\)?","o":["כי שורש עולה, אז אותה נקודה","כי זה נותן תשובה אחרת","כי \\(\\|\\cdot\\|\\) לא רציפה","כי \\(\\|\\cdot\\|^2\\) תמיד קטן יותר"],"a":0,"h":"\\(\\sqrt{}\\) שומר על הסדר.","e":"המינימום באותה נקודה, והחישוב קל יותר."},
+{"q":"מה \\(g(x)=x^2+\\frac1{x^2}\\) ב-x=2?","o":["4.5","2.5","4.25","5"],"a":2,"h":"\\(4+\\frac14\\).","e":"4.25 > 2 = g(1)."},
+{"q":"מה המרחק המינימלי מהראשית להיפרבולה \\(xy=1\\) (x>0)?","o":["1","2","\\(\\sqrt2\\)","\\(\\frac12\\)"],"a":2,"h":"\\(\\|(1,1)\\|\\).","e":"\\(\\sqrt2\\approx1.414\\)."}],
+"8":[{"q":"\\(f=x^3y^2\\). מה \\(f_{xy}\\)?","o":["\\(3x^2y^2\\)","\\(6x^2y\\)","\\(2x^3y\\)","\\(6xy^2\\)"],"a":1,"h":"\\(f_x=3x^2y^2\\), ואז לפי y.","e":"\\(6x^2y\\) (וגם \\(f_{yx}=(2x^3y)_x=6x^2y\\) ✓)."},
+{"q":"מה צריך כדי להפעיל את משפט שוורץ?","o":["f גזירה פעם אחת","f רציפה בכל D","f היא פולינום","גזירה פעמיים ברציפות"],"a":3,"h":"הנגזרות השניות רציפות.","e":"בלי רציפות של הנגזרות השניות — יש דוגמאות נגדיות."},
+{"q":"למה צריך נגזרות שניות?","o":["כדי לסווג נקודה קריטית","כדי למצוא נקודות קריטיות","כדי לבדוק רציפות של f","כדי לחשב את הגרדיאנט"],"a":0,"h":"כמו \\(f''\\) בחדו״א 1.","e":"זה הנושא שממשיך בהרצאה הבאה."}],
+"9":[{"q":"\\(f=x^2+y^2-2x\\). מה הנקודה הקריטית?","o":["(0,0)","(2,0)","(−1,0)","(1,0)"],"a":3,"h":"\\(f_x=2x-2,\\ f_y=2y\\).","e":"(1,0), ושם \\(f=-1\\) — מינימום."},
+{"q":"f רציפה על ריבוע סגור. כמה סוגי נקודות בודקים?","o":["קריטיות, לא-גזירות ושפה","רק הנקודות הקריטיות","רק ארבע הפינות","רק נקודות השפה"],"a":0,"h":"נקודות חשודות.","e":"כולן — ובוחרים את הגדול/הקטן."},
+{"q":"נקודה קריטית היא תמיד:","o":["מינימום או מקסימום מקומי","נקודת שפה של התחום","פנימית עם גרדיאנט 0","נקודה שבה f עצמה 0"],"a":2,"h":"ההגדרה.","e":"פנימית + גזירה + גרדיאנט 0."}]
+};
+
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ typeset(box.querySelector('.head'));show();}
+const KEY='l21-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){done++;if(saved[k].f)first++;}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ if(done===total)document.getElementById('endmsg').textContent=`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`;else document.getElementById('endmsg').textContent='';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=(i,first)=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);if(s.ok)upd();else{let d=0;}};
+  div.append(el);});
+ typeset(div);}
+function upd2(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ document.getElementById('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+upd=upd2;
+document.getElementById('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+/* ---------- init ---------- */
+function redrawAll(){draw5();draw6();draw7();}
+t6a.oninput=draw6;t7x.oninput=draw7;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();['sim2','sim3','sim5','sim6','sim7'].forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>
+
+</body></html>

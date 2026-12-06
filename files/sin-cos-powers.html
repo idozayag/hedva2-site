@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חדו״א 2 — חזקות של sin ו-cos</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap" rel="stylesheet">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+:root{--bg:#fffdf7;--card:#fff;--ink:#1f2433;--muted:#5b6275;--acc:#ff6b35;--blue:#2563eb;--purple:#7a3fd1;--pink:#d53f8c;--green:#2f855a;--amber:#b7791f;--line:#e8e3d6;--ok:#047857;--bad:#9f1239;--cyan:#06b6d4}
+body.dark{--bg:#14161f;--card:#1e2130;--ink:#eceff7;--muted:#a3aac0;--line:#323650;--blue:#7fa6ff;--purple:#c4a0ff;--pink:#f78fc4;--green:#6fd39c;--amber:#f2c063;--ok:#34d399;--bad:#fb7185}
+*{box-sizing:border-box}
+body{margin:0;font-family:Assistant,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+.wrap{max-width:860px;margin:auto;padding:18px}
+h1,h2{font-family:'Secular One',sans-serif;font-weight:400}
+h1{font-size:30px;margin:8px 0 4px}
+h1 span{background:linear-gradient(transparent 60%,#ffe066 60%)}
+body.dark h1 span{background:linear-gradient(transparent 60%,#6b5a00 60%)}
+h2{font-size:23px;margin:0 0 10px;color:var(--acc)}
+.card{background:var(--card);border-radius:18px;padding:18px 20px;margin:16px 0;box-shadow:0 4px 18px rgba(0,0,0,.07);border:1px solid var(--line)}
+.toc a{color:var(--blue);text-decoration:none;display:block;padding:2px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;font-size:15px;border:none;border-radius:999px;padding:7px 16px;cursor:pointer;background:var(--acc);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.4;cursor:default}
+.u{color:var(--blue);font-weight:700}.t{color:var(--purple);font-weight:700}
+.note{border-right:4px solid var(--amber);background:rgba(183,121,31,.08);padding:10px 14px;border-radius:10px;margin:10px 0}
+.warn{border-right:4px solid var(--bad);background:rgba(159,18,57,.07);padding:10px 14px;border-radius:10px;margin:10px 0}
+.ans{border-bottom:4px solid var(--cyan);display:inline-block;padding-bottom:2px}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{border:1px solid var(--line);padding:6px 10px;text-align:center}
+th{background:rgba(37,99,235,.08)}
+.steps{counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:6px 40px 6px 0;position:relative}
+.steps li::before{content:counter(s);position:absolute;right:0;top:6px;width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;text-align:center;line-height:28px;font-weight:700;transform:rotate(-3deg)}
+.sim .line{padding:10px 12px;border-radius:10px;margin:6px 0;background:rgba(122,63,209,.06);display:none}
+.sim .line.show{display:block;animation:in .35s}
+.sim .why{color:var(--muted);font-size:15px}
+.simbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.state{font-size:14px;color:var(--muted)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+input[type=range]{width:100%}
+.mono{font-family:'IBM Plex Mono',monospace;direction:ltr;display:inline-block}
+.q{margin:12px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.q label{display:block;cursor:pointer;padding:3px 6px;border-radius:8px}
+.q label:hover{background:rgba(255,107,53,.08)}
+.fb{font-weight:600;margin-top:4px}
+canvas{width:100%;max-width:520px;display:block;margin:8px auto;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div style="color:var(--muted)">חדו״א 2 · קובץ נלווה · מבוסס על הרצאה 5</div>
+<button class="ghost" onclick="document.body.classList.toggle('dark')">🌙 מצב לילה</button></div>
+<h1><span>חזקות של sin ו־cos</span> $\int\sin^n x\cos^m x\,dx$</h1>
+
+<div class="card toc"><h2>תוכן העניינים</h2>
+<a href="#s1">1. הרעיון בדוגמה אחת</a>
+<a href="#s2">2. הכלל: זוגי או אי-זוגי?</a>
+<a href="#s3">3. כלי: בחר חזקות וראה מה עושים</a>
+<a href="#s4">4. חזקה אי-זוגית צעד-צעד: $\int\sin^3x\cos^2x\,dx$</a>
+<a href="#s5">5. חזקה אי-זוגית לבד: $\int\cos^5x\,dx$</a>
+<a href="#s6">6. שתיהן זוגיות: $\int\sin^2x\cos^2x\,dx$</a>
+<a href="#s7">7. הלולאה של זוגי-זוגי: $\int\cos^4x\,dx$</a>
+<a href="#s8">8. ומה עם נוסחת וואליס?</a>
+<a href="#s9">9. סיכום</a>
+<a href="#quiz">10. שאלות לבדיקה עצמית</a>
+</div>
+
+<div class="card" id="s1"><h2>1. הרעיון בדוגמה אחת</h2>
+<p>ב־$\int\sin^3x\cos^2x\,dx$ ננסה להציב <span class="t">$u=\cos x$</span>. אז <span class="t">$du=-\sin x\,dx$</span>, כלומר צריך <b>$\sin x$ אחד</b> בצד בשביל $du$.</p>
+<p>יש לנו $\sin^3x=\sin^2x\cdot\sin x$. את ה־$\sin x$ שולחים ל־$du$, ואת $\sin^2x$ הופכים ל־$1-\cos^2x=1-u^2$. כל השאר כבר ב־$u$ ✓</p>
+<div class="note"><b>הסוד:</b> חזקה <b>אי-זוגית</b> מאפשרת "לגנוב" עותק אחד בשביל $du$, ומה שנשאר הוא חזקה <b>זוגית</b>, שאפשר להמיר בעזרת $\sin^2+\cos^2=1$.</div>
+</div>
+
+<div class="card" id="s2"><h2>2. הכלל: זוגי או אי-זוגי?</h2>
+<table>
+<tr><th>מקרה</th><th>מה עושים</th></tr>
+<tr><td>חזקת <span class="u">sin</span> אי-זוגית</td><td>מוציאים $\sin x$ אחד, שאר ה־$\sin^2\to1-\cos^2$, מציבים <span class="t">$u=\cos x$</span></td></tr>
+<tr><td>חזקת <span class="u">cos</span> אי-זוגית</td><td>מוציאים $\cos x$ אחד, שאר ה־$\cos^2\to1-\sin^2$, מציבים <span class="t">$u=\sin x$</span></td></tr>
+<tr><td>שתיהן אי-זוגיות</td><td>אפשר כל אחת מהדרכים. בדרך כלל לוקחים את <b>הקטנה</b> (פחות עבודה)</td></tr>
+<tr><td>שתיהן זוגיות</td><td>זהויות זווית כפולה (אין מה "לגנוב"):<br>$\sin^2x=\frac{1-\cos2x}{2},\quad\cos^2x=\frac{1+\cos2x}{2},\quad\sin x\cos x=\frac{\sin2x}{2}$</td></tr>
+</table>
+<div class="note">חזקה $0$ נחשבת זוגית. לכן $\int\cos^5x\,dx$ (כאן $\sin^0$) הוא מקרה "cos אי-זוגי", ו־$\int\cos^4x\,dx$ הוא מקרה "שתיהן זוגיות".</div>
+</div>
+
+<div class="card" id="s3"><h2>3. כלי: בחר חזקות וראה מה עושים</h2>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<label>חזקת sin: $n=$ <select id="n"></select></label>
+<label>חזקת cos: $m=$ <select id="m"></select></label></div>
+<div id="adv" class="note" style="margin-top:12px"></div>
+</div>
+
+<div class="card sim" id="s4"><h2>4. חזקה אי-זוגית צעד-צעד</h2>
+<p style="text-align:center">$\displaystyle\int\sin^3x\cos^2x\,dx$</p>
+<div id="simA"></div>
+<div class="simbar"><button onclick="sim('A',1)">הצעד הבא ←</button><button class="ghost" onclick="sim('A',-1)">→ חזרה</button><span class="state" id="stA"></span></div>
+</div>
+
+<div class="card sim" id="s5"><h2>5. חזקה אי-זוגית לבד</h2>
+<p style="text-align:center">$\displaystyle\int\cos^5x\,dx$</p>
+<div id="simB"></div>
+<div class="simbar"><button onclick="sim('B',1)">הצעד הבא ←</button><button class="ghost" onclick="sim('B',-1)">→ חזרה</button><span class="state" id="stB"></span></div>
+</div>
+
+<div class="card sim" id="s6"><h2>6. שתיהן זוגיות</h2>
+<p style="text-align:center">$\displaystyle\int\sin^2x\cos^2x\,dx$</p>
+<div id="simC"></div>
+<div class="simbar"><button onclick="sim('C',1)">הצעד הבא ←</button><button class="ghost" onclick="sim('C',-1)">→ חזרה</button><span class="state" id="stC"></span></div>
+</div>
+
+<div class="card sim" id="s7"><h2>7. הלולאה של זוגי-זוגי</h2>
+<p style="text-align:center">$\displaystyle\int\cos^4x\,dx$</p>
+<p>בזוגי-זוגי, אחרי זהות אחת לפעמים נשאר שוב $\cos^2$ (של זווית כפולה). אז מפעילים שוב את הזהות. <b>הלולאה נגמרת</b> כשכל איבר הוא אחד מאלה:</p>
+<ul><li>קבוע, למשל $\int\frac38dx=\frac38x$</li><li>$\cos(kx)$ או $\sin(kx)$ בחזקה 1: אינטגרל מיידי</li><li>חזקה אי-זוגית: עוברים לשיטה של "לגנוב" עותק אחד</li></ul>
+<div id="simD"></div>
+<div class="simbar"><button onclick="sim('D',1)">הצעד הבא ←</button><button class="ghost" onclick="sim('D',-1)">→ חזרה</button><span class="state" id="stD"></span></div>
+</div>
+
+<div class="card" id="s8"><h2>8. ומה עם נוסחת וואליס?</h2>
+<table>
+<tr><th></th><th>זוגי / אי-זוגי (הרצאה 5)</th><th>וואליס (הרצאה 4)</th></tr>
+<tr><td>על מה</td><td>$\int\sin^n x\cos^m x\,dx$</td><td>$\int\sin^n x\,dx$ (חזקה אחת)</td></tr>
+<tr><td>כלי</td><td>הצבה + זהויות</td><td>אינטגרציה בחלקים, נוסחת נסיגה</td></tr>
+<tr><td>הרעיון</td><td>להגיע לאינטגרל מיידי</td><td>להוריד את החזקה ב־2 בכל צעד</td></tr>
+<tr><td>שימוש עיקרי</td><td>קדומה מלאה</td><td>$W_n=\int_0^{\pi/2}\sin^n x\,dx=\frac{n-1}{n}W_{n-2}$</td></tr>
+<tr><td>בבוחן?</td><td>כן ✓</td><td>לא (לפי רשימת החומר)</td></tr>
+</table>
+<div class="note">שתי השיטות עובדות על $\int\sin^4x\,dx$, למשל. אבל בבוחן תשתמש בזהויות, שזה מה שבחומר.</div>
+</div>
+
+<div class="card" id="s9"><h2>9. סיכום</h2>
+<ul>
+<li>יש חזקה <b>אי-זוגית</b>? "גונבים" עותק אחד בשביל $du$, ממירים את השאר עם $\sin^2+\cos^2=1$, ומציבים את <b>השני</b>.</li>
+<li>הכל <b>זוגי</b>? זהויות זווית כפולה, וחוזרים עליהן עד שנשארים קבועים, חזקה 1 או חזקה אי-זוגית.</li>
+<li>אל תשכח את המינוס ב־$du=-\sin x\,dx$, ואת $\frac12$ שמגיע מ־$\int\cos2x\,dx=\frac{\sin2x}{2}$.</li>
+<li>וואליס = נוסחת נסיגה (בחלקים), נושא אחר.</li>
+</ul>
+</div>
+
+<div class="card" id="quiz"><h2>10. שאלות לבדיקה עצמית</h2><div id="qs"></div></div>
+</div>
+
+<script>
+const S={
+A:[
+["מוציאים $\\sin x$ אחד בשביל $du$:","$$\\int\\sin^2x\\cos^2x\\cdot\\sin x\\,dx$$","חזקת sin אי-זוגית (3)."],
+["ממירים $\\sin^2x=1-\\cos^2x$:","$$=\\int(1-\\cos^2x)\\cos^2x\\cdot\\sin x\\,dx$$","עכשיו הכל ב־$\\cos$, חוץ מה־$\\sin x$ ששמרנו."],
+["מציבים $u=\\cos x$, $du=-\\sin x\\,dx$:","$$=-\\int(1-u^2)u^2\\,du=-\\int(u^2-u^4)\\,du$$","המינוס מגיע מ־$du$."],
+["אינטגרל של פולינום:","$$=-\\frac{u^3}{3}+\\frac{u^5}{5}+C$$",""],
+["מחזירים ל־$x$:","$$\\boxed{-\\frac{\\cos^3x}{3}+\\frac{\\cos^5x}{5}+C}$$","בדיקה בגזירה: $\\cos^2x\\sin x-\\cos^4x\\sin x=\\cos^2x\\sin x(1-\\cos^2x)=\\sin^3x\\cos^2x$ ✓"]
+],
+B:[
+["מוציאים $\\cos x$ אחד:","$$\\int\\cos^4x\\cdot\\cos x\\,dx=\\int(\\cos^2x)^2\\cos x\\,dx$$","חזקת cos אי-זוגית (5), חזקת sin היא 0."],
+["ממירים $\\cos^2x=1-\\sin^2x$:","$$=\\int(1-\\sin^2x)^2\\cos x\\,dx$$",""],
+["מציבים $u=\\sin x$, $du=\\cos x\\,dx$:","$$=\\int(1-u^2)^2du=\\int(1-2u^2+u^4)\\,du$$","כאן אין מינוס."],
+["אינטגרל ומחזירים ל־$x$:","$$\\boxed{\\sin x-\\frac{2\\sin^3x}{3}+\\frac{\\sin^5x}{5}+C}$$","✓"]
+],
+C:[
+["זוג $\\sin\\cdot\\cos$ ראשון: $\\sin x\\cos x=\\frac{\\sin2x}{2}$:","$$\\int(\\sin x\\cos x)^2dx=\\int\\frac{\\sin^22x}{4}\\,dx$$","שתיהן זוגיות (2,2), אז אין מה \"לגנוב\"."],
+["$\\sin^2$ של $2x$: $\\sin^22x=\\frac{1-\\cos4x}{2}$:","$$=\\frac18\\int(1-\\cos4x)\\,dx$$","הזווית מכפילה את עצמה: $2x\\to4x$."],
+["אינטגרל מיידי:","$$\\boxed{\\frac{x}{8}-\\frac{\\sin4x}{32}+C}$$","$\\int\\cos4x\\,dx=\\frac{\\sin4x}{4}$, ואז כפול $\\frac18$. ✓"]
+],
+D:[
+["$\\cos^4x=(\\cos^2x)^2$ והזהות:","$$\\int\\left(\\frac{1+\\cos2x}{2}\\right)^2dx=\\frac14\\int(1+2\\cos2x+\\cos^22x)\\,dx$$","סבב 1 של הלולאה."],
+["בודקים כל איבר: $1$ קבוע ✓, $\\cos2x$ חזקה 1 ✓, $\\cos^22x$ זוגי ✗. ממשיכים עליו:","$$\\cos^22x=\\frac{1+\\cos4x}{2}$$","סבב 2."],
+["מציבים ומסדרים:","$$=\\int\\left(\\frac38+\\frac12\\cos2x+\\frac18\\cos4x\\right)dx$$","$\\frac14(1+\\frac12)=\\frac38$, $\\frac14\\cdot2=\\frac12$, $\\frac14\\cdot\\frac12=\\frac18$. עכשיו כל האיברים מיידיים, והלולאה נגמרה."],
+["אינטגרל:","$$\\boxed{\\frac{3x}{8}+\\frac{\\sin2x}{4}+\\frac{\\sin4x}{32}+C}$$","✓"]
+]};
+const pos={A:0,B:0,C:0,D:0};
+function render(k){const box=document.getElementById('sim'+k);
+ if(!box.dataset.built){box.innerHTML=S[k].map(s=>`<div class="line"><div>${s[0]}</div>${s[1]}<div class="why">${s[2]}</div></div>`).join('');box.dataset.built=1;if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([box]);}
+ [...box.children].forEach((el,i)=>el.classList.toggle('show',i<pos[k]));
+ document.getElementById('st'+k).textContent=`מצב: צעד ${pos[k]} מתוך ${S[k].length}`+(pos[k]==S[k].length?' — סיימנו ✓':'');}
+function sim(k,d){pos[k]=Math.max(0,Math.min(S[k].length,pos[k]+d));render(k);}
+const ns=document.getElementById('n'),ms=document.getElementById('m');
+for(let i=0;i<=7;i++){ns.innerHTML+=`<option>${i}</option>`;ms.innerHTML+=`<option>${i}</option>`;}
+ns.value=3;ms.value=2;
+function adv(){const n=+ns.value,m=+ms.value,el=document.getElementById('adv');let h=`<b>$\\int\\sin^{${n}}x\\cos^{${m}}x\\,dx$</b><br>`;
+ const so=n%2,co=m%2;
+ if(n==0&&m==0)h+='זה פשוט $\\int1\\,dx=x+C$.';
+ else if(so&&(!co||n<=m))h+=`חזקת sin אי-זוגית ⇒ מוציאים $\\sin x$ אחד, $\\sin^{${n-1}}x=(1-\\cos^2x)^{${(n-1)/2}}$, ומציבים $u=\\cos x$ (עם מינוס!).`+(co?' (גם cos אי-זוגית; בחרנו את הקטנה.)':'');
+ else if(co)h+=`חזקת cos אי-זוגית ⇒ מוציאים $\\cos x$ אחד, $\\cos^{${m-1}}x=(1-\\sin^2x)^{${(m-1)/2}}$, ומציבים $u=\\sin x$.`+(so?' (גם sin אי-זוגית; בחרנו את הקטנה.)':'');
+ else h+='שתיהן זוגיות ⇒ זהויות זווית כפולה'+(n&&m?': קודם זוגות $\\sin x\\cos x=\\frac{\\sin2x}{2}$, ואז $\\sin^2$ או $\\cos^2$ שנשארו.':'.')+' חוזרים עד שכל איבר מיידי.';
+ el.innerHTML=h;if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]);}
+ns.onchange=ms.onchange=adv;
+const Q=[
+["ב־$\\int\\sin^5x\\cos^2x\\,dx$, מה מציבים?",["$u=\\sin x$","$u=\\cos x$","זהויות זווית כפולה","$t=\\tan\\frac x2$"],1,"sin בחזקה אי-זוגית ⇒ מוציאים $\\sin x$ אחד ומציבים $u=\\cos x$."],
+["ב־$\\int\\cos^3x\\,dx$, מה עושים עם $\\cos^2x$ שנשאר?",["$\\frac{1+\\cos2x}{2}$","$1-\\sin^2x$","משאירים","$1+\\sin^2x$"],1,"מציבים $u=\\sin x$, אז צריך הכל ב־$\\sin$: $\\cos^2x=1-\\sin^2x$."],
+["$\\int\\sin^2x\\,dx=$?",["$\\frac{x}{2}-\\frac{\\sin2x}{4}+C$","$\\frac{\\sin^3x}{3}+C$","$\\frac x2+\\frac{\\sin2x}{4}+C$","$-\\cos^2x+C$"],0,"$\\sin^2x=\\frac{1-\\cos2x}{2}$, ולכן $\\frac x2-\\frac{\\sin2x}{4}$."],
+["ב־$\\int\\sin^3x\\cos^5x\\,dx$ שתיהן אי-זוגיות. מה הכי קצר?",["$u=\\cos x$ (לגנוב sin)","$u=\\sin x$ (לגנוב cos)","זהויות","אי אפשר"],0,"שתי הדרכים עובדות, אבל עם $\\sin^3$ נשאר רק $(1-u^2)^1$, וזה פחות עבודה."],
+["מתי נגמרת הלולאה של זוגי-זוגי?",["כשכל איבר הוא קבוע, חזקה 1 או חזקה אי-זוגית","אחרי 2 סבבים תמיד","אף פעם","כשמגיעים ל־$\\cos^2$"],0,"כל אחד מאלה פותרים ישר, או עם הצבה."],
+["נוסחת וואליס היא...",["אותה שיטה בשם אחר","נוסחת נסיגה מאינטגרציה בחלקים ל־$\\int\\sin^n$","זהות טריגונומטרית","הצבה אוניברסלית"],1,"וואליס מורידה את החזקה ב־2 בכל צעד (הרצאה 4), ולא בחומר לבוחן."]
+];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" onchange="ans(${i},${j})"> ${o}</label>`).join('')}<div class="fb" id="fb${i}"></div></div>`).join('');
+function ans(i,j){const q=Q[i],el=document.getElementById('fb'+i);el.innerHTML=(j==q[2]?'<span style="color:var(--ok)">נכון! ✓</span> ':'<span style="color:var(--bad)">לא בדיוק.</span> ')+q[3];if(MathJax.typesetPromise)MathJax.typesetPromise([el]);}
+adv();
+window.addEventListener('load',()=>{['A','B','C','D'].forEach(render);});
+</script>
+</body>
+</html>

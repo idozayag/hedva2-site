@@ -1,0 +1,547 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — הרצאה 15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+
+:root{--c-ff:#1386a6;--c-gg:#7a3fd1;--c-om:#4c51bf;--c-mx:#6b7f1a;--c-mn:#c53030;--c-lnc:#2f855a;--c-dn:#d53f8c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-ff:#5cc8e6;--c-gg:#c4a0ff;--c-om:#a5b0ff;--c-mx:#b5c94a;--c-mn:#fc8181;--c-lnc:#6fd49b;--c-dn:#f48fc0}}
+:root[data-theme="dark"]{--c-ff:#5cc8e6;--c-gg:#c4a0ff;--c-om:#a5b0ff;--c-mx:#b5c94a;--c-mn:#fc8181;--c-lnc:#6fd49b;--c-dn:#f48fc0}
+.ff{color:var(--c-ff);font-weight:700}.gg{color:var(--c-gg);font-weight:700}.om{color:var(--c-om);font-weight:700}.mx{color:var(--c-mx);font-weight:700}.mn{color:var(--c-mn);font-weight:700}.lnc{color:var(--c-lnc);font-weight:700}.dn{color:var(--c-dn);font-weight:700}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — הרצאה 15</h1>
+<div class="pages">לנדסמן, 15/12/25 · סיכום בכתב יד, 4 עמודים · גבול לפי מסלולים, פונקציות רציפות, משפטי ויירשטראס, מסילות וקשירות</div>
+<div class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</div>
+
+<div class="legend">
+ <span class="pa">מסלול / מסילה P(t)</span><span class="tt">הפרמטר t</span><span class="li">הגבול L</span><span class="ep">ε</span><span class="de">δ</span><span class="ff">פונקציה פנימית F</span><span class="gg">פונקציה חיצונית g</span><span class="om">הקבוצה Ω</span><span class="mx">מקסימום</span><span class="mn">מינימום</span><span class="ok">מתקיים</span><span class="bad">נכשל</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · השלמה מההרצאה הקודמת</a></li>
+ <li><a href="#s2">2 · גבול לפי מסלולים</a></li>
+ <li><a href="#s3">3 · רציפות בתחום ורכיבים</a></li>
+ <li><a href="#s4">4 · חשבון של רציפות ופונקציות אלמנטריות</a></li>
+ <li><a href="#s5">5 · הרכבה של רציפות + הוכחה</a></li>
+ <li><a href="#s6">6 · משפטי ויירשטראס</a></li>
+ <li><a href="#s7">7 · מסילות ולולאות</a></li>
+ <li><a href="#s8">8 · קשירות מסילתית</a></li>
+ <li><a href="#s9">9 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 9</span>
+<h2>השלמה מההרצאה הקודמת</h2>
+<div class="pages">עמוד 1, למעלה</div>
+<p>המרצה חזר לשתי הדוגמאות מהרצאה 14 והראה תמונה תלת-ממדית של \(f=\frac{x^2-y^2}{x^2+y^2}\): משטח שעולה לגובה 1 לאורך ציר x ויורד ל-−1 לאורך ציר y.</p>
+<div class="tw"><table>
+<tr><th>פונקציה</th><th>מה ראינו</th></tr>
+<tr><td class="m">\(\frac{x^2-y^2}{x^2+y^2}\)</td><td>קווי הגובה \(y=\pm\sqrt{\frac{1-c}{1+c}}\,x\). על ציר x: \(f(x,0)=1\). על ציר y: \(f(0,y)=-1\).</td></tr>
+<tr><td class="m">\(\frac{x^2y}{x^4+y^2}\)</td><td>על כל ישר \(y=kx\): \(g(x)=\frac{kx}{x^2+k^2}\to0\). ובכל זאת f לא רציפה ב-(0,0).</td></tr>
+</table></div>
+<div class="box warn"><b>הערה שלי על המחברת (בעדינות)</b> כתוב \(f(0,y)=1\). צריך \(f(0,y)=\frac{0-y^2}{0+y^2}=-1\). זה מתאים לקו הגובה \(c=-1\) שמצאנו בהרצאה 14 (ציר y). ציר x הוא \(c=1\).</div>
+<div class="box mine"><b>בדיקה עם מספרים (שלי)</b> \(f(3,0)=\frac{9}{9}=1\), \(f(0,3)=\frac{-9}{9}=-1\). כבר זה מראה שאין גבול בראשית: על ציר x הערך 1, על ציר y הערך −1.</div>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 9</span>
+<h2>גבול לפי מסלולים (משפט)</h2>
+<div class="pages">עמוד 1</div>
+<div class="box rule"><b>משפט</b>תהי \(F:D\subseteq\mathbb R^n\to\mathbb R^m\) מוגדרת בסביבה מנוקבת של \(X_0\). אז \(\lim_{X\to X_0}F(X)=L\) <b>אם ורק אם</b> לכל <span class="pa">מסלול</span> \(P(t)\) שמקיים \(\lim_{t\to t_0}P(t)=X_0\) מתקיים \(\lim_{t\to t_0}F(P(t))=L\).</div>
+<div class="box note"><b>מה המשפט אומר במילים פשוטות?</b>
+<ul>
+<li>"מסלול שמגיע ל-\(X_0\)" = דרך להתקרב לנקודה (ישר, פרבולה, ספירלה…).</li>
+<li>\(F(P(t))\) = מציבים את המסלול בפונקציה ⇐ מקבלים פונקציה של <b>משתנה אחד</b> t. את הגבול שלה כבר יודעים לחשב מחדו״א 1.</li>
+<li>הכיוון השימושי: אם מצאנו <b>שני מסלולים עם גבולות שונים</b> ⇐ אין גבול.</li>
+<li>זה כמו משפט היינה מחדו״א 1 (גבול ⇔ גבול על כל סדרה), רק עם מסלולים.</li>
+</ul></div>
+<div class="box warn"><b>הערה שלי</b> צריך גם ש-\(P(t)\neq X_0\) עבור \(t\neq t_0\) (המסלול לא "יושב" על \(X_0\)), וש-\(P(t)\) בתחום של F. אחרת מציבים ב-F נקודה שבה היא לא מוגדרת.</div>
+<p><b>מפת שלבים</b> לבדיקה עם מסלולים:</p>
+<ol class="map" id="map2"><li>בוחרים מסלול</li><li>מציבים ב-F</li><li>מפשטים</li><li>t→t₀</li><li>משווים מסלולים</li></ol>
+<div class="sim" id="sim2"></div>
+<div class="tool"><h4>המחשה: בחר מסלול לראשית וראה את \(F(P(t))\) כש-\(t\to0\)</h4>
+<div class="ctrl"><label>פונקציה: <select id="t2f"><option value="0">x²y / (x⁴ + y²)</option><option value="1">(x² − y²) / (x² + y²)</option></select></label>
+<label>מסלול: <select id="t2p"><option value="0">(t, kt)</option><option value="1">(t, at²)</option><option value="2">(kt, t)</option></select></label>
+<label><span id="t2pl">k</span> = <input type="range" id="t2k" min="-3" max="3" step="0.1" value="1"><b id="t2kv"></b></label></div>
+<div class="out" id="t2out"></div>
+</div>
+<div class="tw"><table>
+<tr><th>מה מצאנו</th><th>מה מסיקים</th></tr>
+<tr><td>שני מסלולים עם גבולות שונים</td><td class="bad">אין גבול (וגם לא רציפה)</td></tr>
+<tr><td>מסלול אחד שבו אין גבול</td><td class="bad">אין גבול</td></tr>
+<tr><td>כמה מסלולים עם אותו גבול</td><td>עדיין לא הוכחנו כלום — המשפט דורש <b>כל</b> מסלול</td></tr>
+</table></div>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 9</span>
+<h2>רציפות בתחום, ורציפות לפי רכיבים</h2>
+<div class="pages">עמוד 1, למטה</div>
+<div class="box rule"><b>הגדרה</b>\(F:D\subseteq\mathbb R^n\to\mathbb R^m\) <b>רציפה בתחום D</b> אם F רציפה בכל נקודה \(X\in D\).</div>
+<div class="box rule"><b>משפט</b>\(F(X)=(f_1(X),\dots,f_m(X))\) רציפה בתחום D <b>אם ורק אם</b> כל פונקציות הרכיבים \(f_j:D\to\mathbb R\) רציפות ב-D.</div>
+<div class="box mine"><b>למה זה נכון? (עם מספרים — שלי)</b>
+<ol>
+<li><b>שלב 1.</b> המרחק בין שני וקטורים: \(d\big((a_1,a_2),(b_1,b_2)\big)=\sqrt{(a_1-b_1)^2+(a_2-b_2)^2}\).</li>
+<li><b>שלב 2 – ⇐.</b> כל הפרש של רכיב ≤ המרחק כולו. אם \(d(F(X),F(X_0))<\varepsilon\), אז גם \(|f_j(X)-f_j(X_0)|<\varepsilon\). דוגמה: מרחק 0.1 ⇐ כל רכיב זז לכל היותר 0.1.</li>
+<li><b>שלב 3 – ⇒.</b> אם כל רכיב זז פחות מ-\(\varepsilon/\sqrt m\), אז \(d<\sqrt{m\cdot\varepsilon^2/m}=\varepsilon\). דוגמה עם m=2, ε=0.1: כל רכיב פחות מ-0.0707 ⇐ מרחק פחות מ-0.1.</li>
+</ol>
+<p>זה אותו רעיון כמו "התכנסות סדרה ⇔ התכנסות רכיב-רכיב" מהרצאה 13.</p></div>
+<div class="box mine"><b>הדוגמה מההרצאה</b> \(P(t)=(\cos t,\sin t,t)\) — הסליל מהרצאה 14 — רציפה, כי כל הרכיבים \(\cos t\), \(\sin t\), \(t\) רציפים.</div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 9</span>
+<h2>חשבון של רציפות ופונקציות אלמנטריות</h2>
+<div class="pages">עמוד 2</div>
+<div class="box rule"><b>משפט — אריתמטיקה של רציפות</b>אם \(f,g:D\subseteq\mathbb R^n\to\mathbb R\) רציפות ב-D, אז:
+<ol><li>\(f+g\) רציפה ב-D;</li><li>\(f\cdot g\) רציפה ב-D;</li><li>\(\frac fg\) רציפה בכל נקודה \(X\in D\) שבה \(g(X)\neq0\).</li></ol></div>
+<p><b>הרעיון:</b> לוקחים פונקציות "רגילות" של משתנה אחד (sin, ln, e^x, פולינומים…), ו"מלבישים" כל אחת על משתנה אחר. למשל \(\sin x\) כפונקציה של \((x,y,z)\) — רציפה, כי היא תלויה רק ב-x.</p>
+<div class="box mine"><b>הדוגמה מההרצאה, שלב אחר שלב</b>
+<p>\[f(x,y,z)=\frac{\sin(x)\cdot\ln(y)}{e^x+\cos^2(z)}\]</p>
+<ol>
+<li><b>מונה:</b> \(\sin x\) רציפה בכל מקום; \(\ln y\) רציפה כש-\(y>0\); מכפלה ⇐ רציפה כש-\(y>0\).</li>
+<li><b>מכנה:</b> \(e^x\) ו-\(\cos^2z\) רציפות; סכום ⇐ רציף.</li>
+<li><b>האם המכנה יכול להיות 0?</b> \(e^x>0\) תמיד, ו-\(\cos^2z\ge0\). לכן הסכום תמיד חיובי — אף פעם לא 0.</li>
+<li><b>מסקנה:</b> f <span class="ok">רציפה לכל \(y>0\)</span> (ו-x, z כלשהם). דוגמה: \(f(0,1,0)=\frac{0\cdot0}{1+1}=0\).</li>
+</ol></div>
+<div class="box rule"><b>הגדרה + משפט</b><b>פונקציה אלמנטרית בכמה משתנים</b> = מתקבלת מפונקציות אלמנטריות במשתנה אחד בעזרת חיבור, כפל, מנה והרכבה. <b>כל פונקציה כזו רציפה בתחום ההגדרה שלה.</b></div>
+<h3>הדוגמה השנייה: \(f(x,y)=\dfrac{\sin x+\ln x}{x^2-y^3}\)</h3>
+<p>אלמנטרית ⇐ רציפה בכל התחום: <span class="lnc">\(x>0\)</span> (בגלל ln) וגם <span class="dn">\(x^2\neq y^3\)</span> (מכנה).</p>
+<div class="tool"><h4>המחשה: התחום של \(\frac{\sin x+\ln x}{x^2-y^3}\). לחץ על נקודה</h4>
+<canvas class="pl" id="t4cv" width="280" height="280" style="cursor:crosshair"></canvas>
+<div class="out" id="t4out">לחץ על נקודה. האזור הצבוע = התחום. הקו הוורוד \(y=x^{2/3}\) (שם \(x^2=y^3\)) לא בתחום.</div>
+</div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 9</span>
+<h2>הרכבה של פונקציות רציפות — משפט והוכחה</h2>
+<div class="pages">עמוד 2</div>
+<div class="box rule"><b>משפט</b>תהי \(F:D\subseteq\mathbb R^n\to\mathbb R^m\) רציפה ב-D, ותהי \(g:\Omega\subseteq\mathbb R^m\to\mathbb R\) רציפה ב-Ω. אם \(F(X)\in\Omega\) לכל \(X\in D\), אז <span class="gg">\(G(X)=g(F(X))\)</span> רציפה ב-D.</div>
+<div class="box mine"><b>מה זה הרכבה? (דוגמה עם מספרים — שלי)</b>
+<p><span class="ff">\(F(x,y)=x+y\)</span> (פנימית, ℝ² ⇐ ℝ) ו-<span class="gg">\(g(u)=u^2\)</span> (חיצונית). אז \(G(x,y)=(x+y)^2\).</p>
+<div class="st">X0 = (1, 1)
+F(X0) = 2
+G(X0) = g(2) = 4</div>
+<p>קודם F מעבירה את הנקודה למקום חדש, ואז g פועלת שם. "מכונה אחרי מכונה".</p></div>
+<p><b>מפת שלבים</b> להוכחה (הולכים מהסוף להתחלה — מ-ε של g אל δ של F):</p>
+<ol class="map" id="map5"><li>נותנים ε</li><li>g רציפה ⇐ δ_g</li><li>F רציפה ⇐ δ_f</li><li>שרשרת</li></ol>
+<div class="sim" id="sim5"></div>
+<p><b>אנלוגיה:</b> שרשרת של סבילויות. רוצים שהעוגה (G) תצא בטעות של פחות מ-ε. הטבח (g) אומר: "תביאו לי בצק עם טעות פחות מ-\(\delta_g\)". המערבל (F) אומר: "בשביל זה, תנו לי חומרים עם טעות פחות מ-\(\delta_f\)".</p>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 9</span>
+<h2>משפטי ויירשטראס</h2>
+<div class="pages">עמוד 3</div>
+<div class="box rule"><b>משפט</b>תהי \(f:\Omega\subseteq\mathbb R^n\to\mathbb R\) רציפה בקבוצה <span class="om">קומפקטית</span> Ω (סגורה וחסומה). אז:
+<ol><li>f <b>חסומה</b> ב-Ω;</li><li>קיימות נקודות \(P_{\min},P_{\max}\in\Omega\) כך שלכל \(P\in\Omega\): <span class="mn">\(f(P_{\min})\)</span> \(\le f(P)\le\) <span class="mx">\(f(P_{\max})\)</span>. כלומר f <b>מקבלת</b> מינימום ומקסימום.</li></ol></div>
+<p>זה בדיוק כמו ויירשטראס מחדו״א 1 (רציפה בקטע סגור [a,b]), רק ש"קטע סגור" הוחלף ב"קומפקטית".</p>
+<h3>הדוגמאות מההרצאה עם \(f(x,y)=x^2+y^2\)</h3>
+<div class="tw"><table>
+<tr><th>Ω</th><th>סגורה?</th><th>חסומה?</th><th>מה קורה</th></tr>
+<tr><td class="m">\(1\le x^2+y^2\le9\)</td><td class="ok">כן</td><td class="ok">כן</td><td>\(1\le f\le9\). מקסימום 9 על המעגל החיצוני, מינימום 1 על הפנימי ✓</td></tr>
+<tr><td class="m">\(1\le x^2+y^2<9\)</td><td class="bad">לא</td><td class="ok">כן</td><td>\(1\le f<9\). מתקרבים ל-9 אבל <b>אין מקסימום</b></td></tr>
+<tr><td class="m">\(1\le x^2+y^2\)</td><td class="ok">כן</td><td class="bad">לא</td><td>f <b>לא חסומה</b> (\(f(k,0)=k^2\to\infty\))</td></tr>
+<tr><td class="m">\(1\le x^2+y^2\), עם \(\frac1{x^2+y^2}\)</td><td class="ok">כן</td><td class="bad">לא</td><td>\(0<f\le1\): חסומה, אבל <b>אין מינימום</b> (0 לא מתקבל)</td></tr>
+</table></div>
+<div class="tool"><h4>המחשה: בחר קבוצה ופונקציה — ויירשטראס עובד?</h4>
+<div class="ctrl"><label>קבוצה: <select id="t6s"><option value="0">1 ≤ x²+y² ≤ 9 (קומפקטית)</option><option value="1">1 ≤ x²+y² &lt; 9 (לא סגורה)</option><option value="2">1 ≤ x²+y² (לא חסומה)</option></select></label>
+<label>פונקציה: <select id="t6f"><option value="0">x² + y²</option><option value="1">1 / (x² + y²)</option></select></label></div>
+<svg class="pl" id="t6svg" viewBox="-150 -150 300 300" width="280" height="280"></svg>
+<div class="out" id="t6out"></div>
+</div>
+<div class="box rule"><b>הכלל לזכור</b>שני התנאים חשובים: בלי "סגורה" אפשר לפספס את הקצה (אין מקסימום). בלי "חסומה" אפשר לברוח לאינסוף (לא חסומה, או אין מינימום). וגם f חייבת להיות רציפה.</div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 9</span>
+<h2>מסילות ולולאות</h2>
+<div class="pages">עמוד 3, למטה</div>
+<div class="box rule"><b>הגדרה</b><span class="pa">מסילה</span> היא פונקציה <b>רציפה</b> \(X:I\subseteq\mathbb R\to\mathbb R^n\), \(X(t)=(x_1(t),\dots,x_n(t))\). הפונקציה נקראת גם <b>פרמטריזציה</b> של העקומה שהיא מתארת.
+<ul><li>אם \(I=[a,b]\), אז \(X(a)\) ו-\(X(b)\) הן <b>נקודות הקצה</b> של המסילה.</li>
+<li>אם \(X(a)=X(b)\), העקומה <b>סגורה</b> ונקראת <b>לולאה</b>.</li></ul></div>
+<div class="box mine"><b>עם מספרים (שלי)</b>
+<ol>
+<li>\(X(t)=(\cos t,\sin t)\), \(t\in[0,\pi]\): קצוות \(X(0)=(1,0)\), \(X(\pi)=(-1,0)\). שונות ⇐ מסילה (חצי מעגל), לא לולאה.</li>
+<li>אותה נוסחה עם \(t\in[0,2\pi]\): \(X(0)=X(2\pi)=(1,0)\) ⇐ <b>לולאה</b> (מעגל שלם).</li>
+<li>\(X(t)=(1+t,\ 2-t)\), \(t\in[0,1]\): קטע ישר מ-\((1,2)\) ל-\((2,1)\).</li>
+</ol></div>
+<div class="box note"><b>מילים</b> "מסילה" כאן = "מסלול" מהרצאה 14, רק שעכשיו <b>דורשים רציפות</b> (בלי קפיצות). "פרמטריזציה" = דרך לתאר עקומה בעזרת פרמטר t. לאותה עקומה יש הרבה פרמטריזציות (למשל \((\cos2t,\sin2t)\) על \([0,\pi]\) מציירת אותו מעגל, מהר פי 2).</div>
+<div class="tool"><h4>המחשה: מסילה או לולאה?</h4>
+<div class="ctrl"><label>דוגמה: <select id="t7p"><option value="0">(cos t, sin t), 0 ≤ t ≤ π</option><option value="1">(cos t, sin t), 0 ≤ t ≤ 2π</option><option value="2">(1+t, 2−t), 0 ≤ t ≤ 1</option><option value="3">(sin 2t, sin t), 0 ≤ t ≤ 2π</option></select></label>
+<label>t = <input type="range" id="t7t" min="0" max="1" step="0.005" value="1"><b id="t7tv" class="tt"></b></label></div>
+<svg class="pl" id="t7svg" viewBox="-150 -150 300 300" width="280" height="280"></svg>
+<div class="out" id="t7out"></div>
+</div>
+<div class="quiz" data-sec="7"></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s8">
+<span class="secno">8 / 9</span>
+<h2>קשירות מסילתית</h2>
+<div class="pages">עמוד 4</div>
+<div class="box rule"><b>הגדרה</b>קבוצה \(\Omega\subseteq\mathbb R^n\) נקראת <b>קשירה מסילתית</b> אם לכל שתי נקודות \(P_1,P_2\in\Omega\) קיימת <span class="pa">מסילה</span> <b>בתוך Ω</b> שנקודות הקצה שלה הן \(P_1\) ו-\(P_2\).</div>
+<p>במילים: אפשר ללכת מכל נקודה לכל נקודה בלי לצאת מהקבוצה ובלי לקפוץ.</p>
+<h3>דוגמה מההרצאה: כדור (פתוח או סגור) קשיר מסילתית</h3>
+<div class="sim" id="sim8"></div>
+<div class="box warn"><b>הערה שלי — מה חסר בהוכחה במחברת</b> המחברת בונה את הקטע, אבל לא בודקת שהוא <b>נשאר בתוך הכדור</b>. בדיקה: אם המרכז c והרדיוס δ, אז
+\[\|X(t)-c\|=\|(1-t)(P_1-c)+t(P_2-c)\|\le(1-t)\|P_1-c\|+t\|P_2-c\|<(1-t)\delta+t\delta=\delta.\]
+(אי-שוויון המשולש). לכן כל נקודה על הקטע בתוך הכדור ✓. קבוצה שבה כל קטע נשאר בפנים נקראת <b>קמורה</b>.</div>
+<div class="tool"><h4>המחשה: קבוצות וקשירות. לחץ פעמיים כדי לבחור \(P_1\) ו-\(P_2\)</h4>
+<div class="ctrl"><label>קבוצה: <select id="t8s"><option value="0">עיגול (קמור)</option><option value="1">טבעת 1 ≤ r ≤ 2.5 (קשירה, לא קמורה)</option><option value="2">שני עיגולים נפרדים (לא קשירה)</option></select></label>
+<label>t = <input type="range" id="t8t" min="0" max="1" step="0.01" value="0.5"><b id="t8tv" class="tt"></b></label></div>
+<svg class="pl" id="t8svg" viewBox="-150 -150 300 300" width="280" height="280" style="cursor:crosshair"></svg>
+<div class="out" id="t8out"></div>
+</div>
+<div class="tw"><table>
+<tr><th>קבוצה</th><th>קטע ישר תמיד בפנים?</th><th>קשירה מסילתית?</th></tr>
+<tr><td>כדור / עיגול</td><td class="ok">כן</td><td class="ok">כן (הקטע)</td></tr>
+<tr><td>טבעת</td><td class="bad">לא (הקטע יכול לעבור דרך החור)</td><td class="ok">כן (הולכים בקשת סביב החור)</td></tr>
+<tr><td>שני עיגולים נפרדים</td><td class="bad">לא</td><td class="bad">לא (אין דרך רציפה לעבור)</td></tr>
+</table></div>
+<div class="quiz" data-sec="8"></div>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="s9">
+<span class="secno">9 / 9</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>גבול לפי מסלולים</td><td>גבול L ⇔ על כל מסלול ל-\(X_0\) מקבלים L. שני מסלולים עם ערכים שונים ⇐ אין גבול. דוגמה: \((t,kt)\to0\), \((t,t^2)\to\frac12\).</td></tr>
+<tr><td>רציפות לפי רכיבים</td><td>F רציפה ⇔ כל \(f_j\) רציפה</td></tr>
+<tr><td>אריתמטיקה</td><td>סכום, מכפלה, מנה (כשהמכנה ≠0) של רציפות — רציפות</td></tr>
+<tr><td>הרכבה</td><td>\(g(F(X))\) רציפה. הוכחה: ε ⇐ \(\delta_g\) ⇐ \(\delta_f\)</td></tr>
+<tr><td>אלמנטריות</td><td>רציפות בכל תחום ההגדרה</td></tr>
+<tr><td>ויירשטראס</td><td>רציפה על קומפקטית ⇐ חסומה ומקבלת מקסימום ומינימום</td></tr>
+<tr><td>מסילה / לולאה</td><td>מסילה = פונקציה רציפה מקטע. לולאה: \(X(a)=X(b)\)</td></tr>
+<tr><td>קשירות מסילתית</td><td>כל שתי נקודות מחוברות במסילה בתוך הקבוצה. כדור — כן (קטע ישר)</td></tr>
+</table></div>
+<div class="quiz" data-sec="9"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+/* ---------- theme ---------- */
+(function(){let t=null;try{t=localStorage.getItem('l15-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('l15-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- bidi ---------- */
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−\-][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+/* ---------- tools ---------- */
+const ck=(b,txt)=>`<div>${b?'<b class="ok">✓</b>':'<b class="bad">✗</b>'} ${txt}</div>`;
+/* t2: limits along paths */
+const F2=[(x,y)=>(x||y)?x*x*y/(x**4+y*y):0,(x,y)=>(x*x-y*y)/(x*x+y*y)];
+function draw2(){const fi=+t2f.value,pi=+t2p.value,k=+t2k.value;t2pl.textContent=pi===1?'a':'k';t2kv.textContent=k.toFixed(1);
+ const P=[t=>[t,k*t],t=>[t,k*t*t],t=>[k*t,t]][pi];const nm=['(t, '+k.toFixed(1)+'t)','(t, '+k.toFixed(1)+'t²)','('+k.toFixed(1)+'t, t)'][pi];
+ if(pi===2&&fi===1&&false){}
+ let rows='';for(const t of [0.5,0.1,0.01,0.001]){const [x,y]=P(t);const v=(x===0&&y===0)?NaN:F2[fi](x,y);rows+=`<tr><td>${t}</td><td>${+x.toPrecision(4)}</td><td>${+y.toPrecision(4)}</td><td>${isNaN(v)?'—':v.toFixed(5)}</td></tr>`;}
+ let lim;
+ if(fi===0)lim=pi===1?k/(1+k*k):0;else lim=pi===0?(1-k*k)/(1+k*k):pi===1?1:(k*k-1)/(k*k+1);
+ let warn='';if(pi===2&&k===0)warn=' (שים לב: עם k=0 המסלול הוא ציר y)';
+ t2out.innerHTML=`מסלול ${LT(nm)}${warn}<div class="tw"><table style="direction:ltr"><tr><th>t</th><th>x</th><th>y</th><th>F(P(t))</th></tr>${rows}</table></div>הגבול לאורך המסלול: <b class="li">${LT(f3(lim))}</b>`+(fi===0?' — בפונקציה הזו: ישרים נותנים 0, פרבולות נותנים a/(1+a²).':' — בפונקציה הזו כל ישר נותן ערך אחר.');fixBidi(t2out);}
+/* t4: domain canvas */
+let t4pt=null;const X4=[-1,3],Y4=[-2,3];
+function draw4(){const cv=t4cv,ctx=cv.getContext('2d'),W=cv.width;const toP=(x,y)=>[(x-X4[0])/(X4[1]-X4[0])*W,(Y4[1]-y)/(Y4[1]-Y4[0])*W];
+ ctx.fillStyle=css('--card');ctx.fillRect(0,0,W,W);
+ ctx.fillStyle=css('--c-om');ctx.globalAlpha=0.18;const [x0]=toP(0,0);ctx.fillRect(x0,0,W-x0,W);ctx.globalAlpha=1;
+ ctx.strokeStyle=css('--muted');ctx.lineWidth=1;ctx.beginPath();const o=toP(0,0);ctx.moveTo(0,o[1]);ctx.lineTo(W,o[1]);ctx.stroke();
+ ctx.setLineDash([5,4]);ctx.strokeStyle=css('--c-lnc');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(o[0],0);ctx.lineTo(o[0],W);ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle=css('--c-dn');ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=200;i++){const x=X4[1]*i/200,y=Math.pow(x,2/3);const [px,py]=toP(x,y);i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();
+ ctx.fillStyle=css('--muted');ctx.font='13px sans-serif';ctx.fillText('x',W-12,o[1]-6);ctx.fillText('y',o[0]+5,12);ctx.fillStyle=css('--c-dn');ctx.fillText('y = x^(2/3)',toP(2.1,2.1)[0]-40,toP(2.1,2.1)[1]-10);
+ if(t4pt){const [x,y]=t4pt,[px,py]=toP(x,y);ctx.fillStyle=css('--c-x0');ctx.beginPath();ctx.arc(px,py,6,0,7);ctx.fill();
+  const c1=x>0,c2=Math.abs(x*x-y**3)>1e-9;let o2=`נקודה ${LT('('+x+', '+y+')')}:`+ck(c1,LT('x > 0'))+ck(c2,LT('x² − y³ = '+f3(x*x-y**3)+' ≠ 0'));
+  o2+=(c1&&c2)?`<b class="ok">בתחום ⇐ f רציפה כאן.</b> ${LT('f = '+f3((Math.sin(x)+Math.log(x))/(x*x-y**3)))}`:'<b class="bad">לא בתחום.</b>';t4out.innerHTML=o2;fixBidi(t4out);}}
+t4cv.addEventListener('click',e=>{const r=t4cv.getBoundingClientRect();const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;t4pt=[Math.round((X4[0]+px*(X4[1]-X4[0]))*10)/10,Math.round((Y4[1]-py*(Y4[1]-Y4[0]))*10)/10];draw4();});
+/* t6: Weierstrass */
+function draw6(){const s=+t6s.value,fi=+t6f.value,svg=t6svg;svg.innerHTML='';axes(svg,145);const k=14;const om=css('--c-om');
+ if(s===2){S('rect',{x:-150,y:-150,width:300,height:300,fill:om,'fill-opacity':0.15},svg);S('circle',{cx:0,cy:0,r:42,fill:css('--card'),stroke:om,'stroke-width':2.5},svg);}
+ else{S('circle',{cx:0,cy:0,r:126,fill:om,'fill-opacity':0.15,stroke:om,'stroke-width':2.5,'stroke-dasharray':s===1?'6 5':'none'},svg);S('circle',{cx:0,cy:0,r:42,fill:css('--card'),stroke:om,'stroke-width':2.5},svg);}
+ const mxc=css('--c-mx'),mnc=css('--c-mn');let txt;
+ const ring=(r,col)=>S('circle',{cx:0,cy:0,r:r,fill:'none',stroke:col,'stroke-width':4,'stroke-opacity':0.85},svg);
+ if(fi===0){if(s===0){ring(126,mxc);ring(42,mnc);txt='<b class="mn">מינימום 1</b> על המעגל הפנימי, <b class="mx">מקסימום 9</b> על החיצוני. ויירשטראס עובד ✓';}
+  else if(s===1){ring(42,mnc);txt='<b class="mn">מינימום 1</b> קיים. הערכים מתקרבים ל-9 (למשל 8.99, 8.9999) אבל 9 לא מתקבל — <b class="bad">אין מקסימום</b>, כי המעגל החיצוני לא בקבוצה.';}
+  else{ring(42,mnc);txt='<b class="mn">מינימום 1</b> קיים, אבל f <b class="bad">לא חסומה</b>: ב-(10,0) הערך 100, ב-(1000,0) מיליון.';}}
+ else{if(s===0){ring(42,mxc);ring(126,mnc);txt='<b class="mx">מקסימום 1</b> על המעגל הפנימי, <b class="mn">מינימום 1/9</b> על החיצוני ✓';}
+  else if(s===1){ring(42,mxc);txt='<b class="mx">מקסימום 1</b> קיים. הערכים יורדים לכיוון 1/9 בלי להגיע — <b class="bad">אין מינימום</b>.';}
+  else{ring(42,mxc);txt='\\(0<f\\le1\\): חסומה, <b class="mx">מקסימום 1</b>, אבל <b class="bad">אין מינימום</b> — ככל שמתרחקים f מתקרבת ל-0 ולא מגיעה. (הדוגמה האחרונה במחברת.)';}}
+ t6out.innerHTML=txt;typeset(t6out);}
+/* t7: paths and loops */
+const P7=[{T:Math.PI,f:t=>[Math.cos(t),Math.sin(t)],sc:100,lab:'π'},{T:2*Math.PI,f:t=>[Math.cos(t),Math.sin(t)],sc:100,lab:'2π'},{T:1,f:t=>[1+t,2-t],sc:45,lab:'1'},{T:2*Math.PI,f:t=>[Math.sin(2*t),Math.sin(t)],sc:110,lab:'2π'}];
+function draw7(){const P=P7[+t7p.value],u=+t7t.value,t=u*P.T,svg=t7svg;svg.innerHTML='';axes(svg,145);t7tv.textContent=t.toFixed(2);
+ let d1='',d2='';for(let i=0;i<=300;i++){const tt=P.T*i/300,[x,y]=P.f(tt);const s=(i?'L':'M')+(x*P.sc).toFixed(1)+','+(-y*P.sc).toFixed(1);d1+=s;if(tt<=t)d2+=(d2?'L':'M')+(x*P.sc).toFixed(1)+','+(-y*P.sc).toFixed(1);}
+ S('path',{d:d1,fill:'none',stroke:css('--line'),'stroke-width':2},svg);if(d2)S('path',{d:d2,fill:'none',stroke:css('--c-path'),'stroke-width':3},svg);
+ const a=P.f(0),b=P.f(P.T),c=P.f(t);S('circle',{cx:a[0]*P.sc,cy:-a[1]*P.sc,r:6,fill:'none',stroke:css('--ink'),'stroke-width':2},svg);S('circle',{cx:b[0]*P.sc,cy:-b[1]*P.sc,r:3.5,fill:css('--ink')},svg);S('circle',{cx:c[0]*P.sc,cy:-c[1]*P.sc,r:6,fill:css('--c-t')},svg);
+ const loop=Math.hypot(a[0]-b[0],a[1]-b[1])<1e-9;
+ t7out.innerHTML=`${LT('X(t) = ('+f3(c[0])+', '+f3(c[1])+')')}<br>קצוות: ${LT('X(0) = ('+f3(a[0])+', '+f3(a[1])+')')}, ${LT('X('+P.lab+') = ('+f3(b[0])+', '+f3(b[1])+')')} ⇐ `+(loop?'<b class="ok">לולאה</b> (הקצוות שווים).':'מסילה עם שני קצוות שונים, <b>לא לולאה</b>.')+(+t7p.value===3?' (הלולאה הזו חוצה את עצמה בראשית — כמו הציור "לולאה" במחברת.)':'');fixBidi(t7out);}
+/* t8: path connectedness */
+let t8P=[];const SETS8=[{in:(x,y)=>x*x+y*y<=2.5*2.5},{in:(x,y)=>{const r=Math.hypot(x,y);return r>=1&&r<=2.5;}},{in:(x,y)=>Math.hypot(x+1.6,y)<=1.1||Math.hypot(x-1.6,y)<=1.1}];
+function draw8(){const s=+t8s.value,S8=SETS8[s],svg=t8svg;svg.innerHTML='';const k=52,om=css('--c-om');t8tv.textContent=(+t8t.value).toFixed(2);
+ if(s===0)S('circle',{cx:0,cy:0,r:2.5*k,fill:om,'fill-opacity':0.18,stroke:om,'stroke-width':2},svg);
+ if(s===1){S('circle',{cx:0,cy:0,r:2.5*k,fill:om,'fill-opacity':0.18,stroke:om,'stroke-width':2},svg);S('circle',{cx:0,cy:0,r:k,fill:css('--card'),stroke:om,'stroke-width':2},svg);}
+ if(s===2){S('circle',{cx:-1.6*k,cy:0,r:1.1*k,fill:om,'fill-opacity':0.18,stroke:om,'stroke-width':2},svg);S('circle',{cx:1.6*k,cy:0,r:1.1*k,fill:om,'fill-opacity':0.18,stroke:om,'stroke-width':2},svg);}
+ t8P.forEach((p,i)=>{S('circle',{cx:p[0]*k,cy:-p[1]*k,r:6,fill:css('--c-x0')},svg);const tx=S('text',{x:p[0]*k+8,y:-p[1]*k-6,fill:css('--ink'),'font-size':13},svg);tx.textContent='P'+(i+1);});
+ if(t8P.length<2){t8out.textContent=t8P.length?'עכשיו לחץ על נקודה שנייה בתוך הקבוצה.':'לחץ על נקודה בתוך הקבוצה.';return;}
+ const [A,B]=t8P;const t=+t8t.value;let segOk=true;for(let i=0;i<=200;i++){const u=i/200;if(!S8.in(A[0]+u*(B[0]-A[0]),A[1]+u*(B[1]-A[1]))){segOk=false;break;}}
+ S('line',{x1:A[0]*k,y1:-A[1]*k,x2:B[0]*k,y2:-B[1]*k,stroke:segOk?css('--c-path'):css('--c-bad'),'stroke-width':3,'stroke-dasharray':segOk?'none':'6 4'},svg);
+ const X=[A[0]+t*(B[0]-A[0]),A[1]+t*(B[1]-A[1])];const xin=S8.in(X[0],X[1]);S('circle',{cx:X[0]*k,cy:-X[1]*k,r:5,fill:xin?css('--c-ok'):css('--c-bad')},svg);
+ let txt=`${LT('X(t) = P1 + t(P2 − P1) = ('+f3(X[0])+', '+f3(X[1])+')')} ⇐ ${xin?'<b class="ok">בתוך הקבוצה</b>':'<b class="bad">מחוץ לקבוצה</b>'}.<br>`;
+ if(segOk)txt+='הקטע כולו בפנים ⇐ זו מסילה מתאימה ✓';
+ else if(s===1){const r1=Math.hypot(...A),r2=Math.hypot(...B),a1=Math.atan2(A[1],A[0]);let a2=Math.atan2(B[1],B[0]);if(a2-a1>Math.PI)a2-=2*Math.PI;if(a1-a2>Math.PI)a2+=2*Math.PI;const R=1.75;
+  let d=`M${A[0]*k},${-A[1]*k} L${R*Math.cos(a1)*k},${-R*Math.sin(a1)*k}`;for(let i=1;i<=60;i++){const a=a1+(a2-a1)*i/60;d+=` L${R*Math.cos(a)*k},${-R*Math.sin(a)*k}`;}d+=` L${B[0]*k},${-B[1]*k}`;
+  S('path',{d,fill:'none',stroke:css('--c-path'),'stroke-width':3},svg);txt+='הקטע הישר עובר דרך החור ✗. אבל יש מסילה אחרת (הקו הירקן): הולכים לרדיוס 1.75, מסתובבים בקשת, ויוצאים. לכן הטבעת <b class="ok">קשירה מסילתית</b>.';}
+ else if(s===2){const same=Math.sign(A[0])===Math.sign(B[0]);txt+=same?'שתי הנקודות באותו עיגול — הקטע בפנים.':'הנקודות בעיגולים שונים: כל מסילה רציפה הייתה חייבת לעבור דרך הרווח. <b class="bad">לא קשירה מסילתית.</b>';}
+ t8out.innerHTML=txt;fixBidi(t8out);}
+t8svg.addEventListener('click',e=>{const p=t8svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(t8svg.getScreenCTM().inverse());const x=Math.round(q.x/52*10)/10,y=Math.round(-q.y/52*10)/10;
+ if(!SETS8[+t8s.value].in(x,y)){t8out.textContent='הנקודה הזו לא בקבוצה. בחר נקודה בתוך האזור הצבוע.';return;}if(t8P.length>=2)t8P=[];t8P.push([x,y]);draw8();});
+/* ---------- sims ---------- */
+const SIMS={
+sim2:{title:'סימולציה: \\(\\frac{x^2y}{x^4+y^2}\\) לאורך שני מסלולים',steps:[
+ {m:0,t:'מסלול 1: הישר \\(P(t)=(t,kt)\\). כש-\\(t\\to0\\) הוא מגיע ל-(0,0).',s:'\\(x=t,\\ y=kt\\)'},
+ {m:1,t:'מציבים ב-f: \\(x^2y=t^2\\cdot kt=kt^3\\), ו-\\(x^4+y^2=t^4+k^2t^2\\).',s:'\\(f(P(t))=\\dfrac{kt^3}{t^4+k^2t^2}\\)'},
+ {m:2,t:'מצמצמים \\(t^2\\) (כי \\(t\\neq0\\)).',s:'\\(=\\dfrac{kt}{t^2+k^2}\\)'},
+ {m:3,t:'כש-\\(t\\to0\\): מונה ל-0, מכנה ל-\\(k^2\\) (אם \\(k\\neq0\\)). עם k=0 הפונקציה פשוט 0.',s:'גבול לאורך כל ישר: \\(0\\)'},
+ {m:0,t:'מסלול 2: הפרבולה \\(P(t)=(t,t^2)\\). גם היא מגיעה ל-(0,0).',s:'\\(x=t,\\ y=t^2\\)'},
+ {m:2,t:'מציבים: \\(x^2y=t^2\\cdot t^2=t^4\\); \\(x^4+y^2=t^4+t^4=2t^4\\).',s:'\\(f(P(t))=\\dfrac{t^4}{2t^4}=\\dfrac12\\)'},
+ {m:4,t:'שני מסלולים, שני גבולות שונים: 0 ו-½. לפי המשפט, אם היה גבול L — כל מסלול היה נותן L. לכן אין גבול, ובפרט f לא רציפה בראשית.',s:'<span class="ans">\\(\\lim_{(x,y)\\to(0,0)}f\\) לא קיים</span>'}]},
+sim5:{title:'הוכחת משפט ההרכבה — עם \\(G=(x+y)^2\\), \\(X_0=(1,1)\\), \\(\\varepsilon=0.5\\)',steps:[
+ {m:0,t:'יהי \\(X_0\\in D\\) ויהי \\(\\varepsilon>0\\). צריך: δ כך ש-\\(d(X,X_0)<\\delta\\Rightarrow|G(X)-G(X_0)|<\\varepsilon\\). אצלנו \\(G(X_0)=4\\), \\(\\varepsilon=0.5\\).',s:'רוצים: \\(|G(X)-4|<0.5\\)'},
+ {m:1,t:'\\(X_0\\in D\\) ⇐ \\(F(X_0)\\in\\Omega\\). g רציפה ב-\\(F(X_0)\\) ⇐ קיים \\(\\delta_g\\) כך ש-\\(d(Y,F(X_0))<\\delta_g\\Rightarrow|g(Y)-g(F(X_0))|<\\varepsilon\\).',s:'<span class="gg">\\(|u-2|<\\delta_g\\Rightarrow|u^2-4|<0.5\\)</span>'},
+ {m:1,t:'עם מספרים: \\(\\delta_g=0.1\\) עובד: \\(2.1^2=4.41\\), \\(1.9^2=3.61\\) — שניהם בטווח 0.5 מ-4.',s:'<span class="gg">\\(\\delta_g=0.1\\)</span>'},
+ {m:2,t:'עכשיו משתמשים ב-\\(\\delta_g\\) כ"אפסילון" של F. F רציפה ב-\\(X_0\\) ⇐ קיים \\(\\delta_f\\) כך ש-\\(d(X,X_0)<\\delta_f\\Rightarrow d(F(X),F(X_0))<\\delta_g\\).',s:'<span class="ff">\\(d(X,X_0)<\\delta_f\\Rightarrow|x+y-2|<0.1\\)</span>'},
+ {m:2,t:'עם מספרים: \\(|x+y-2|\\le|x-1|+|y-1|\\le2\\,d(X,X_0)\\). לכן \\(\\delta_f=0.05\\) עובד.',s:'<span class="ff">\\(\\delta_f=0.05\\)</span>'},
+ {m:3,t:'השרשרת: \\(d(X,X_0)<\\delta_f\\Rightarrow d(F(X),F(X_0))<\\delta_g\\Rightarrow|g(F(X))-g(F(X_0))|<\\varepsilon\\). בדיקה: \\(X=(1.03,0.98)\\), \\(d\\approx0.036\\), \\(F=2.01\\), \\(G=4.0401\\), \\(|G-4|=0.04<0.5\\) ✓',s:'<span class="ans">\\(|G(X)-G(X_0)|<\\varepsilon\\)</span> — G רציפה (מש״ל)'}]},
+sim8:{title:'כדור קשיר מסילתית — עם מספרים',steps:[
+ {t:'הקבוצה: עיגול ברדיוס 2 סביב הראשית. שתי נקודות: \\(P_1=(-1,-1)\\), \\(P_2=(1,1.5)\\). בדיקה: \\(\\|P_1\\|\\approx1.41<2\\), \\(\\|P_2\\|\\approx1.80<2\\).',s:'\\(P_1=(-1,-1),\\ P_2=(1,1.5)\\)'},
+ {t:'הווקטור מ-\\(P_1\\) ל-\\(P_2\\): \\(\\overrightarrow{P_1P_2}=r_{P_2}-r_{P_1}\\) (כמו בהרצאה 10).',s:'\\(\\overrightarrow{P_1P_2}=(2,\\,2.5)\\)'},
+ {t:'הישר דרך \\(P_1\\) בכיוון הזה (כמו הרצאה 11), אבל רק \\(0\\le t\\le1\\) — זה קטע.',s:'\\(X(t)=(-1,-1)+t(2,2.5)=(-1+2t,\\,-1+2.5t)\\)'},
+ {t:'הקצוות: \\(X(0)=P_1\\), \\(X(1)=P_2\\) ✓. ו-X רציפה (כל רכיב פולינום ב-t).',s:'\\(X(0)=(-1,-1),\\ X(1)=(1,1.5)\\)'},
+ {t:'באמצע: \\(X(0.5)=(0,0.25)\\), מרחק 0.25 מהמרכז — בפנים. באופן כללי זה נובע מאי-שוויון המשולש (ההערה למטה).',s:'<span class="ans">מסילה בתוך העיגול ⇐ קשיר מסילתית</span>'}]}
+};
+/* ---------- quiz ---------- */
+const Q={
+1:[
+ {q:'כמה זה \\(f(0,5)\\) עבור \\(f=\\frac{x^2-y^2}{x^2+y^2}\\)?',o:['\\(1\\)','\\(0\\)','\\(-1\\)','\\(-25\\)'],a:2,h:'\\(\\frac{0-25}{0+25}\\).',e:'\\(-1\\). על כל ציר y הערך −1 (במחברת כתוב בטעות 1).'},
+ {q:'מה הגבול של \\(\\frac{x^2y}{x^4+y^2}\\) לאורך \\(y=3x\\)?',o:['\\(0\\)','\\(\\frac3{10}\\)','\\(\\frac13\\)','\\(3\\)'],a:0,h:'\\(\\frac{kx}{x^2+k^2}\\) עם k=3.',e:'\\(\\frac{3x}{x^2+9}\\to0\\).'},
+ {q:'למה כבר ציר x וציר y מראים שאין גבול ל-\\(\\frac{x^2-y^2}{x^2+y^2}\\) בראשית?',o:['כי על שניהם הפונקציה לא מוגדרת','כי על שניהם הערך 0 ולא 1','כי על ציר x הערך 1 ועל ציר y הערך −1','כי שני הצירים לא עוברים בראשית'],a:2,h:'השווה \\(f(x,0)\\) ו-\\(f(0,y)\\).',e:'שני מסלולים, שני ערכים שונים ⇐ אין גבול.'}],
+2:[
+ {q:'מה הגבול של \\(\\frac{x^2y}{x^4+y^2}\\) לאורך \\((t,2t^2)\\)?',o:['\\(\\frac12\\)','\\(\\frac25\\)','\\(0\\)','\\(2\\)'],a:1,h:'\\(\\frac{a}{1+a^2}\\) עם a=2.',e:'\\(\\frac{t^2\\cdot2t^2}{t^4+4t^4}=\\frac25\\).'},
+ {q:'מה "\\(F(P(t))\\)" במשפט?',o:['פונקציה של משתנה אחד t','פונקציה של n משתנים','מספר קבוע שלא תלוי ב-t','הנגזרת של F לאורך P'],a:0,h:'מציבים את המסלול בתוך F.',e:'אחרי ההצבה נשאר רק t — וגבול של משתנה אחד כבר יודעים לחשב.'},
+ {q:'מצאנו 5 מסלולים שונים, ובכולם הגבול 0. מה אפשר להסיק?',o:['הגבול קיים ושווה 0','הפונקציה רציפה בנקודה','הגבול לא קיים בנקודה','עדיין שום דבר בוודאות'],a:3,h:'המשפט דורש כל מסלול.',e:'ראינו ש-\\(x^2y/(x^4+y^2)\\) נותנת 0 על כל הישרים, ובכל זאת אין גבול.'},
+ {q:'איזה כיוון של המשפט משמש בדרך כלל להפריך גבול?',o:['אם יש גבול, אז על כל מסלול אותו גבול — ולכן שני ערכים שונים סותרים','אם על מסלול אחד יש גבול, אז יש גבול כללי בנקודה','אם הפונקציה רציפה על כל ישר, אז היא רציפה בנקודה','אם המסלול רציף, אז גם הפונקציה רציפה'],a:0,h:'מה קורה אם שני מסלולים לא מסכימים?',e:'גבול ⇐ כל המסלולים מסכימים. לכן אי-הסכמה ⇐ אין גבול.'}],
+3:[
+ {q:'מתי \\(F(t)=(t^2,\\ e^t,\\ |t|)\\) רציפה?',o:['רק כש-\\(t>0\\)','רק כש-\\(t\\neq0\\)','לכל t','בשום t'],a:2,h:'בדוק כל רכיב.',e:'\\(t^2\\), \\(e^t\\), \\(|t|\\) רציפות בכל מקום.'},
+ {q:'F רציפה ב-D אם…',o:['היא רציפה בנקודה אחת לפחות ב-D','היא רציפה בכל נקודה של D','היא חסומה בכל התחום D','לפחות רכיב אחד שלה רציף'],a:1,h:'ההגדרה בעמוד 1.',e:'"רציפה בתחום" = רציפה בכל נקודה שלו.'},
+ {q:'אם \\(d(F(X),F(X_0))<0.1\\), מה ידוע על הרכיב הראשון?',o:['\\(|f_1(X)-f_1(X_0)|<0.05\\)','\\(|f_1(X)-f_1(X_0)|<0.01\\)','אין שום מידע עליו','\\(|f_1(X)-f_1(X_0)|<0.1\\)'],a:3,h:'רכיב אחד ≤ המרחק כולו.',e:'\\(|a_1-b_1|\\le\\sqrt{(a_1-b_1)^2+\\dots}\\).'}],
+4:[
+ {q:'איפה \\(\\frac{e^x}{x-y}\\) רציפה?',o:['בכל המישור','כש-\\(x>y\\) בלבד','כש-\\(x\\neq y\\)','כש-\\(x\\neq0\\)'],a:2,h:'מנה ⇐ המכנה שונה מ-0.',e:'אלמנטרית ⇐ רציפה בתחום \\(x\\neq y\\).'},
+ {q:'למה המכנה \\(e^x+\\cos^2z\\) אף פעם לא 0?',o:['כי \\(e^x>0\\) ו-\\(\\cos^2z\\ge0\\)','כי \\(\\cos z\\) אף פעם לא 0','כי \\(e^x\\ge1\\) לכל x','כי שני המחוברים שווים תמיד'],a:0,h:'מה הסימן של כל מחובר?',e:'חיובי + אי-שלילי = חיובי.'},
+ {q:'הנקודה \\((1,1)\\) — בתחום של \\(\\frac{\\sin x+\\ln x}{x^2-y^3}\\)?',o:['כן, כי \\(x=1>0\\)','לא, כי \\(\\ln1=0\\)','כן, כי \\(\\sin1\\neq0\\)','לא, כי \\(1^2=1^3\\)'],a:3,h:'חשב את המכנה.',e:'\\(1-1=0\\) — חילוק ב-0. (1,1) על העקומה \\(y=x^{2/3}\\).'},
+ {q:'מהי פונקציה אלמנטרית בכמה משתנים?',o:['כל פונקציה שיש לה נוסחה אחת בכל תחום ההגדרה','בנויה מאלמנטריות במשתנה אחד בעזרת פעולות והרכבה','פונקציה שהיא פולינום בכל המשתנים שלה בלבד','פונקציה רציפה וגזירה בכל המרחב ℝⁿ'],a:1,h:'ההגדרה בעמוד 2.',e:'זה מה שמבטיח רציפות בכל התחום.'}],
+5:[
+ {q:'בהוכחה, מה תפקיד \\(\\delta_g\\)?',o:['הוא ה"אפסילון" שנותנים לרציפות של F','הוא ה-δ הסופי שמחזירים בסוף ההוכחה','הוא ε חלקי 2, כמו בהוכחות הקודמות שראינו','הוא המרחק בין הנקודה \\(X\\) לנקודה \\(X_0\\)'],a:0,h:'במה משתמשים ברציפות של F?',e:'F צריכה להביא את \\(F(X)\\) למרחק \\(<\\delta_g\\) מ-\\(F(X_0)\\).'},
+ {q:'למה צריך \\(F(X)\\in\\Omega\\) לכל \\(X\\in D\\)?',o:['כדי ש-F תהיה רציפה ב-D','כדי ש-Ω תהיה קבוצה סגורה','כדי ש-\\(g(F(X))\\) יהיה מוגדר','כדי ש-δ יהיה חיובי'],a:2,h:'g מוגדרת רק על Ω.',e:'אחרת מציבים ב-g נקודה שבה היא לא מוגדרת.'},
+ {q:'בדוגמה \\(G=(x+y)^2\\) ב-(1,1) עם \\(\\delta_g=0.1\\), למה \\(\\delta_f=0.05\\) מספיק?',o:['כי \\(0.05^2<0.1\\) וזה מספיק','כי \\(|x+y-2|\\le2d(X,X_0)<0.1\\)','כי \\(0.05=\\varepsilon/10\\) תמיד בהוכחה','כי \\(g\\) מכפילה מרחקים ב-2'],a:1,h:'כמה F יכולה "להגדיל" מרחק?',e:'\\(|x-1|+|y-1|\\le2d\\), אז \\(d<0.05\\Rightarrow|F-2|<0.1\\).'},
+ {q:'מה \\(G(X)=\\sin(x^2+y^2)\\) לפי המשפט?',o:['לא רציפה בראשית','רציפה רק ליד הראשית','רציפה רק כש-\\(x^2+y^2<\\pi\\)','רציפה בכל המישור'],a:3,h:'\\(F=x^2+y^2\\) ו-\\(g=\\sin\\) — שתיהן רציפות.',e:'הרכבה של רציפות ⇐ רציפה בכל מקום.'}],
+6:[
+ {q:'על הקבוצה \\(1\\le x^2+y^2\\le9\\), איפה \\(x^2+y^2\\) מקבלת מקסימום?',o:['על המעגל \\(x^2+y^2=1\\)','בראשית (0,0)','על המעגל \\(x^2+y^2=9\\)','אין לה מקסימום שם'],a:2,h:'f = ריבוע המרחק מהראשית.',e:'המקסימום 9 על המעגל החיצוני.'},
+ {q:'למה ב-\\(1\\le x^2+y^2<9\\) אין מקסימום ל-\\(x^2+y^2\\)?',o:['כי הקבוצה לא חסומה במישור','כי f לא רציפה שם','כי המעגל החיצוני לא בקבוצה','כי f לא חסומה מלמעלה שם'],a:2,h:'מה חסר בקבוצה?',e:'הערכים מתקרבים ל-9, אבל 9 מתקבל רק על המעגל החסר.'},
+ {q:'\\(f=\\frac1{x^2+y^2}\\) על \\(1\\le x^2+y^2\\): מה נכון?',o:['חסומה, יש מקסימום, אין מינימום','לא חסומה, אין מקסימום','חסומה, יש מינימום, אין מקסימום','לא חסומה, יש מינימום'],a:0,h:'\\(0<f\\le1\\).',e:'מקסימום 1 על המעגל הפנימי; inf=0 לא מתקבל.'},
+ {q:'מה צריך כדי להפעיל את משפט ויירשטראס?',o:['f רציפה ו-Ω חסומה בלבד','f רציפה ו-Ω קומפקטית','f חסומה ו-Ω סגורה','f גזירה ו-Ω פתוחה'],a:1,h:'שלושה דברים: רציפה, סגורה, חסומה.',e:'קומפקטית = סגורה וחסומה.'}],
+7:[
+ {q:'\\(X(t)=(\\cos t,\\sin t)\\) עם \\(0\\le t\\le\\pi\\) — מה הקצוות?',o:['\\((1,0)\\) ו-\\((0,1)\\)','\\((1,0)\\) ו-\\((-1,0)\\)','\\((0,1)\\) ו-\\((0,-1)\\)','\\((1,0)\\) ו-\\((1,0)\\)'],a:1,h:'הצב t=0 ו-t=π.',e:'\\(X(0)=(1,0)\\), \\(X(\\pi)=(-1,0)\\) — חצי מעגל.'},
+ {q:'מתי מסילה \\(X:[a,b]\\to\\mathbb R^n\\) היא לולאה?',o:['כש-\\(X(a)=X(b)\\)','כשהיא חוצה את עצמה','כשהיא מעגל','כש-\\(a=b\\)'],a:0,h:'ההגדרה בעמוד 3.',e:'לולאה = הקצוות מתלכדים.'},
+ {q:'מה ההבדל בין "מסילה" (הרצאה 15) ל"מסלול" (הרצאה 14)?',o:['במסילה t חייב להיות זמן','במסילה הערכים חייבים להיות ב-ℝ²','מסילה חייבת להיות רציפה','אין שום הבדל בין שני המושגים'],a:2,h:'מה כתוב בהגדרה של מסילה?',e:'מסילה = פונקציה רציפה מקטע.'},
+ {q:'מהי "פרמטריזציה"?',o:['הנגזרת של המסילה לפי הפרמטר t','דרך לתאר עקומה בעזרת פרמטר t','מספר הנקודות שעל העקומה','השטח שהלולאה סוגרת בפנים'],a:1,h:'"הפונקציה נקראת גם…"',e:'לאותה עקומה יש הרבה פרמטריזציות.'}],
+8:[
+ {q:'מה אומר "Ω קשירה מסילתית"?',o:['כל שתי נקודות ב-Ω מחוברות במסילה בתוך Ω','כל קטע ישר בין נקודות של Ω נשאר בתוך Ω','Ω סגורה וחסומה ולכן קומפקטית','ל-Ω יש מסילה אחת שעוברת בכל הנקודות'],a:0,h:'ההגדרה בעמוד 4.',e:'שימו לב: המסילה לא חייבת להיות ישרה.'},
+ {q:'עם \\(P_1=(0,0)\\), \\(P_2=(2,4)\\), מה \\(X(0.25)\\) על הקטע?',o:['\\((0.25,1)\\)','\\((1,2)\\)','\\((0.5,4)\\)','\\((0.5,1)\\)'],a:3,h:'\\(X(t)=P_1+t(P_2-P_1)\\).',e:'\\(0.25\\cdot(2,4)=(0.5,1)\\).'},
+ {q:'הטבעת \\(1\\le x^2+y^2\\le4\\) — מה נכון?',o:['קמורה וקשירה מסילתית','לא קמורה, אבל כן קשירה','לא קמורה ולא קשירה','קמורה אבל לא קשירה'],a:1,h:'קטע דרך החור יוצא; קשת סביב החור — לא.',e:'אפשר תמיד ללכת בקשת, אז קשירה, למרות שקטעים יוצאים.'},
+ {q:'מה חסר בהוכחה במחברת שכדור קשיר מסילתית?',o:['שהקטע נשאר בתוך הכדור','ש-\\(X(0)=P_1\\)','שהמסילה רציפה ב-t','ש-\\(P_1\\neq P_2\\)'],a:0,h:'בנינו קטע. מה צריך לבדוק עליו?',e:'בעזרת אי-שוויון המשולש: \\(\\|X(t)-c\\|<\\delta\\).'}],
+9:[
+ {q:'עבור \\(\\frac{xy}{x^2+y^2}\\), מה הגבול לאורך \\((t,t)\\) ולאורך \\((t,0)\\)?',o:['½ ו-0 ⇐ אין גבול','0 ו-0 ⇐ הגבול 0','½ ו-½ ⇐ הגבול ½','1 ו-0 ⇐ אין גבול'],a:0,h:'\\(\\frac{t^2}{2t^2}\\) ו-\\(\\frac{0}{t^2}\\).',e:'שני ערכים שונים ⇐ אין גבול.'},
+ {q:'איפה \\(\\ln(x^2+y^2)\\) רציפה?',o:['בכל המישור','רק בעיגול היחידה','בכל המישור חוץ מהראשית','רק כש-\\(x,y>0\\)'],a:2,h:'ln צריך קלט חיובי.',e:'\\(x^2+y^2>0\\) ⇔ \\((x,y)\\neq(0,0)\\).'},
+ {q:'\\(f=x+y\\) על הריבוע \\([0,1]\\times[0,1]\\): מה המקסימום?',o:['1, בנקודה (1,0)','אין מקסימום','2, בנקודה (1,1)','1, בנקודה (½,½)'],a:2,h:'הריבוע הסגור קומפקטי.',e:'ויירשטראס מבטיח מקסימום; הוא 2 ב-(1,1).'},
+ {q:'איזו קבוצה <b>לא</b> קשירה מסילתית?',o:['עיגול פתוח ברדיוס 1','טבעת סגורה סביב הראשית','כל המישור ℝ²','\\([0,1]\\cup[2,3]\\) על ציר x'],a:3,h:'אפשר לעבור מ-1 ל-2?',e:'כל מסילה רציפה מ-0.5 ל-2.5 חייבת לעבור ב-1.5 — שלא בקבוצה.'}]
+};
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ typeset(box.querySelector('.head'));show();}
+const KEY='l15-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){done++;if(saved[k].f)first++;}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ if(done===total)document.getElementById('endmsg').textContent=`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`;else document.getElementById('endmsg').textContent='';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=(i,first)=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);if(s.ok)upd();else{let d=0;}};
+  div.append(el);});
+ typeset(div);}
+function upd2(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ document.getElementById('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+upd=upd2;
+document.getElementById('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+/* ---------- init ---------- */
+function redrawAll(){draw2();draw4();draw6();draw7();draw8();}
+t2f.onchange=draw2;t2p.onchange=()=>{t2k.value=1;draw2();};t2k.oninput=draw2;t6s.onchange=draw6;t6f.onchange=draw6;t7p.onchange=draw7;t7t.oninput=draw7;t8s.onchange=()=>{t8P=[];draw8();};t8t.oninput=draw8;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();['sim2','sim5','sim8'].forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>
+
+</body></html>

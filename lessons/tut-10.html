@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — תרגול 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+
+:root{--c-px:#c53030;--c-py:#2f855a;--c-h:#b7791f;--c-up:#6b7f1a;--c-dv:#1386a6;--c-ou:#7a3fd1;--c-in:#0f766e;--c-tg:#6b7f1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-px:#fc8181;--c-py:#68d391;--c-h:#f6c453;--c-up:#b5c94a;--c-dv:#5fc3e4;--c-ou:#c4a0ff;--c-in:#5eead4;--c-tg:#b5c94a}}
+:root[data-theme="dark"]{--c-px:#fc8181;--c-py:#68d391;--c-h:#f6c453;--c-up:#b5c94a;--c-dv:#5fc3e4;--c-ou:#c4a0ff;--c-in:#5eead4;--c-tg:#b5c94a}
+.px{color:var(--c-px);font-weight:700}.py{color:var(--c-py);font-weight:700}.hh{color:var(--c-h);font-weight:700}.up{color:var(--c-up);font-weight:700}
+.vv{color:var(--c-par);font-weight:700}.dv{color:var(--c-dv);font-weight:700}.gd{color:var(--c-lim);font-weight:700}.ou{color:var(--c-ou);font-weight:700}.in{color:var(--c-in);font-weight:700}.tg{color:var(--c-tg);font-weight:700}
+svg.pl{direction:ltr}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<div class="credit">קרדיט לסיכומים של יעד לוזון מהדרייב 😊 ולעידו דוד צייג!</div>
+<h1>חדו״א 2 — תרגול 10</h1>
+<div class="pages">לוזון · מחברת "תרגול 10 ליעד", 6 עמודים · דיפרנציאביליות לפי ההגדרה, נגזרת כיוונית, כלל השרשרת, גרדיאנט</div>
+
+<div class="legend">
+ <span class="px">∂f/∂x</span><span class="py">∂f/∂y</span><span class="hh">הצעד h</span><span class="up">חסם</span><span class="vv">כיוון v</span><span class="dv">נגזרת כיוונית</span><span class="gd">גרדיאנט ∇f</span><span class="ou">פונקציה חיצונית f</span><span class="in">פונקציות פנימיות x(t), y(t)</span><span class="tt">t</span><span class="lv">קו רמה</span><span class="tg">משיק</span><span class="ok">מתקיים</span><span class="bad">נכשל / שארית</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · דיפרנציאביליות לפי ההגדרה</a></li>
+ <li><a href="#s2">2 · נגזרת כיוונית</a></li>
+ <li><a href="#s3">3 · תרגיל: x·sin y</a></li>
+ <li><a href="#s4">4 · תרגיל: √(x²+y²+z²)</a></li>
+ <li><a href="#s5">5 · כלל השרשרת (משתנה אחד)</a></li>
+ <li><a href="#s6">6 · כלל השרשרת הכללי + הוכחה</a></li>
+ <li><a href="#s7">7 · הגרדיאנט</a></li>
+ <li><a href="#s8">8 · גרדיאנט ניצב לקו רמה</a></li>
+ <li><a href="#s9">9 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 9</span>
+<h2>דיפרנציאביליות לפי ההגדרה</h2>
+<div class="pages">עמוד 1</div>
+<p><b>התרגיל:</b> נתונה \(f(x,y)\) שמוגדרת בכל המישור, ומקיימת \(0\le f(x,y)\le x^2+y^2\). הוכיחו ש-f דיפרנציאבילית ב-\((0,0)\).</p>
+<p>שימו לב: אנחנו <b>לא יודעים</b> מה הנוסחה של f. יודעים רק שהיא "כלואה" בין 0 לבין \(x^2+y^2\). זה מספיק!</p>
+
+<div class="box mine"><b>מה זה "דיפרנציאבילית בנקודה"? (דוגמה עם מספרים — שלי)</b>
+<ol>
+<li><b>שלב 1 – מה יש.</b> הפונקציה \(f=x^2+y^2\) (היא מקיימת את התנאי). הנקודה \((0,0)\), \(f(0,0)=0\).</li>
+<li><b>שלב 2 – זזים קצת.</b> צעד <span class="hh">\((h,k)=(0.03,0.04)\)</span>. אורך הצעד: \(\sqrt{0.03^2+0.04^2}=0.05\).
+<div class="st">f(0.03, 0.04) = 0.0009 + 0.0016 = 0.0025</div></li>
+<li><b>שלב 3 – הניחוש הלינארי.</b> הנגזרות החלקיות בראשית הן 0, אז הניחוש הלינארי הוא \(0+0\cdot h+0\cdot k=0\).</li>
+<li><b>שלב 4 – השארית.</b> מה שהניחוש פספס: \(0.0025-0=0.0025\). <span class="bad">השארית</span> חלקי אורך הצעד:
+<div class="st">0.0025 / 0.05 = 0.05</div></li>
+<li><b>שלב 5 – מקטינים את הצעד.</b> עם צעד באורך 0.005 יוצא 0.005. היחס הולך ל-0 ⇐ השארית קטנה <b>מהר יותר</b> מהצעד ⇐ דיפרנציאבילית.</li>
+</ol></div>
+
+<div class="box rule"><b>התזכורת (המסגרת הירוקה במחברת)</b>f דיפרנציאבילית ב-\((0,0)\) אם
+\[\lim_{(h,k)\to(0,0)}\frac{f(h,k)-f(0,0)-\color{#c53030}{\frac{\partial f}{\partial x}(0,0)}\,h-\color{#2f855a}{\frac{\partial f}{\partial y}(0,0)}\,k}{\sqrt{h^2+k^2}}=0\]
+כלומר: קודם צריך לדעת 3 מספרים: את הערך \(f(0,0)\), את הנגזרת <span class="px">\(f_x(0,0)\)</span> ואת הנגזרת <span class="py">\(f_y(0,0)\)</span>. רק אחר כך בודקים את הגבול.</div>
+
+<div class="sim" id="sim1"></div>
+<ul class="map" id="map1"><li>מוצאים \(f(0,0)\)</li><li>נגזרות חלקיות לפי ההגדרה</li><li>מציבים בהגדרה וחוסמים</li><li>מסקנה</li></ul>
+
+<div class="box note"><b>מילים ומושגים</b><ul>
+<li><b>"כלואה" / סנדוויץ׳</b>: אם \(0\le g\le u\) ו-\(u\to0\), אז גם \(g\to0\).</li>
+<li><b>\(\sqrt{h^2+k^2}\)</b> = אורך הצעד \(\|(h,k)\|\). ההגדרה משווה את השארית לאורך הזה.</li>
+<li><b>"מטעמי סימטריה"</b> במחברת: החישוב של \(f_y\) זהה ל-\(f_x\) (מחליפים תפקידים של x ו-y, והחסם \(x^2+y^2\) לא משתנה).</li></ul></div>
+
+<div class="box warn"><b>הערה שלי — תיקון קטן במחברת</b>במחברת כתוב \(\left|\frac{f(h,0)}{h}\right|\le\frac{h^2}{h}=h\). כש-h שלילי זה לא נכון (מספר חיובי לא יכול להיות ≤ מספר שלילי). הנכון: \(\le\frac{h^2}{|h|}=|h|\to0\). המסקנה לא משתנה.</div>
+
+<div class="tool"><h4>המחשה: השארית חלקי אורך הצעד, על מעגל ברדיוס r</h4>
+<div class="ctrl"><label>פונקציה: <select id="t1f"><option value="2">x²y²/(x²+y²)</option><option value="1">x²</option><option value="0">x²+y²</option><option value="3">(x²+y²)·sin²(1/(x²+y²))</option></select></label>
+<label>r = <input type="range" id="t1r" min="-3" max="0" step="0.05" value="-0.5"><b id="t1rv" class="hh"></b></label></div>
+<svg class="pl" id="t1svg" viewBox="0 0 360 200" width="360" height="200"></svg>
+<div class="out" id="t1out"></div>
+<p style="font-size:14px;color:var(--muted)">הקו הירוק-זית = החסם r. העקומה = \(f/\sqrt{h^2+k^2}\) לפי הזווית על המעגל. כל הפונקציות כאן מקיימות \(0\le f\le x^2+y^2\), ולכן העקומה תמיד מתחת לחסם — ויורדת ל-0 כש-r קטן.</p></div>
+
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 9</span>
+<h2>נגזרת כיוונית</h2>
+<div class="pages">עמוד 2, למעלה</div>
+<div class="box rule"><b>ההגדרה (מהמחברת)</b>יהיו \(x_0,\vec u\in\mathbb{R}^n\), ו-\(f:\mathbb{R}^n\to\mathbb{R}\). <span class="dv">הנגזרת הכיוונית</span> של f בנקודה \(x_0\) <span class="vv">בכיוון \(\vec u\)</span>:
+\[f'_{\vec u}(x_0)=\frac{\partial f}{\partial\vec u}(x_0)=\lim_{h\to0}\frac{f(x_0+h\vec u)-f(x_0)}{h}\]
+אם הגבול קיים. <b>\(\vec u\) חייב להיות וקטור יחידה</b> (אורך 1, "מנורמל").</div>
+
+<div class="box mine"><b>מה זו נגזרת כיוונית? (דוגמה עם מספרים — שלי)</b>
+<ol>
+<li><b>שלב 1 – מה יש.</b> \(f=x^2+y^2\), הנקודה \(x_0=(1,2)\), \(f(1,2)=5\).</li>
+<li><b>שלב 2 – בוחרים כיוון.</b> <span class="vv">\(\vec u=(0.6,\,0.8)\)</span>. בדיקה: \(0.36+0.64=1\) ⇐ וקטור יחידה ✓.</li>
+<li><b>שלב 3 – הולכים צעד h בכיוון.</b> \(h=0.01\): \(x_0+h\vec u=(1.006,\,2.008)\).
+<div class="st">f(1.006, 2.008) = 1.012036 + 4.032064 = 5.0441</div></li>
+<li><b>שלב 4 – שיפוע.</b> \(\frac{5.0441-5}{0.01}=4.41\). עם h קטן יותר מתקרבים ל-<b>4.4</b>.</li>
+<li><b>שלב 5 – המשמעות.</b> אם הולכים מ-(1,2) בכיוון (0.6,0.8), הגובה עולה בקצב 4.4 ליחידת מרחק.</li>
+</ol></div>
+
+<div class="box note"><b>למה וקטור יחידה?</b>אם היינו לוקחים \(2\vec u\), כל צעד h היה באורך כפול, והשיפוע היה יוצא כפול. כדי שהמספר ימדוד "קצב לכל יחידת מרחק" — האורך חייב להיות 1. לכן אם נותנים לכם כיוון כמו \((1,1)\), קודם מנרמלים: \(\frac{(1,1)}{\sqrt2}\).</div>
+
+<div class="box rule"><b>הקשר לנגזרת חלקית (ההערה הירוקה)</b>אם \(\vec u=e_i\) (וקטור ציר, למשל \(e_1=(1,0)\)), אז <span class="dv">הנגזרת הכיוונית</span> היא בדיוק הנגזרת החלקית \(\frac{\partial f}{\partial x_i}\). <br>כלומר: נגזרת חלקית = נגזרת כיוונית בכיוון ציר. נגזרת כיוונית = "הכללה" לכל כיוון.</div>
+
+<div class="tool"><h4>המחשה: מנת ההפרשים בכל כיוון (על הפונקציה של סעיף 3)</h4>
+<p style="margin:0">\(f=x\sin y\), הנקודה \((1,2\pi)\). בוחרים זווית θ לכיוון <span class="vv">\(\vec u=(\cos\theta,\sin\theta)\)</span> וגודל צעד h.</p>
+<div class="ctrl"><label>θ = <input type="range" id="t2t" min="0" max="360" step="5" value="45"><b id="t2tv" class="vv"></b></label>
+<label>h = <input type="range" id="t2h" min="-3" max="0" step="0.1" value="-1"><b id="t2hv" class="hh"></b></label></div>
+<svg class="pl" id="t2svg" viewBox="-110 -110 220 220" width="220" height="220"></svg>
+<div class="out" id="t2out"></div></div>
+
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 9</span>
+<h2>תרגיל: \(f=x\sin y\)</h2>
+<div class="pages">עמוד 2</div>
+<p><b>התרגיל:</b> \(f:\mathbb{R}^2\to\mathbb{R}\), \(f(x,y)=x\sin y\). חשבו את הנגזרת של f בנקודה \(x_0=(1,2\pi)\) <span class="vv">בכיוון \(\vec u=\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)\)</span>.</p>
+<p>\(\vec u\) כבר מנורמל: \(\frac12+\frac12=1\) ✓ (כתוב במחברת "מנורמל כבר").</p>
+<div class="sim" id="sim2"></div>
+<ul class="map" id="map2"><li>מציבים בהגדרה</li><li>מפשטים (\(\sin 2\pi=0\))</li><li>מפרקים לשני גבולות</li><li>בדיקה בגרדיאנט</li></ul>
+
+<div class="box note"><b>מילים ומושגים</b><ul>
+<li><b>\(\sin(2\pi+a)=\sin a\)</b>: סינוס מחזורי עם מחזור \(2\pi\).</li>
+<li><b>"גבול מוכר"</b>: \(\frac{\sin u}{u}\to1\) כש-\(u\to0\). כאן \(u=\frac{h}{\sqrt2}\), ולכן כופלים ומחלקים ב-\(\sqrt2\).</li></ul></div>
+<div class="box warn"><b>הערה שלי — כתיב</b>במחברת בשורה הראשונה כתוב \(f\big((1+2\pi)+h\cdot\ldots\big)\). הכוונה \(f\big((1,2\pi)+h\cdot(\frac1{\sqrt2},\frac1{\sqrt2})\big)\) — פסיק, לא פלוס. בשורה הבאה זה כבר נכון: \(f(1+\frac{h}{\sqrt2},\,2\pi+\frac{h}{\sqrt2})\).</div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 9</span>
+<h2>תרגיל: \(f=\sqrt{x^2+y^2+z^2}\)</h2>
+<div class="pages">עמודים 2 עד 3</div>
+<p><b>התרגיל:</b> חשבו את \(\frac{\partial f}{\partial\vec v}(\vec0)\) כאשר \(f(x,y,z)=\sqrt{x^2+y^2+z^2}\) ו-<span class="vv">\(\hat v=\left(\frac1{\sqrt3},-\frac1{\sqrt3},\frac1{\sqrt3}\right)\)</span>.</p>
+<div class="box mine"><b>מה הפונקציה הזאת? (שלי)</b>\(f(x,y,z)\) = <b>המרחק של הנקודה מהראשית</b>. למשל \(f(1,2,2)=\sqrt{1+4+4}=3\). בראשית \(f(\vec0)=0\). <br>אם הולכים מהראשית בכיוון יחידה, אחרי צעד באורך \(|h|\) המרחק הוא בדיוק \(|h|\) — לא משנה איזה כיוון.</div>
+<div class="sim" id="sim3"></div>
+<div class="box rule"><b>הכלל לזכור</b>כשהגבול מימין שונה מהגבול משמאל (כאן 1 ו-\(-1\)) — <b class="bad">הנגזרת הכיוונית לא קיימת</b>. זה כמו \(|x|\) ב-0 בחדו״א 1: "חוד".</div>
+<div class="tool"><h4>המחשה: \(g(h)=f(h\hat v)=|h|\) ומנת ההפרשים</h4>
+<div class="ctrl"><label>h = <input type="range" id="t3h" min="-1" max="1" step="0.02" value="0.5"><b id="t3hv" class="hh"></b></label></div>
+<svg class="pl" id="t3svg" viewBox="-130 -110 260 140" width="320" height="172"></svg>
+<div class="out" id="t3out"></div></div>
+<div class="box warn"><b>הערה שלי</b><ul>
+<li>במחברת, בשורה השנייה, נשמט ה-\(-f(\vec0)\). זה בסדר, כי \(f(\vec0)=0\).</li>
+<li>שימו לב: זה נכון ל<b>כל</b> כיוון \(\hat v\) (כי \(f(h\hat v)=|h|\cdot\|\hat v\|=|h|\)). אז ל-\(\sqrt{x^2+y^2+z^2}\) אין נגזרת כיוונית בראשית באף כיוון — "חוד" של חרוט.</li>
+<li>יש ספרים שמגדירים נגזרת כיוונית רק עם \(h\to0^+\). שם היה יוצא 1. בקורס שלנו (כמו במחברת) הגבול דו-צדדי ⇐ לא קיימת.</li></ul></div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 9</span>
+<h2>כלל השרשרת — נגזרת מורכבת</h2>
+<div class="pages">עמודים 3 עד 4</div>
+<p><b>השאלה:</b> <span class="ou">\(f(x,y,z)=x^2+y^2-\ln z\)</span>, כאשר <span class="in">\(x(t)=3t\)</span> ו-<span class="in">\(y(t)=t-1\)</span> ו-<span class="in">\(z(t)=e^t\)</span>. חשבו \(\frac{df}{dt}\).</p>
+<div class="box mine"><b>מה זו "נגזרת מורכבת" כאן? (דוגמה עם מספרים — שלי)</b>
+<ol>
+<li><b>שלב 1 – מה יש.</b> <span class="tt">t</span> = זמן. בכל רגע יש נקודה \((x,y,z)\) שזזה, ו-f נותנת לה "גובה".</li>
+<li><b>שלב 2 – רגע אחד.</b> <span class="tt">\(t=1\)</span>: הנקודה \((3,\,0,\,e)\). הגובה \(9+0-\ln e=8\).</li>
+<li><b>שלב 3 – רגע קצת אחרי.</b> <span class="tt">\(t=1.01\)</span>: הנקודה \((3.03,\,0.01,\,e^{1.01})\). הגובה \(9.1809+0.0001-1.01=8.171\).</li>
+<li><b>שלב 4 – הקצב.</b> \(\frac{8.171-8}{0.01}\approx17.1\). הנוסחה שנקבל: \(20t-3\) ⇐ ב-\(t=1\): <b>17</b> ✓.</li>
+</ol>
+<div class="st">t = 1     ->  (3, 0, e)           -> f = 8
+t = 1.01  ->  (3.03, 0.01, e^1.01) -> f = 8.171</div></div>
+
+<div class="box rule"><b>כלל השרשרת (דרך 2 במחברת)</b>
+\[\frac{df}{dt}=\color{#c53030}{\frac{\partial f}{\partial x}}\cdot\frac{dx}{dt}+\color{#2f855a}{\frac{\partial f}{\partial y}}\cdot\frac{dy}{dt}+\color{#2563eb}{\frac{\partial f}{\partial z}}\cdot\frac{dz}{dt}\]
+כל משתנה תורם: "כמה f רגישה אליו" כפול "כמה מהר הוא זז".</div>
+<div class="sim" id="sim4"></div>
+<ul class="map" id="map4"><li>דרך 1: הצבה</li><li>דרך 2: כלל השרשרת</li><li>השוואה</li></ul>
+
+<div class="box warn"><b>הערות שלי — סימון</b><ul>
+<li>במחברת כתוב \(\frac{\partial f}{\partial t}\). כאן f תלויה <b>רק</b> ב-t, אז הנכון \(\frac{df}{dt}\) (נגזרת רגילה). גם "f(t)" עדיף לקרוא \(F(t)=f(x(t),y(t),z(t))\) — זו פונקציה אחרת מ-f.</li>
+<li>בנוסחה למעלה במחברת, האיבר השלישי כתוב \(\frac{\partial f}{\partial t}\cdot\frac{\partial z}{\partial t}\). צריך \(\frac{\partial f}{\partial z}\cdot\frac{dz}{dt}\).</li>
+<li>המחברת עוצרת ב-\(18t+2(t-1)-1\). מפשטים: <span class="ans">\(20t-3\)</span>.</li></ul></div>
+<div class="box note"><b>למה דרך 2 שווה ללמוד, אם דרך 1 קלה?</b>לפעמים אי אפשר להציב — למשל כשהפונקציה הפנימית לא ידועה (כמו בסעיף הבא, שם f כללית) או כשההצבה יוצרת ביטוי ענק. כלל השרשרת עובד תמיד (כש-f דיפרנציאבילית).</div>
+
+<div class="tool"><h4>המחשה: הנגזרת בכל רגע t — נוסחה מול חישוב מספרי</h4>
+<div class="ctrl"><label>t = <input type="range" id="t4t" min="-2" max="3" step="0.05" value="1"><b id="t4tv" class="tt"></b></label></div>
+<div class="out" id="t4out"></div></div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 9</span>
+<h2>כלל השרשרת הכללי + תרגיל הוכחה</h2>
+<div class="pages">עמודים 4 עד 5</div>
+<div class="box rule"><b>ההגדרה (כלל השרשרת)</b>תהי <span class="ou">\(f:\mathbb{R}^3\to\mathbb{R}\)</span> דיפרנציאבילית ב-\(\big(x(s_0,t_0),y(s_0,t_0),z(s_0,t_0)\big)\), ו-<span class="in">\(x,y,z:\mathbb{R}^2\to\mathbb{R}\)</span> דיפרנציאביליות ב-\((s_0,t_0)\). אז:
+\[\frac{\partial f}{\partial s}=\frac{\partial f}{\partial x}\frac{\partial x}{\partial s}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial s}+\frac{\partial f}{\partial z}\frac{\partial z}{\partial s},\qquad \frac{\partial f}{\partial t}=\frac{\partial f}{\partial x}\frac{\partial x}{\partial t}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial t}+\frac{\partial f}{\partial z}\frac{\partial z}{\partial t}\]
+(הכל ב-\((s_0,t_0)\)). ההערה הירוקה: אפשר להכליל לכל מספר סופי של משתנים.</div>
+<div class="box mine"><b>איך זוכרים? (שלי)</b>לכל משתנה פנימי יש "מסלול" אחד: מ-f, דרך המשתנה הפנימי, אל s. על כל מסלול כופלים את הנגזרות, ואז מחברים את כל המסלולים.<br>דוגמה קטנה: הפונקציה \(f=xy\), עם \(x=s+t\) ועם \(y=st\). בנקודה \((s,t)=(1,2)\) מקבלים \(x=3\) ו-\(y=2\).
+<div class="st">df/ds = f_x * x_s + f_y * y_s = y*1 + x*t = 2 + 3*2 = 8</div>
+בדיקה ישירה: \(f=(s+t)st=s^2t+st^2\) ⇐ \(f_s=2st+t^2=4+4=8\) ✓</div>
+
+<h3>התרגיל</h3>
+<p>הוכיחו שאם <span class="ou">\(f:\mathbb{R}\to\mathbb{R}\)</span> גזירה, אז \(z(x,y)=e^y\cdot f\!\left(y\,e^{\frac{x^2}{2y^2}}\right)\) מקיימת את השוויון
+\[(x^2-y^2)\frac{\partial z}{\partial x}+xy\frac{\partial z}{\partial y}=xyz\]</p>
+<div class="box note"><b>מילים ומושגים</b><ul>
+<li>f כאן היא <b>כל</b> פונקציה גזירה של משתנה אחד, למשל sin או \(e^u\) או \(u^2\). לא יודעים מה היא — לכן אי אפשר להציב, וחייבים כלל שרשרת.</li>
+<li>המחברת נותנת שם לפנים: <span class="in">\(t(x,y)=y\,e^{\frac{x^2}{2y^2}}\)</span>. אז \(z=e^y f(t)\).</li>
+<li>במחברת \(\frac{\partial f}{\partial t}\) = בעצם \(f'(t)\) (f של משתנה אחד).</li>
+<li>הפונקציה מוגדרת רק כש-\(y\neq0\) (יש \(y^2\) במכנה בחזקה). המחברת לא אומרת את זה.</li></ul></div>
+<div class="sim" id="sim5"></div>
+<ul class="map" id="map5"><li>\(z_x\)</li><li>\(z_y\) (כלל המכפלה)</li><li>כופלים ומחברים</li><li>מסקנה</li></ul>
+<div class="box warn"><b>הערה שלי — מה שהמחברת דילגה</b>במחברת יש "⋮" בין שתי השורות לבין התשובה. בסימולציה למעלה (שלבים 7 עד 9) השלמתי את החיבור: שני האיברים עם \(f'(t)\) מתבטלים כי \(x(x^2-y^2)+x(y^2-x^2)=0\).</div>
+<div class="tool"><h4>המחשה: בדיקה מספרית של השוויון (לכל f ולכל נקודה)</h4>
+<div class="ctrl"><label>f(u) = <select id="t5f"><option value="0">sin u</option><option value="1">e^u</option><option value="2">u²</option><option value="3">ln(1+u²)</option></select></label>
+<label>x = <input type="range" id="t5x" min="-2" max="2" step="0.1" value="1"><b id="t5xv"></b></label>
+<label>y = <input type="range" id="t5y" min="0.5" max="2" step="0.1" value="1"><b id="t5yv"></b></label></div>
+<div class="out" id="t5out"></div></div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 9</span>
+<h2>הגרדיאנט</h2>
+<div class="pages">עמוד 5</div>
+<div class="box rule"><b>ההגדרה</b>עבור \(f(x_1,\dots,x_n)\) מגדירים את <span class="gd">הגרדיאנט</span> = וקטור הנגזרות החלקיות:
+\[\vec\nabla f(P)=\left(\frac{\partial f}{\partial x_1}(P),\ \dots,\ \frac{\partial f}{\partial x_n}(P)\right)\]</div>
+<div class="box mine"><b>מה זה גרדיאנט? (דוגמה עם מספרים — שלי, כמו הציור במחברת)</b>
+<ol>
+<li><b>שלב 1.</b> \(f=x^2+y^2\) (הפרבולואיד בציור). הנקודה \(P=(1,1)\), \(f(1,1)=2\).</li>
+<li><b>שלב 2.</b> <span class="px">\(f_x=2x=2\)</span>, <span class="py">\(f_y=2y=2\)</span> ⇐ <span class="gd">\(\nabla f(1,1)=(2,2)\)</span>.</li>
+<li><b>שלב 3 – כיוון ציר x.</b> \(\vec v=(1,0)\): \(\nabla f\cdot\vec v=2\).</li>
+<li><b>שלב 4 – כיוון הגרדיאנט.</b> \(\vec v=\frac{(2,2)}{\|(2,2)\|}=\frac{(1,1)}{\sqrt2}\): \(\nabla f\cdot\vec v=\frac{2+2}{\sqrt2}=2\sqrt2\approx2.83\). גדול יותר!</li>
+<li><b>שלב 5 – לאורך קו הרמה.</b> \(\vec v=\frac{(1,-1)}{\sqrt2}\): \(\frac{2-2}{\sqrt2}=0\). על <span class="lv">קו הרמה \(x^2+y^2=2\)</span> הגובה לא משתנה.</li>
+</ol></div>
+<div class="box rule"><b>שלוש העובדות מהמחברת</b><ol>
+<li>"באמצעות הגרדיאנט ניתן לחשב את הנגזרת הכיוונית": <span class="dv">\(\frac{\partial f}{\partial\hat v}=\vec\nabla f\cdot\hat v\)</span>.</li>
+<li>הגודל הזה <b>מקסימלי</b> כאשר \(\hat v\) מצביע בכיוון \(\vec\nabla f\). (ההערה הירוקה: כיוון הגרדיאנט = הכיוון שבו הפונקציה עולה הכי מהר. מכפלה סקלרית מקסימלית כשהזווית 0.)</li>
+<li>עבור \(f(x,y)\), וקטור הגרדיאנט נמצא <b>במישור xy</b> (התחום), והוא <b>מאונך לקו הרמה</b> שעובר בנקודה.</li></ol></div>
+<div class="box mine"><b>למה דווקא בכיוון הגרדיאנט? (שלי)</b>\(\nabla f\cdot\hat v=\|\nabla f\|\cdot\|\hat v\|\cdot\cos\theta=\|\nabla f\|\cos\theta\) (θ = הזווית ביניהם). \(\cos\theta\) הכי גדול (1) כש-θ=0. אז המקסימום הוא \(\|\nabla f\|\), והמינימום \(-\|\nabla f\|\) בכיוון ההפוך.</div>
+<div class="sim" id="sim7"></div>
+<div class="box warn"><b>הערה שלי — תנאי חשוב שחסר</b>הנוסחה \(\frac{\partial f}{\partial\hat v}=\nabla f\cdot\hat v\) נכונה כש-f <b>דיפרנציאבילית</b> בנקודה (כמו בהרצאה 19). בלי זה היא יכולה ליפול. דוגמה שלי: \(f=\frac{x^2y}{x^2+y^2}\) (ו-0 בראשית). שם \(\nabla f(0,0)=(0,0)\), אבל בכיוון \(\frac{(1,1)}{\sqrt2}\): \(f\big(\tfrac{h}{\sqrt2},\tfrac{h}{\sqrt2}\big)=\frac{h}{2\sqrt2}\) ⇐ הנגזרת הכיוונית \(\frac1{2\sqrt2}\neq0\).</div>
+<div class="tool"><h4>המחשה: קווי רמה של \(x^2+y^2\), גרדיאנט וכיוון</h4>
+<div class="ctrl"><label>θ (כיוון) = <input type="range" id="t7t" min="0" max="360" step="5" value="0"><b id="t7tv" class="vv"></b></label></div>
+<svg class="pl" id="t7svg" viewBox="-130 -130 260 260" width="260" height="260"></svg>
+<div class="out" id="t7out"></div></div>
+<div class="quiz" data-sec="7"></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s8">
+<span class="secno">8 / 9</span>
+<h2>דוגמה: הגרדיאנט ניצב לקו הרמה</h2>
+<div class="pages">עמוד 6</div>
+<p><b>הדוגמה:</b> חשבו את הגרדיאנט של \(f(x,y)=\frac13(x^2+y^2)\), והראו כי הגרדיאנט ב-\((x_0,y_0)=(1,2)\) מאונך לקו הרמה.</p>
+<div class="box note"><b>מילים ומושגים</b><ul>
+<li><span class="lv">קו הרמה</span> שעובר בנקודה = כל הנקודות עם <b>אותו גובה</b> כמו הנקודה.</li>
+<li>"מאונך לקו" = מאונך ל<span class="tg">ישר המשיק</span> לקו בנקודה. בודקים עם מכפלה סקלרית = 0.</li>
+<li><b>"הצגה פרמטרית"</b> של ישר: נקודה + t·<b>וקטור כיוון</b>. מהשיפוע \(-\frac12\) מקבלים כיוון \((1,-\frac12)\): זזים 1 ימינה, חצי למטה.</li></ul></div>
+<div class="sim" id="sim6"></div>
+<ul class="map" id="map6"><li>הגרדיאנט</li><li>קו הרמה</li><li>המשיק</li><li>מכפלה סקלרית = 0</li></ul>
+<div class="box mine"><b>דרך קצרה יותר (שלי)</b>וקטור משיק למעגל \(x^2+y^2=5\) בנקודה \((1,2)\): מסובבים את \((1,2)\) ב-90° ⇐ \((2,-1)\). זה בדיוק פי 2 מ-\((1,-\frac12)\) — אותו כיוון. ואפשר גם בלי שורש: גוזרים \(x^2+y^2=5\) במובלע ⇐ \(2x+2yy'=0\) ⇐ \(y'=-\frac{x}{y}=-\frac12\).</div>
+<div class="box warn"><b>הערה שלי</b>במחברת בוחרים \(y=+\sqrt{5-x^2}\) בלי הסבר. הסיבה: בנקודה \(y=2>0\), אז אנחנו על החצי העליון של המעגל.</div>
+<div class="tool"><h4>המחשה: נקודה על קו רמה — גרדיאנט ומשיק</h4>
+<div class="ctrl"><label>c (גובה) = <input type="range" id="t8c" min="0.5" max="4" step="0.1" value="1.7"><b id="t8cv" class="lv"></b></label>
+<label>זווית הנקודה = <input type="range" id="t8a" min="0" max="360" step="1" value="63"><b id="t8av"></b></label></div>
+<svg class="pl" id="t8svg" viewBox="-130 -130 260 260" width="260" height="260"></svg>
+<div class="out" id="t8out"></div>
+<p style="font-size:14px;color:var(--muted)">c=5/3≈1.7 וזווית 63° ≈ הנקודה (1,2) של הדוגמה.</p></div>
+<div class="quiz" data-sec="8"></div>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="s9">
+<span class="secno">9 / 9</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>שאלה</th><th>מה עושים</th><th>דוגמה מהתרגול</th></tr>
+<tr><td>להוכיח דיפרנציאביליות בנקודה</td><td>\(f(P)\), נגזרות חלקיות לפי ההגדרה, מציבים בהגדרה וחוסמים</td><td>\(0\le f\le x^2+y^2\) ⇐ שארית/אורך \(\le\sqrt{h^2+k^2}\to0\)</td></tr>
+<tr><td>נגזרת כיוונית לפי ההגדרה</td><td>\(\lim\frac{f(x_0+h\hat u)-f(x_0)}{h}\), \(\hat u\) יחידה</td><td>\(x\sin y\) ב-\((1,2\pi)\) ⇐ \(\frac1{\sqrt2}\)</td></tr>
+<tr><td>גבול מימין ≠ משמאל</td><td>הנגזרת הכיוונית לא קיימת</td><td>\(\sqrt{x^2+y^2+z^2}\) בראשית: \(\frac{|h|}{h}\)</td></tr>
+<tr><td>נגזרת של \(f(x(t),y(t),z(t))\)</td><td>הצבה, או כלל השרשרת</td><td>\(20t-3\)</td></tr>
+<tr><td>להוכיח זהות עם f כללית</td><td>כלל שרשרת + כלל מכפלה, ואז מציבים</td><td>\(z=e^yf\big(ye^{x^2/2y^2}\big)\)</td></tr>
+<tr><td>נגזרת כיוונית מהירה</td><td>\(\nabla f\cdot\hat v\) (כש-f דיפרנציאבילית)</td><td>מקסימום \(\|\nabla f\|\) בכיוון \(\nabla f\)</td></tr>
+<tr><td>גרדיאנט וקו רמה</td><td>משיק לקו הרמה · \(\nabla f\) = 0</td><td>\(\frac23(1,2)\cdot(1,-\frac12)=0\)</td></tr>
+</table></div>
+<div class="quiz" data-sec="9"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+(function(){let t=null;try{t=localStorage.getItem('hedva2-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('hedva2-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+
+const $=id=>document.getElementById(id);
+const hex=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.substr(i,2),16));};
+const fmt=v=>{if(!isFinite(v))return v>0?'∞':'−∞';const a=Math.abs(v);if(a!==0&&(a<1e-3||a>=1e5))return v.toExponential(2).replace('-','−');return f3(v).replace('-','−');};
+/* ---------- tools ---------- */
+const R=String.raw;
+const F1=[(x,y)=>x*x+y*y,(x,y)=>x*x,(x,y)=>{const s=x*x+y*y;return s?x*x*y*y/s:0},(x,y)=>{const s=x*x+y*y;return s?s*Math.sin(1/s)**2:0}];
+function draw1(){const k=+$('t1f').value,r=Math.pow(10,+$('t1r').value);$('t1rv').textContent=fmt(r);
+ const svg=$('t1svg');svg.innerHTML='';const W=360,H=200,L=30,B=180,T=15;const ink=css('--ink'),mu=css('--muted');
+ S('line',{x1:L,y1:B,x2:W-10,y2:B,stroke:mu},svg);S('line',{x1:L,y1:B,x2:L,y2:T-5,stroke:mu},svg);
+ const N=240;let mx=0;const vals=[];for(let i=0;i<=N;i++){const th=2*Math.PI*i/N;const v=F1[k](r*Math.cos(th),r*Math.sin(th))/r;vals.push(v);mx=Math.max(mx,v);}
+ const sc=(B-T)/(r*1.15);const X=i=>L+(W-10-L)*i/N;const Y=v=>B-v*sc;
+ S('line',{x1:L,y1:Y(r),x2:W-10,y2:Y(r),stroke:css('--c-up'),'stroke-width':2,'stroke-dasharray':'6 4'},svg);
+ S('path',{d:vals.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),fill:'none',stroke:css('--c-bad'),'stroke-width':2},svg);
+ const t=S('text',{x:W-90,y:Y(r)-5,fill:css('--c-up'),'font-size':12},svg);t.textContent='r = '+fmt(r);
+ const t2=S('text',{x:W-60,y:B+14,fill:mu,'font-size':11},svg);t2.textContent='θ: 0 → 2π';
+ $('t1out').innerHTML=`הערך הגדול ביותר של השארית חלקי האורך על המעגל: <b class="bad">${LT(fmt(mx))}</b><br>החסם: <b class="up">${LT(fmt(r))}</b><br>כש-r קטן, שניהם הולכים ל-0.`;}
+function draw2(){const th=+$('t2t').value,h=Math.pow(10,+$('t2h').value);$('t2tv').textContent=th+'°';$('t2hv').textContent=fmt(h);
+ const c=Math.cos(th*Math.PI/180),s=Math.sin(th*Math.PI/180);const f=(x,y)=>x*Math.sin(y);
+ const q=(f(1+h*c,2*Math.PI+h*s)-f(1,2*Math.PI))/h;
+ const svg=$('t2svg');svg.innerHTML='';axes(svg,100,'x','y');S('circle',{cx:0,cy:0,r:80,fill:'none',stroke:css('--line'),'stroke-dasharray':'4 4'},svg);
+ arrowHead(svg,0,0,0,-80,css('--c-lim'),2.4);const g=S('text',{x:6,y:-84,fill:css('--c-lim'),'font-size':12},svg);g.textContent='∇f = (0,1)';
+ arrowHead(svg,0,0,80*c,-80*s,css('--c-par'),2.4);const u=S('text',{x:86*c-8,y:-86*s+4,fill:css('--c-par'),'font-size':12},svg);u.textContent='u';
+ $('t2out').innerHTML=`הכיוון: <span class="vv">${LT('u = ('+f3(c)+', '+f3(s)+')')}</span><br>מנת ההפרשים עם h: <b class="hh">${LT(fmt(q))}</b><br>הערך המדויק ${LT('∇f·u = sin θ')}: <b class="dv">${LT(fmt(s))}</b>`+(Math.abs(s)>0.999?' — זה המקסימום/מינימום (כיוון ∇f)':'');}
+function draw3(){const h=+$('t3h').value;$('t3hv').textContent=fmt(h);const svg=$('t3svg');svg.innerHTML='';const k=100;
+ const mu=css('--muted');S('line',{x1:-125,y1:0,x2:125,y2:0,stroke:mu},svg);S('line',{x1:0,y1:20,x2:0,y2:-108,stroke:mu},svg);
+ const a=S('text',{x:112,y:14,fill:mu,'font-size':12},svg);a.textContent='h';
+ S('path',{d:`M${-k},${-k} L0,0 L${k},${-k}`,fill:'none',stroke:css('--c-graph'),'stroke-width':2.4},svg);
+ if(Math.abs(h)>1e-9){S('line',{x1:0,y1:0,x2:h*k,y2:-Math.abs(h)*k,stroke:css('--c-h'),'stroke-width':2,'stroke-dasharray':'5 3'},svg);S('circle',{cx:h*k,cy:-Math.abs(h)*k,r:4,fill:css('--c-h')},svg);}
+ const sl=Math.abs(h)<1e-9?'לא מוגדר (h=0)':fmt(Math.abs(h)/h);
+ $('t3out').innerHTML=`הערך: ${LT('g(h) = |h| = '+fmt(Math.abs(h)))}<br>שיפוע המיתר מ-0: <b class="hh">${LT(sl)}</b><br>מימין תמיד 1, משמאל תמיד −1 ⇐ <b class="bad">אין גבול</b>.`;}
+function draw4(){const t=+$('t4t').value;$('t4tv').textContent=fmt(t);const X=3*t,Y=t-1,Z=Math.exp(t);const F=u=>9*u*u+(u-1)**2-u;
+ const num=(F(t+1e-4)-F(t-1e-4))/2e-4;
+ $('t4out').innerHTML=`<div class="tw"><table><tr><th>מה</th><th>ערך</th></tr>
+ <tr><td>הנקודה <span class="in">${LT('(x,y,z)')}</span></td><td>${LT('('+fmt(X)+', '+fmt(Y)+', '+fmt(Z)+')')}</td></tr>
+ <tr><td><span class="px">${LT('f_x · x\' = 2x·3')}</span></td><td>${LT(fmt(6*X))}</td></tr>
+ <tr><td><span class="py">${LT('f_y · y\' = 2y·1')}</span></td><td>${LT(fmt(2*Y))}</td></tr>
+ <tr><td><span style="color:var(--z);font-weight:700">${LT('f_z · z\' = −(1/z)·e^t')}</span></td><td>${LT(fmt(-Z/Z))}</td></tr>
+ <tr><td>סכום (כלל השרשרת)</td><td><b class="ok">${LT(fmt(6*X+2*Y-1))}</b></td></tr>
+ <tr><td>הנוסחה ${LT('20t − 3')}</td><td>${LT(fmt(20*t-3))}</td></tr>
+ <tr><td>חישוב מספרי ${LT('(F(t+0.0001) − F(t−0.0001)) / 0.0002')}</td><td>${LT(fmt(num))}</td></tr></table></div>`;}
+const F5=[[u=>Math.sin(u),'sin u'],[u=>Math.exp(u),'e^u'],[u=>u*u,'u²'],[u=>Math.log(1+u*u),'ln(1+u²)']];
+function draw5(){const k=+$('t5f').value,x=+$('t5x').value,y=+$('t5y').value;$('t5xv').textContent=fmt(x);$('t5yv').textContent=fmt(y);
+ const f=F5[k][0];const z=(a,b)=>Math.exp(b)*f(b*Math.exp(a*a/(2*b*b)));const e=1e-5;
+ const zx=(z(x+e,y)-z(x-e,y))/(2*e),zy=(z(x,y+e)-z(x,y-e))/(2*e);const L=(x*x-y*y)*zx+x*y*zy,Rr=x*y*z(x,y);
+ $('t5out').innerHTML=`הפנים: ${LT('t = '+fmt(y*Math.exp(x*x/(2*y*y))))}<br>הערך: ${LT('z = '+fmt(z(x,y)))}<br>
+ נגזרות (מספרית): ${LT('z_x ≈ '+fmt(zx)+' ,  z_y ≈ '+fmt(zy))}<br>
+ אגף שמאל: <b>${LT(fmt(L))}</b><br>אגף ימין ${LT('xyz')}: <b>${LT(fmt(Rr))}</b> ${Math.abs(L-Rr)<1e-3*Math.max(1,Math.abs(Rr))?'<b class="ok">✓ שווים</b>':'<b class="bad">✗</b>'}`;}
+function draw7(){const th=+$('t7t').value;$('t7tv').textContent=th+'°';const svg=$('t7svg');svg.innerHTML='';const k=50;
+ axes(svg,125,'x','y');for(const c of [0.5,1,2,3,4,5]){S('circle',{cx:0,cy:0,r:k*Math.sqrt(c),fill:'none',stroke:css('--c-level'),'stroke-width':c===2?2.4:1,opacity:c===2?1:0.45},svg);}
+ const px=k,py=-k;S('circle',{cx:px,cy:py,r:4,fill:css('--ink')},svg);
+ const gl=Math.SQRT2*2;arrowHead(svg,px,py,px+28,py-28,css('--c-lim'),2.4);
+ const c=Math.cos(th*Math.PI/180),s=Math.sin(th*Math.PI/180);arrowHead(svg,px,py,px+40*c,py-40*s,css('--c-par'),2.4);
+ const d=2*c+2*s;const t=S('text',{x:px+6,y:py+18,fill:css('--ink'),'font-size':11},svg);t.textContent='(1,1)';
+ $('t7out').innerHTML=`הגרדיאנט: <span class="gd">${LT('∇f(1,1) = (2,2)')}</span>, האורך ${LT('2√2 ≈ 2.828')}<br>הכיוון: <span class="vv">${LT('v = ('+f3(c)+', '+f3(s)+')')}</span><br>הנגזרת הכיוונית: <span class="dv">${LT('∇f·v = '+fmt(d))}</span>`+(Math.abs(d-gl)<0.01?' — <b class="ok">מקסימום! (כיוון ∇f)</b>':Math.abs(d)<0.01?' — <b>0: לאורך קו הרמה</b>':Math.abs(d+gl)<0.01?' — <b class="bad">מינימום (נגד ∇f)</b>':'');}
+function draw8(){const c=+$('t8c').value,a=+$('t8a').value;$('t8cv').textContent=fmt(c);$('t8av').textContent=a+'°';
+ const r=Math.sqrt(3*c),x=r*Math.cos(a*Math.PI/180),y=r*Math.sin(a*Math.PI/180);const k=30;const svg=$('t8svg');svg.innerHTML='';
+ axes(svg,125,'x','y');S('circle',{cx:0,cy:0,r:k*r,fill:'none',stroke:css('--c-level'),'stroke-width':2.2},svg);
+ const gx=2*x/3,gy=2*y/3,tx=-y,ty=x;const tl=Math.hypot(tx,ty);
+ S('line',{x1:k*(x-1.6*tx/tl),y1:-k*(y-1.6*ty/tl),x2:k*(x+1.6*tx/tl),y2:-k*(y+1.6*ty/tl),stroke:css('--c-up'),'stroke-width':2},svg);
+ arrowHead(svg,k*x,-k*y,k*(x+gx),-k*(y+gy),css('--c-lim'),2.6);S('circle',{cx:k*x,cy:-k*y,r:4,fill:css('--ink')},svg);
+ let dot=gx*tx+gy*ty;if(Math.abs(dot)<1e-9)dot=0;
+ $('t8out').innerHTML=`הנקודה ${LT('('+fmt(x)+', '+fmt(y)+')')} על קו הרמה <span class="lv">${LT('x²+y² = '+fmt(3*c))}</span><br>הגרדיאנט: <span class="gd">${LT('∇f = ('+fmt(gx)+', '+fmt(gy)+')')}</span><br>כיוון המשיק: <span class="tg">${LT('('+fmt(tx)+', '+fmt(ty)+')')}</span><br>מכפלה סקלרית: <b class="ok">${LT(fmt(dot))}</b>`;}
+
+/* ---------- simulations ---------- */
+const SIMS={
+sim1:{title:'פתרון צעד-צעד: f כלואה ⇐ דיפרנציאבילית',steps:[
+ {m:0,t:R`מציבים \((0,0)\) בתנאי: \(0\le f(0,0)\le0^2+0^2=0\). מספר שבין 0 ל-0 הוא 0.`,s:R`\(f(0,0)=0\)`},
+ {m:1,t:R`נגזרת חלקית לפי x לפי ההגדרה: הולכים על ציר x, \((h,0)\).`,s:R`<span class="px">\(\frac{\partial f}{\partial x}(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}{h}=\lim_{h\to0}\frac{f(h,0)}{h}\)</span>`},
+ {m:1,t:R`לא יודעים מה זה \(f(h,0)\) — אבל יודעים ש-\(0\le f(h,0)\le h^2+0^2=h^2\). מחלקים ב-\(|h|\).`,s:R`\(0\le\left|\frac{f(h,0)}{h}\right|\le\frac{h^2}{|h|}=|h|\xrightarrow[h\to0]{}0\)`},
+ {m:1,t:R`סנדוויץ׳ ⇐ הגבול 0. ומטעמי סימטריה (אותו חישוב עם \((0,h)\)) גם לפי y.`,s:R`<span class="px">\(f_x(0,0)=0\)</span>, <span class="py">\(f_y(0,0)=0\)</span>`},
+ {m:2,t:R`מציבים את 3 המספרים (0, 0, 0) בהגדרת הדיפרנציאביליות. צריך להראות שהגבול 0.`,s:R`\(\lim_{(h,k)\to(0,0)}\frac{f(h,k)-0-0\cdot h-0\cdot k}{\sqrt{h^2+k^2}}=\lim\frac{f(h,k)}{\sqrt{h^2+k^2}}\overset{?}{=}0\)`},
+ {m:2,t:R`חוסמים: \(0\le f(h,k)\le h^2+k^2\). ו-\(\frac{h^2+k^2}{\sqrt{h^2+k^2}}=\sqrt{h^2+k^2}\) (כי \(a/\sqrt a=\sqrt a\)).`,s:R`\(0\le\frac{f(h,k)}{\sqrt{h^2+k^2}}\le\frac{h^2+k^2}{\sqrt{h^2+k^2}}=\color{#6b7f1a}{\sqrt{h^2+k^2}}\to0\)`},
+ {m:3,t:R`סנדוויץ׳ ⇐ הגבול בהגדרה 0. בדיקה במספרים (שלי): \(f=x^2+y^2\), \((h,k)=(0.03,0.04)\) ⇐ \(\frac{0.0025}{0.05}=0.05\le0.05\) ✓`,s:R`<span class="ans">f דיפרנציאבילית בראשית (והנגזרות החלקיות שם 0)</span>`}]},
+sim2:{title:R`פתרון צעד-צעד: נגזרת כיוונית של \(x\sin y\) ב-\((1,2\pi)\)`,steps:[
+ {m:0,t:R`מציבים בהגדרה: \(x_0+h\vec u=(1,2\pi)+h\left(\frac1{\sqrt2},\frac1{\sqrt2}\right)=\left(1+\frac{h}{\sqrt2},\ 2\pi+\frac{h}{\sqrt2}\right)\).`,s:R`<span class="dv">\(\frac{\partial f}{\partial\vec u}(x_0)\)</span>\(=\lim_{h\to0}\frac{f\left(1+\frac{h}{\sqrt2},\,2\pi+\frac{h}{\sqrt2}\right)-f(1,2\pi)}{h}\)`},
+ {m:1,t:R`\(f(1,2\pi)=1\cdot\sin2\pi=0\). ו-\(\sin\left(2\pi+\frac{h}{\sqrt2}\right)=\sin\frac{h}{\sqrt2}\) (מחזוריות).`,s:R`\(=\lim_{h\to0}\frac{\left(1+\frac{h}{\sqrt2}\right)\sin\frac{h}{\sqrt2}-0}{h}\)`},
+ {m:2,t:R`פותחים סוגריים ומפרקים לשני שברים. בשני: \(\frac{h/\sqrt2}{h}=\frac1{\sqrt2}\).`,s:R`\(=\lim_{h\to0}\left[\frac{\sin\frac{h}{\sqrt2}}{h}+\frac1{\sqrt2}\sin\frac{h}{\sqrt2}\right]\)`},
+ {m:2,t:R`בשבר הראשון רוצים \(\frac{\sin u}{u}\) עם \(u=\frac{h}{\sqrt2}\). כותבים \(h=\sqrt2\cdot\frac{h}{\sqrt2}\) (כמו במחברת).`,s:R`\(\frac{\sin\frac{h}{\sqrt2}}{\sqrt2\cdot\frac{h}{\sqrt2}}=\frac1{\sqrt2}\cdot\frac{\sin u}{u}\to\frac1{\sqrt2}\cdot1\)`},
+ {m:2,t:R`השבר השני: \(\sin\frac{h}{\sqrt2}\to\sin0=0\). סה״כ:`,s:R`<span class="ans">\(\frac{\partial f}{\partial\vec u}(1,2\pi)=\frac1{\sqrt2}\approx0.707\)</span>`},
+ {m:3,t:R`בדיקה עם הגרדיאנט (שלי, סעיף 7): \(f_x=\sin y=0\), \(f_y=x\cos y=1\) ב-\((1,2\pi)\). אז \(\nabla f\cdot\vec u=0\cdot\frac1{\sqrt2}+1\cdot\frac1{\sqrt2}\).`,s:R`\(\nabla f(1,2\pi)=(0,1)\Rightarrow\nabla f\cdot\vec u=\frac1{\sqrt2}\) ✓`}]},
+sim3:{title:R`פתרון צעד-צעד: \(\sqrt{x^2+y^2+z^2}\) בראשית`,steps:[
+ {t:R`מציבים בהגדרה. \(x_0=\vec0\), ו-\(\vec0+h\hat v=h\hat v\). ו-\(f(\vec0)=0\).`,s:R`\(\lim_{h\to0}\frac{f(h\hat v)-f(\vec0)}{h}=\lim_{h\to0}\frac{f(h\hat v)}{h}\)`},
+ {t:R`\(h\hat v=\left(\frac{h}{\sqrt3},-\frac{h}{\sqrt3},\frac{h}{\sqrt3}\right)\). מעלים כל רכיב בריבוע: \(\frac{h^2}{3}\) (המינוס נעלם).`,s:R`\(=\lim_{h\to0}\frac{\sqrt{\frac{h^2}3+\frac{h^2}3+\frac{h^2}3}}{h}=\lim_{h\to0}\frac{\sqrt{h^2}}{h}\)`},
+ {t:R`זהירות: \(\sqrt{h^2}=|h|\), לא h! (למשל \(\sqrt{(-2)^2}=2\)).`,s:R`\(=\lim_{h\to0}\frac{|h|}{h}\)`},
+ {t:R`מימין (\(h>0\)): \(\frac{h}{h}=1\). משמאל (\(h<0\)): \(\frac{-h}{h}=-1\).`,s:R`\(\frac{|h|}{h}=\begin{cases}1,&h\to0^+\\-1,&h\to0^-\end{cases}\)`},
+ {t:R`גבולות חד-צדדיים שונים ⇐ הגבול לא קיים.`,s:R`<span class="ans">הנגזרת הכיוונית <b class="bad">לא קיימת</b></span>`}]},
+sim4:{title:'שתי דרכים: הצבה מול כלל השרשרת',steps:[
+ {m:0,t:R`דרך 1: מציבים את הפונקציות הפנימיות ב-f. \(x^2=9t^2\), \(y^2=(t-1)^2\), \(\ln z=\ln e^t=t\).`,s:R`\(F(t)=f(x(t),y(t),z(t))=9t^2+(t-1)^2-t\)`},
+ {m:0,t:R`עכשיו זו פונקציה רגילה של t. גוזרים איבר-איבר.`,s:R`\(F'(t)=18t+2(t-1)-1=\) <span class="ans">\(20t-3\)</span>`},
+ {m:1,t:R`דרך 2: נגזרות חלקיות של f: <span class="px">\(f_x=2x\)</span>, <span class="py">\(f_y=2y\)</span>, \(f_z=-\frac1z\).`,s:R`\(\frac{\partial f}{\partial x}=2x,\ \frac{\partial f}{\partial y}=2y,\ \frac{\partial f}{\partial z}=-\frac1z\)`},
+ {m:1,t:R`נגזרות של הפונקציות הפנימיות לפי t: \(x'=3\), \(y'=1\), \(z'=e^t\).`,s:R`<span class="in">\(x'(t)=3,\ y'(t)=1,\ z'(t)=e^t\)</span>`},
+ {m:1,t:R`כופלים זוגות ומחברים (כלל השרשרת).`,s:R`\(\frac{df}{dt}=2x\cdot3+2y\cdot1-\frac1z\cdot e^t\)`},
+ {m:1,t:R`הכול צריך להיות במונחי t: מציבים \(x=3t\), \(y=t-1\), \(z=e^t\) (ההערה הירוקה: "נציב את x, y, z"). ו-\(\frac{e^t}{e^t}=1\).`,s:R`\(=18t+2(t-1)-1=\) <span class="ans">\(20t-3\)</span>`},
+ {m:2,t:R`אותה תשובה בשתי הדרכים ✓. במספרים: \(t=1\) ⇐ 17, כמו שיצא בחישוב המספרי בקופסה למעלה.`,s:R`\(F'(1)=17\)`}]},
+sim5:{title:'פתרון צעד-צעד: הוכחת הזהות',steps:[
+ {m:0,t:R`נותנים שם לפנים: <span class="in">\(t=y\,e^{\frac{x^2}{2y^2}}\)</span>. אז \(z=e^y\cdot f(t)\). גוזרים לפי x: \(e^y\) קבוע (לא תלוי ב-x).`,s:R`\(z_x=e^y\cdot f'(t)\cdot t_x\)`},
+ {m:0,t:R`\(t_x\): y קבוע, וגוזרים \(e^{\frac{x^2}{2y^2}}\) בכלל השרשרת של חדו״א 1: הנגזרת של החזקה לפי x היא \(\frac{2x}{2y^2}=\frac{x}{y^2}\).`,s:R`\(t_x=y\cdot e^{\frac{x^2}{2y^2}}\cdot\frac{x}{y^2}=e^{\frac{x^2}{2y^2}}\cdot\frac{x}{y}\)`},
+ {m:0,t:R`ביחד (כמו במחברת):`,s:R`<span class="px">\(z_x=e^y f'(t)\,e^{\frac{x^2}{2y^2}}\cdot\frac{x}{y}\)</span>`},
+ {m:1,t:R`גוזרים לפי y. עכשיו גם \(e^y\) וגם \(f(t)\) תלויים ב-y ⇐ כלל המכפלה: \((e^y)'f(t)+e^y\,(f(t))'\). והאיבר הראשון הוא בדיוק z!`,s:R`\(z_y=\underbrace{e^yf(t)}_{=z}+e^y f'(t)\cdot t_y\)`},
+ {m:1,t:R`\(t_y\): כלל המכפלה על \(y\cdot e^{\frac{x^2}{2y^2}}\). הנגזרת של \(\frac{x^2}{2y^2}=\frac{x^2}{2}y^{-2}\) לפי y היא \(-\frac{x^2}{y^3}\).`,s:R`\(t_y=e^{\frac{x^2}{2y^2}}+y\,e^{\frac{x^2}{2y^2}}\cdot\left(-\frac{x^2}{y^3}\right)=e^{\frac{x^2}{2y^2}}\left(1-\frac{x^2}{y^2}\right)\)`},
+ {m:1,t:R`ביחד:`,s:R`<span class="py">\(z_y=z+e^yf'(t)\,e^{\frac{x^2}{2y^2}}\left(1-\frac{x^2}{y^2}\right)\)</span>`},
+ {m:2,t:R`כדי לקצר נסמן \(A=e^yf'(t)\,e^{\frac{x^2}{2y^2}}\) (שלי). כופלים את \(z_x\) ב-\((x^2-y^2)\):`,s:R`\((x^2-y^2)z_x=A\cdot\frac{x(x^2-y^2)}{y}\)`},
+ {m:2,t:R`כופלים את \(z_y\) ב-xy. \(xy\left(1-\frac{x^2}{y^2}\right)=xy-\frac{x^3}{y}=\frac{x(y^2-x^2)}{y}\).`,s:R`\(xy\,z_y=xyz+A\cdot\frac{x(y^2-x^2)}{y}\)`},
+ {m:2,t:R`מחברים. \(x(x^2-y^2)+x(y^2-x^2)=0\) ⇐ האיברים עם A מתבטלים.`,s:R`\((x^2-y^2)z_x+xy\,z_y=xyz+A\cdot\frac{x\big[(x^2-y^2)+(y^2-x^2)\big]}{y}=xyz\)`},
+ {m:3,t:R`הוכחנו לכל \(y\neq0\). בדיקה במספרים: בקופסה למטה אפשר לבחור f ונקודה ולראות ששני האגפים שווים.`,s:R`<span class="ans">\((x^2-y^2)\frac{\partial z}{\partial x}+xy\frac{\partial z}{\partial y}=xyz\)</span> ✓`}]},
+sim7:{title:'צעד-צעד: למה המקסימום בכיוון הגרדיאנט',steps:[
+ {t:R`נגזרת כיוונית = מכפלה סקלרית (כש-f דיפרנציאבילית).`,s:R`<span class="dv">\(D_{\hat v}f=\nabla f\cdot\hat v\)</span>`},
+ {t:R`מהרצאה 10: \(\vec a\cdot\vec b=\|\vec a\|\|\vec b\|\cos\theta\). כאן \(\|\hat v\|=1\).`,s:R`\(D_{\hat v}f=\|\nabla f\|\cos\theta\)`},
+ {t:R`\(-1\le\cos\theta\le1\). מקסימום כש-θ=0 (אותו כיוון כמו ∇f), מינימום כש-θ=180°, ו-0 כש-θ=90°.`,s:R`\(-\|\nabla f\|\le D_{\hat v}f\le\|\nabla f\|\)`},
+ {t:R`במספרים: \(f=x^2+y^2\) ב-\((1,1)\): \(\|\nabla f\|=\|(2,2)\|=2\sqrt2\).`,s:R`<span class="ans">קצב העלייה המקסימלי \(2\sqrt2\approx2.83\), בכיוון \(\frac{(1,1)}{\sqrt2}\)</span>`}]},
+sim6:{title:R`פתרון צעד-צעד: \(f=\frac13(x^2+y^2)\) ב-\((1,2)\)`,steps:[
+ {m:0,t:R`נגזרות חלקיות: \(\frac{\partial}{\partial x}\frac{x^2+y^2}{3}=\frac{2x}{3}\), ובדומה ל-y.`,s:R`<span class="gd">\(\nabla f(x,y)=\left(\frac{2x}3,\frac{2y}3\right)=\frac23(x,y)\)</span>`},
+ {m:0,t:R`בנקודה \((1,2)\):`,s:R`<span class="gd">\(\nabla f(1,2)=\frac23(1,2)=\left(\frac23,\frac43\right)\)</span>`},
+ {m:1,t:R`הגובה בנקודה: \(f(1,2)=\frac{1+4}{3}=\frac53\). קו הרמה = כל הנקודות עם אותו גובה.`,s:R`<span class="lv">\(\frac{x^2+y^2}{3}=\frac53\ \Rightarrow\ x^2+y^2=5\)</span> (מעגל ברדיוס \(\sqrt5\))`},
+ {m:2,t:R`רוצים את המשיק ב-\((1,2)\). ליד הנקודה \(y>0\), אז \(y=\sqrt{5-x^2}\). גוזרים (כלל השרשרת).`,s:R`\(y'=\frac{-2x}{2\sqrt{5-x^2}}=\frac{-x}{\sqrt{5-x^2}}\ \Rightarrow\ y'(1)=\frac{-1}{2}\)`},
+ {m:2,t:R`משוואת הישר דרך \((1,2)\) עם שיפוע \(-\frac12\).`,s:R`<span class="tg">\(y-2=-\frac12(x-1)\ \Rightarrow\ y=-\frac12x+\frac52\)</span>`},
+ {m:2,t:R`הצגה פרמטרית: \(x=t\), \(y=-\frac12t+\frac52\). כלומר נקודה \((0,\frac52)\) ועוד t כפול וקטור הכיוון.`,s:R`\(\left(t,-\tfrac12t+\tfrac52\right)=\left(0,\tfrac52\right)+t\left(1,-\tfrac12\right)\)`},
+ {m:3,t:R`מכפלה סקלרית בין הגרדיאנט לבין וקטור הכיוון של המשיק: \(1\cdot1+2\cdot(-\frac12)=0\).`,s:R`\(\nabla f(1,2)\cdot\left(1,-\tfrac12\right)=\tfrac23\left(1-1\right)=0\)`},
+ {m:3,t:R`מכפלה סקלרית 0 ⇐ ניצבים.`,s:R`<span class="ans">הגרדיאנט ב-\((1,2)\) מאונך לקו הרמה \(x^2+y^2=5\)</span> ✓`}]}
+};
+const Q={
+1:[
+ {q:R`בתרגיל נתון \(0\le f\le x^2+y^2\). מה יוצא \(f(0,0)\)?`,o:[R`לא ידוע, כי אין נוסחה ל-f`,R`\(f(0,0)=0\), כי הוא בין 0 ל-0`,R`\(f(0,0)=1\), כי זה החסם העליון`,R`\(f(0,0)\) כל מספר שבין 0 ל-1`],a:1,h:R`הציבו \((0,0)\) בשני הצדדים.`,e:R`\(0\le f(0,0)\le0\).`},
+ {q:R`מה החסם הנכון ל-\(\left|\frac{f(h,0)}{h}\right|\)?`,o:[R`\(h\), בדיוק כמו שכתוב במחברת`,R`\(h^2\), כי \(f(h,0)\le h^2\)`,R`\(\frac{1}{|h|}\), כי מחלקים ב-h`,R`\(|h|\), כי \(\frac{h^2}{|h|}=|h|\)`],a:3,h:R`מה קורה כש-h שלילי?`,e:R`עם h שלילי, "≤ h" לא יכול להיות נכון. \(|h|\to0\).`},
+ {q:R`בהגדרת הדיפרנציאביליות בראשית, למה מחלקים?`,o:[R`ב-\(\sqrt{h^2+k^2}\), שהוא אורך הצעד`,R`ב-\(h+k\), שהוא סכום הצעדים`,R`ב-\(h\cdot k\), שהוא שטח המלבן`,R`ב-\(h^2+k^2\), שהוא ריבוע האורך`],a:0,h:R`משווים את השארית לאורך הצעד.`,e:R`\(\|(h,k)\|=\sqrt{h^2+k^2}\).`},
+ {q:R`עבור \(f=x^2+y^2\) והצעד \((0.06,0.08)\), כמה שווה \(\frac{f(h,k)}{\sqrt{h^2+k^2}}\)?`,o:[R`\(0.01\), כי זה \(f(h,k)\)`,R`\(0.2\), כי \(0.01/0.05\)`,R`\(0.1\), כי \(0.01/0.1\)`,R`\(1\), כי המונה שווה למכנה`],a:2,h:R`\(f=0.0036+0.0064\), האורך \(\sqrt{0.01}\).`,e:R`\(\frac{0.01}{0.1}=0.1\) — שווה בדיוק לאורך, כי כאן \(f=x^2+y^2\).`}],
+2:[
+ {q:R`למה \(\vec u\) בהגדרת הנגזרת הכיוונית חייב להיות באורך 1?`,o:[R`כי אחרת הגבול אף פעם לא קיים`,R`כי אחרת הנקודה יוצאת מהתחום`,R`כי כך מודדים קצב לכל יחידת מרחק`,R`כי כך הנגזרת תמיד יוצאת חיובית`],a:2,h:R`מה יקרה עם \(2\vec u\)?`,e:R`עם \(2\vec u\) התוצאה הייתה כפולה.`},
+ {q:R`מה הנגזרת הכיוונית בכיוון \(e_1=(1,0)\)?`,o:[R`הנגזרת החלקית \(\frac{\partial f}{\partial y}\)`,R`הנגזרת החלקית \(\frac{\partial f}{\partial x}\)`,R`האורך של הגרדיאנט \(\|\nabla f\|\)`,R`תמיד 0, כי זה כיוון ציר`],a:1,h:R`על איזה ציר זזים?`,e:R`זזים רק ב-x ⇐ נגזרת חלקית לפי x.`},
+ {q:R`נתון הכיוון \((3,4)\). מה וקטור היחידה בכיוון הזה?`,o:[R`\((3,4)\) עצמו, בלי שינוי`,R`\((\frac37,\frac47)\), חלוקה בסכום`,R`\((\frac19,\frac1{16})\), הופכי של ריבועים`,R`\((\frac35,\frac45)\), חלוקה באורך 5`],a:3,h:R`\(\|(3,4)\|=\sqrt{9+16}\).`,e:R`\(\frac{(3,4)}{5}\).`},
+ {q:R`בדוגמה שלי (\(x^2+y^2\) ב-\((1,2)\), כיוון \((0.6,0.8)\)), מה הנגזרת הכיוונית?`,o:[R`\(4.4\), כי \(2\cdot0.6+4\cdot0.8\)`,R`\(5\), כי זה \(f(1,2)\)`,R`\(1.4\), כי \(0.6+0.8\)`,R`\(4.41\), בדיוק כמו בחישוב עם h`],a:0,h:R`החישוב עם \(h=0.01\) הוא רק קירוב.`,e:R`\(\nabla f(1,2)=(2,4)\) ⇐ \(1.2+3.2=4.4\).`}],
+3:[
+ {q:R`כמה שווה \(f(1,2\pi)\) עבור \(f=x\sin y\)?`,o:[R`\(2\pi\), כי \(1\cdot2\pi\)`,R`\(1\), כי \(\sin 2\pi=1\)`,R`\(0\), כי \(\sin2\pi=0\)`,R`\(-1\), כי \(\sin2\pi=-1\)`],a:2,h:R`סינוס של סיבוב שלם.`,e:R`\(1\cdot0=0\).`},
+ {q:R`מה הנקודה \(x_0+h\vec u\) בתרגיל?`,o:[R`\(\left(1+\frac{h}{\sqrt2},\,2\pi+\frac{h}{\sqrt2}\right)\)`,R`\(\left(1+h,\,2\pi+h\right)\)`,R`\(\left(\frac{1+h}{\sqrt2},\,\frac{2\pi+h}{\sqrt2}\right)\)`,R`\(\left(1+2\pi+\frac{h}{\sqrt2},\,0\right)\)`],a:0,h:R`מוסיפים h כפול כל רכיב של \(\vec u\).`,e:R`\((1,2\pi)+\left(\frac{h}{\sqrt2},\frac{h}{\sqrt2}\right)\).`},
+ {q:R`לאן שואף \(\frac{\sin(h/\sqrt2)}{h}\) כש-\(h\to0\)?`,o:[R`\(1\), כי זה הגבול המוכר`,R`\(\sqrt2\), כי מחלקים ב-\(\frac1{\sqrt2}\)`,R`\(0\), כי הסינוס שואף ל-0`,R`\(\frac1{\sqrt2}\), כי \(h=\sqrt2\cdot\frac{h}{\sqrt2}\)`],a:3,h:R`צריך \(\frac{\sin u}{u}\) עם \(u=\frac{h}{\sqrt2}\).`,e:R`\(\frac1{\sqrt2}\cdot\frac{\sin u}{u}\to\frac1{\sqrt2}\).`},
+ {q:R`מה הגרדיאנט של \(x\sin y\) ב-\((1,2\pi)\)?`,o:[R`\((1,0)\), כי \(f_x=\sin y\)`,R`\((0,1)\), כי \(f_y=x\cos y\)`,R`\((0,0)\), כי \(f(1,2\pi)=0\)`,R`\((1,1)\), כי שניהם 1`],a:1,h:R`\(f_x=\sin y\), \(f_y=x\cos y\).`,e:R`\((\sin2\pi,\,1\cdot\cos2\pi)=(0,1)\).`}],
+4:[
+ {q:R`למה שווה \(\sqrt{h^2}\)?`,o:[R`\(h\), תמיד, כי שורש וריבוע מתבטלים זה בזה`,R`\(-h\), כי מוציאים שורש מריבוע`,R`\(|h|\), כי שורש לא יכול להיות שלילי`,R`\(h^2\), כי השורש לא משנה את הביטוי`],a:2,h:R`נסו \(h=-2\).`,e:R`\(\sqrt{4}=2=|-2|\).`},
+ {q:R`מה הגבול של \(\frac{|h|}{h}\) משמאל (\(h\to0^-\))?`,o:[R`\(-1\)`,R`\(1\)`,R`\(0\)`,R`\(-\infty\)`],a:0,h:R`h שלילי ⇐ \(|h|=-h\).`,e:R`\(\frac{-h}{h}=-1\).`},
+ {q:R`בכיוון \(\hat v=(1,0,0)\) — האם הנגזרת הכיוונית של \(\sqrt{x^2+y^2+z^2}\) בראשית קיימת?`,o:[R`כן, כי זה כיוון ציר ולכן זו נגזרת חלקית`,R`כן, והיא שווה 1 לפי החישוב`,R`כן, והיא שווה 0 כי \(f(\vec0)=0\)`,R`לא, כי שוב יוצא \(\frac{|h|}{h}\)`],a:3,h:R`\(f(h,0,0)=?\)`,e:R`\(\sqrt{h^2}=|h|\) בכל כיוון יחידה.`},
+ {q:R`מה המשמעות של \(\sqrt{x^2+y^2+z^2}\)?`,o:[R`הסכום של שלושת הרכיבים`,R`המרחק של הנקודה מהראשית`,R`הנפח של התיבה עד הנקודה`,R`הזווית של הנקודה מציר z`],a:1,h:R`פיתגורס במרחב.`,e:R`למשל \((1,2,2)\) ⇐ 3.`}],
+5:[
+ {q:R`הפונקציה \(f=x^2+y^2-\ln z\), עם \(x=3t\) ועם \(y=t-1\) ועם \(z=e^t\). מה \(F(t)\) אחרי הצבה?`,o:[R`\(9t^2+(t-1)^2-e^t\)`,R`\(3t^2+(t-1)^2-t\)`,R`\(9t^2+(t-1)^2-t\)`,R`\(9t^2+t^2-1-t\)`],a:2,h:R`\(\ln e^t=t\), ו-\((3t)^2=9t^2\).`,e:R`\(9t^2+(t-1)^2-t\).`},
+ {q:R`מה \(\frac{df}{dt}\) בסוף?`,o:[R`\(18t-3\)`,R`\(20t-1\)`,R`\(20t-3\)`,R`\(19t-2\)`],a:2,h:R`\(18t+2t-2-1\).`,e:R`\(20t-3\).`},
+ {q:R`בכלל השרשרת, מה האיבר של z?`,o:[R`\(-\frac1z\cdot e^t\)`,R`\(\frac1z\cdot e^t\)`,R`\(-\ln z\cdot e^t\)`,R`\(-\frac1z\cdot t\)`],a:0,h:R`\(f_z=-\frac1z\), \(z'=e^t\).`,e:R`ואחרי הצבה \(z=e^t\): \(-1\).`},
+ {q:R`למה עדיף לכתוב \(\frac{df}{dt}\) ולא \(\frac{\partial f}{\partial t}\) כאן?`,o:[R`כי f תלויה כאן בכמה משתנים בבת אחת`,R`כי כאן f תלויה רק במשתנה אחד, t`,R`כי \(\partial\) מותר רק בפונקציות לינאריות`,R`כי שני הסימונים אומרים דבר שונה לגמרי`],a:1,h:R`בכמה משתנים תלוי \(F(t)\)?`,e:R`משתנה אחד ⇐ נגזרת רגילה. \(\partial\) = נגזרת חלקית.`}],
+6:[
+ {q:R`בתרגיל, מה \(t_x\) עבור \(t=y\,e^{\frac{x^2}{2y^2}}\)?`,o:[R`\(e^{\frac{x^2}{2y^2}}\cdot\frac{x}{y^2}\)`,R`\(y\,e^{\frac{x^2}{2y^2}}\cdot\frac{x^2}{2y^2}\)`,R`\(e^{\frac{x^2}{2y^2}}\cdot\frac{x}{y}\)`,R`\(e^{\frac{x^2}{2y^2}}\cdot\frac{2x}{y}\)`],a:2,h:R`\(y\cdot e^{\dots}\cdot\frac{x}{y^2}\).`,e:R`ה-y מצטמצם עם \(y^2\) ⇐ \(\frac{x}{y}\).`},
+ {q:R`למה ב-\(z_y\) מופיע האיבר z לבד?`,o:[R`כי כלל המכפלה נותן \((e^y)'f(t)=e^yf(t)=z\)`,R`כי \(f'(t)=f(t)\) לכל פונקציה גזירה`,R`כי גוזרים את z פעמיים ומקבלים z`,R`כי \(t_y=1\) תמיד בתרגיל הזה`],a:0,h:R`מה הנגזרת של \(e^y\)?`,e:R`\(e^y\) גוזרים ל-\(e^y\), והמכפלה עם \(f(t)\) היא z.`},
+ {q:R`למה אי אפשר לפתור את התרגיל רק בהצבה ישירה?`,o:[R`כי z לא גזירה בשום נקודה במישור`,R`כי f לא ידועה — היא כל פונקציה גזירה`,R`כי יש בתרגיל שלושה משתנים ולא שניים`,R`כי השוויון לא נכון לכל x ו-y בתחום`],a:1,h:R`מה אנחנו יודעים על f?`,e:R`רק שהיא גזירה ⇐ משאירים \(f'(t)\) וכלל השרשרת.`},
+ {q:R`בדוגמה: הפונקציה \(f=xy\), עם \(x=s+t\) ועם \(y=st\). מה \(\frac{\partial f}{\partial s}\) ב-\((s,t)=(1,2)\)?`,o:[R`\(6\)`,R`\(4\)`,R`\(5\)`,R`\(8\)`],a:3,h:R`\(y\cdot1+x\cdot t\) עם \(x=3,y=2\).`,e:R`\(2+3\cdot2=8\).`},
+ {q:R`מאיזו סיבה הפונקציה z מוגדרת רק כש-\(y\neq0\)?`,o:[R`כי \(e^y\) לא מוגדר כש-y הוא 0`,R`כי f לא מוגדרת באפס`,R`כי יש \(2y^2\) במכנה של החזקה`,R`כי \(\ln y\) מופיע בביטוי`],a:2,h:R`הסתכלו בחזקה \(\frac{x^2}{2y^2}\).`,e:R`חילוק ב-0 כש-\(y=0\).`}],
+7:[
+ {q:R`מה \(\nabla f\) עבור \(f=x^2+y^2\) בנקודה \((1,1)\)?`,o:[R`\((1,1)\), כמו הנקודה עצמה בדיוק`,R`\((2,2)\), כי \(f_x=2x\) ו-\(f_y=2y\)`,R`\((2,0)\), כי זו רק הנגזרת לפי x`,R`\(2\), כי זה הגובה \(f(1,1)=2\)`],a:1,h:R`גרדיאנט = וקטור הנגזרות החלקיות.`,e:R`\((2\cdot1,\,2\cdot1)\).`},
+ {q:R`באיזה כיוון \(\hat v\) הנגזרת הכיוונית הכי גדולה?`,o:[R`בכיוון ציר x, תמיד`,R`בניצב לגרדיאנט, לאורך קו הרמה`,R`בכיוון ההפוך לגרדיאנט`,R`בכיוון הגרדיאנט עצמו`],a:3,h:R`\(\|\nabla f\|\cos\theta\).`,e:R`θ=0 ⇐ \(\cos\theta=1\).`},
+ {q:R`מה הערך המקסימלי של \(D_{\hat v}f\) ב-\((1,1)\) עבור \(x^2+y^2\)?`,o:[R`\(4\)`,R`\(2\)`,R`\(2\sqrt2\)`,R`\(\sqrt2\)`],a:2,h:R`\(\|(2,2)\|\).`,e:R`\(\sqrt{8}=2\sqrt2\).`},
+ {q:R`מתי מותר לחשב \(D_{\hat v}f=\nabla f\cdot\hat v\)?`,o:[R`כש-f דיפרנציאבילית בנקודה`,R`כשהנגזרות החלקיות קיימות בנקודה`,R`כש-f רציפה בנקודה`,R`תמיד, בלי שום תנאי`],a:0,h:R`הדוגמה \(\frac{x^2y}{x^2+y^2}\).`,e:R`שם החלקיות קיימות (0), אבל הנוסחה נותנת תשובה שגויה.`}],
+8:[
+ {q:R`מה קו הרמה של \(\frac13(x^2+y^2)\) שעובר ב-\((1,2)\)?`,o:[R`\(x^2+y^2=\frac53\)`,R`\(x^2+y^2=3\)`,R`\(x^2+y^2=1\)`,R`\(x^2+y^2=5\)`],a:3,h:R`\(f(1,2)=\frac53\), ואז כופלים ב-3.`,e:R`מעגל ברדיוס \(\sqrt5\).`},
+ {q:R`מה השיפוע של המשיק למעגל \(x^2+y^2=5\) ב-\((1,2)\)?`,o:[R`\(2\)`,R`\(-\frac12\)`,R`\(\frac12\)`,R`\(-2\)`],a:1,h:R`\(y'=-\frac{x}{y}\).`,e:R`\(-\frac12\).`},
+ {q:R`איזה וקטור הוא וקטור כיוון של המשיק?`,o:[R`\((1,2)\), הנקודה עצמה`,R`\(\left(\frac23,\frac43\right)\), הגרדיאנט`,R`\(\left(1,-\frac12\right)\), מהשיפוע`,R`\(\left(0,\frac52\right)\), החיתוך עם ציר y`],a:2,h:R`זזים 1 ב-x והשיפוע ב-y.`,e:R`\((1,-\frac12)\), או גם \((2,-1)\).`},
+ {q:R`איך בודקים ששני וקטורים ניצבים?`,o:[R`המכפלה הסקלרית שלהם 0`,R`המכפלה הווקטורית שלהם 0`,R`האורכים שלהם שווים`,R`הסכום שלהם הוא וקטור האפס`],a:0,h:R`\(\cos90°=0\).`,e:R`\(\frac23(1,2)\cdot(1,-\frac12)=0\).`}],
+9:[
+ {q:R`נתון \(0\le g(x,y)\le x^2+y^2\). מה \(g_y(0,0)\)?`,o:[R`לא ניתן לדעת בלי נוסחה`,R`\(1\)`,R`\(2\)`,R`\(0\)`],a:3,h:R`אותו חישוב כמו \(f_x\) בסעיף 1.`,e:R`\(\left|\frac{g(0,h)}{h}\right|\le|h|\to0\).`},
+ {q:R`מה הנגזרת הכיוונית של \(f=3x+4y\) בכיוון \(\left(\frac35,\frac45\right)\)?`,o:[R`\(7\)`,R`\(5\)`,R`\(1\)`,R`\(\frac{7}{5}\)`],a:1,h:R`\((3,4)\cdot(\frac35,\frac45)\).`,e:R`\(\frac{9+16}{5}=5\) — זה גם \(\|\nabla f\|\), כי זה כיוון הגרדיאנט.`},
+ {q:R`\(F(t)=f(\cos t,\sin t)\) עבור \(f=x^2+y^2\). מה \(F'(t)\)?`,o:[R`\(2\cos t-2\sin t\)`,R`\(2\)`,R`\(4\cos t\sin t\)`,R`\(0\)`],a:3,h:R`\(\cos^2t+\sin^2t=?\)`,e:R`\(F\equiv1\) ⇐ \(F'=0\). בכלל השרשרת: \(2\cos t(-\sin t)+2\sin t\cos t=0\).`},
+ {q:R`הגרדיאנט של \(f(x,y)\) בנקודה, ביחס לקו הרמה שעובר בה, הוא:`,o:[R`משיק לקו הרמה`,R`מקביל לציר z`,R`מאונך לקו הרמה`,R`תמיד באורך 1`],a:2,h:R`סעיף 8.`,e:R`ובכיוון העלייה המהירה ביותר.`}]
+};
+
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ show();}
+const KEY='t10-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}$('score').textContent=first+' / '+total;$('meter').style.width=(done/total*100)+'%';
+ $('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=i=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);upd();};
+  div.append(el);});
+ typeset(div);}
+$('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+function redrawAll(){draw1();draw2();draw3();draw4();draw5();draw7();draw8();}
+['t1f','t1r'].forEach(k=>$(k).oninput=draw1);['t2t','t2h'].forEach(k=>$(k).oninput=draw2);$('t3h').oninput=draw3;$('t4t').oninput=draw4;['t5f','t5x','t5y'].forEach(k=>$(k).oninput=draw5);$('t7t').oninput=draw7;['t8c','t8a'].forEach(k=>$(k).oninput=draw8);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();Object.keys(SIMS).forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — תרגול 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+
+:root{--c-dd:#8b5a2b;--c-lnc:#2f855a;--c-sq:#4c51bf;--c-dn:#d53f8c;--c-pl2:#6b7f1a;--c-nm:#0f766e;--c-v0:#a8441a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-dd:#d6a26e;--c-lnc:#6fd49b;--c-sq:#a5b0ff;--c-dn:#f48fc0;--c-pl2:#b5c94a;--c-nm:#5eead4;--c-v0:#f0936a}}
+:root[data-theme="dark"]{--c-dd:#d6a26e;--c-lnc:#6fd49b;--c-sq:#a5b0ff;--c-dn:#f48fc0;--c-pl2:#b5c94a;--c-nm:#5eead4;--c-v0:#f0936a}
+.dd{color:var(--c-dd);font-weight:700}.lnc{color:var(--c-lnc);font-weight:700}.sq{color:var(--c-sq);font-weight:700}.dn{color:var(--c-dn);font-weight:700}.pl2{color:var(--c-pl2);font-weight:700}.nm{color:var(--c-nm);font-weight:700}.v0{color:var(--c-v0);font-weight:700}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — תרגול 8</h1>
+<div class="pages">לוזון, 19/12/25 · סיכום בכתב יד, 3 עמודים · תחום הגדרה, קווי ומשטחי רמה, גבול לפי ההגדרה</div>
+<div class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</div>
+
+<div class="legend">
+ <span class="dd">תחום הגדרה D</span><span class="lnc">תנאי של ln</span><span class="sq">תנאי של שורש</span><span class="dn">תנאי של מכנה</span><span class="pl2">מישור</span><span class="nm">נורמה / אורך</span><span class="lv">קו / משטח רמה, c</span><span class="ep">ε</span><span class="de">δ</span><span class="li">הגבול L</span><span class="v0">הנקודה v₀</span><span class="ok">מתקיים</span><span class="bad">לא מתקיים</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · ℝⁿ, נורמה ומרחק</a></li>
+ <li><a href="#s2">2 · תחום הגדרה — המתכון</a></li>
+ <li><a href="#s3">3 · תרגיל 1: משולש במישור</a></li>
+ <li><a href="#s4">4 · תרגיל 2: חצי מרחב</a></li>
+ <li><a href="#s5">5 · תרגיל 3: פירמידה (טטרהדר)</a></li>
+ <li><a href="#s6">6 · משטחי רמה: y−x</a></li>
+ <li><a href="#s7">7 · משטחי רמה: פרבולואידים וספירות</a></li>
+ <li><a href="#s8">8 · גבול לפי ההגדרה</a></li>
+ <li><a href="#s9">9 · תרגיל: הוכחת גבול</a></li>
+ <li><a href="#s10">10 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 10</span>
+<h2>המרחב ℝⁿ, נורמה ומרחק</h2>
+<div class="pages">עמוד 1, למעלה</div>
+<p>תזכורת קצרה (כמו בהרצאה 10):</p>
+<ul>
+<li>\(\mathbb{R}^n=\{(x_1,\dots,x_n)\;:\;x_i\in\mathbb{R}\}\) — המרחב האוקלידי ה-n ממדי.</li>
+<li>נקודה או וקטור: \(x=(x_1,\dots,x_n)\). סימון נוסף: \(\bar x\in\mathbb{R}^n\).</li>
+<li><span class="nm">הנורמה</span> של \(x\): \(\|x\|=\sqrt{x_1^2+\dots+x_n^2}\) = אורך הווקטור מהראשית עד הנקודה x.</li>
+<li>עבור \(u,v\in\mathbb{R}^n\), המרחק ביניהן הוא \(\|u-v\|\).</li>
+</ul>
+<div class="box mine"><b>מה זו נורמה? (דוגמה עם מספרים — שלי)</b>
+<ol>
+<li><b>שלב 1.</b> \(x=(3,4)\): \(\|x\|=\sqrt{9+16}=\sqrt{25}=5\). זה פיתגורס: משולש עם ניצבים 3 ו-4.</li>
+<li><b>שלב 2.</b> ב-ℝ³: \(x=(1,2,2)\): \(\|x\|=\sqrt{1+4+4}=3\).</li>
+<li><b>שלב 3 – מרחק.</b> \(u=(4,1,3)\), \(v=(1,-3,3)\). קודם מחסרים: \(u-v=(3,4,0)\). אחר כך נורמה: \(\|u-v\|=5\).
+<div class="st">u − v   = (3, 4, 0)
+||u−v|| = √(9+16+0) = 5</div></li>
+</ol></div>
+<div class="box note"><b>מילים ומושגים</b>
+<ul><li><b>נורמה</b> \(\|x\|\) = אותו דבר כמו "אורך" \(|\bar x|\) מהרצאה 10. שני פסים = סימון של נורמה.</li>
+<li>ב-ℝ (n=1) הנורמה היא פשוט ערך מוחלט: \(\|x\|=\sqrt{x^2}=|x|\).</li></ul></div>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 10</span>
+<h2>תחום הגדרה — המתכון</h2>
+<div class="pages">עמוד 1 — הכנה לתרגילים</div>
+<p><span class="dd">תחום ההגדרה</span> של פונקציה = כל הנקודות שבהן אפשר <b>לחשב</b> את הנוסחה בלי בעיה. המחברת אומרת: "נתבונן בכל אחת מהפונקציות המרכיבות את f". כלומר: מפרקים את f לחלקים, ולכל חלק כותבים תנאי.</p>
+<div class="tw"><table>
+<tr><th>חלק בנוסחה</th><th>התנאי</th><th>למה</th></tr>
+<tr><td class="m"><span class="lnc">\(\ln(\square)\)</span></td><td class="m"><span class="lnc">\(\square>0\)</span></td><td>ln מוגדר רק על מספרים חיוביים</td></tr>
+<tr><td class="m"><span class="sq">\(\sqrt{\square}\)</span></td><td class="m"><span class="sq">\(\square\ge0\)</span></td><td>אין שורש למספר שלילי</td></tr>
+<tr><td class="m"><span class="dn">\(\frac{\cdot}{\square}\)</span></td><td class="m"><span class="dn">\(\square\neq0\)</span></td><td>אסור לחלק ב-0</td></tr>
+<tr><td class="m"><span class="sq">\(\frac{\cdot}{\sqrt{\square}}\)</span></td><td class="m"><span class="sq">\(\square>0\)</span></td><td>שורש (≥0) ועוד מכנה (≠0) ביחד ⇐ חיובי ממש</td></tr>
+</table></div>
+<p><b>מפת שלבים</b> (אותה מפה לכל שלושת התרגילים):</p>
+<ol class="map"><li>מפרקים לחלקים</li><li>תנאי לכל חלק</li><li>מעבירים אגפים</li><li>מציירים את הגבולות</li><li>בוחרים את הצד הנכון</li></ol>
+<div class="box mine"><b>דוגמה קטנה שלי (משתנה אחד, לפני שעוברים לכמה)</b>
+<p>\(g(x)=\frac{\ln x}{\sqrt{3-x}}\). ln ⇐ \(x>0\). שורש במכנה ⇐ \(3-x>0\), כלומר \(x<3\). ביחד: \(D=(0,3)\). בדיקה: \(x=1\) עובד (\(\ln1/\sqrt2=0\)); \(x=3\) לא (חילוק ב-0); \(x=-1\) לא (\(\ln\) של שלילי).</p></div>
+<div class="box rule"><b>הכלל לזכור</b>התחום = <b>חיתוך</b> של כל התנאים (כולם צריכים להתקיים ביחד — "וגם").</div>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 10</span>
+<h2>תרגיל 1: משולש במישור</h2>
+<p>\[f(x,y)=\dfrac{\ln x\cdot\ln y}{\sqrt{1-x-y}},\qquad f:\mathbb R^2\to\mathbb R\]</p>
+<p>מצאו את תחום ההגדרה.</p>
+<div class="pages">עמוד 1</div>
+<div class="sim" id="sim3"></div>
+<div class="tool"><h4>המחשה: לחץ על נקודה ובדוק את שלושת התנאים</h4>
+<svg class="pl" id="t3svg" viewBox="-60 -230 290 290" width="290" height="290" style="cursor:crosshair"></svg>
+<div class="out" id="t3out">לחץ על נקודה בציור.</div>
+<p style="font-size:14px;color:var(--muted)">הקווים המקווקווים לא שייכים לתחום (כמו "רק החלק הפנימי" במחברת).</p>
+</div>
+<div class="box note"><b>למה הצלעות לא בתחום?</b> על הציר \(x=0\): \(\ln0\) לא מוגדר. על \(y=0\): \(\ln 0\) לא מוגדר. על הישר \(x+y=1\): מכנה \(\sqrt0=0\). לכן כל שלוש הצלעות בחוץ — <b>משולש פתוח</b>.</div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 10</span>
+<h2>תרגיל 2: חצי מרחב</h2>
+<p>\[f(x,y,z)=\ln(1-x-y-z),\qquad f:\mathbb R^3\to\mathbb R\]</p>
+<div class="pages">עמוד 1</div>
+<p>עכשיו 3 משתנים, אז התחום הוא חלק מהמרחב ℝ³. התנאי היחיד: <span class="lnc">\(1-x-y-z>0\)</span>, כלומר \(z<-x-y+1\).</p>
+<p>הגבול של התחום הוא ה<span class="pl2">מישור</span> \(1-x-y-z=0\). המחברת נותנת שתי דרכים לצייר אותו:</p>
+<div class="tw"><table>
+<tr><th>דרך</th><th>מה עושים</th><th>מה יוצא כאן</th></tr>
+<tr><td>א</td><td>מציבים ערכים ומוצאים את נקודות החיתוך עם הצירים</td><td>\((1,0,0),\ (0,1,0),\ (0,0,1)\)</td></tr>
+<tr><td>ב</td><td>מציבים \(z=0\) ⇐ "עקבות" במישור xy; ואז \(x=y=0\) ⇐ החיתוך עם ציר z</td><td>\(y=-x+1\) במישור xy, ו-\(z=1\)</td></tr>
+</table></div>
+<div class="sim" id="sim4"></div>
+<div class="tool"><h4>המחשה: הזז נקודה וראה אם היא מתחת למישור</h4>
+<div class="ctrl"><label>x = <input type="range" id="t4x" min="-1" max="2" step="0.1" value="0.2"><b id="t4xv"></b></label><label>y = <input type="range" id="t4y" min="-1" max="2" step="0.1" value="0.2"><b id="t4yv"></b></label><label>z = <input type="range" id="t4z" min="-1" max="2" step="0.1" value="0.2"><b id="t4zv"></b></label></div>
+<svg class="pl" id="t4svg" viewBox="-150 -150 300 300" width="300" height="300"></svg>
+<div class="out" id="t4out"></div>
+</div>
+<div class="box rule"><b>הכלל לזכור</b>אי-שוויון לינארי ב-3 משתנים (\(ax+by+cz+d>0\)) = <b>חצי מרחב</b>: כל מה שבצד אחד של מישור. כדי לדעת איזה צד — מציבים נקודה פשוטה, למשל הראשית: \(1-0-0-0=1>0\) ✓, אז הצד של הראשית בפנים.</div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 10</span>
+<h2>תרגיל 3: פירמידה (טטרהדר)</h2>
+<p>\[f(x,y,z)=\dfrac{\ln x+\ln z}{\sqrt{y-1}}+\ln(5-x-y-z)\]</p>
+<div class="pages">עמוד 1, למטה</div>
+<p>ארבעה חלקים ⇐ ארבעה תנאים:</p>
+<div class="tw"><table>
+<tr><th>חלק</th><th>תנאי</th><th>גבול (מה מציירים)</th></tr>
+<tr><td class="m">\(\ln x\)</td><td class="lnc m">\(x>0\)</td><td>המישור \(x=0\)</td></tr>
+<tr><td class="m">\(\ln z\)</td><td class="lnc m">\(z>0\)</td><td>המישור \(z=0\)</td></tr>
+<tr><td class="m">\(\frac{\cdot}{\sqrt{y-1}}\)</td><td class="sq m">\(y>1\)</td><td>המישור \(y=1\)</td></tr>
+<tr><td class="m">\(\ln(5-x-y-z)\)</td><td class="lnc m">\(x+y+z<5\)</td><td>המישור \(x+y+z=5\)</td></tr>
+</table></div>
+<div class="sim" id="sim5"></div>
+<div class="tool"><h4>המחשה: הפירמידה ABCD. הזז נקודה ובדוק את 4 התנאים</h4>
+<div class="ctrl"><label>x = <input type="range" id="t5x" min="-1" max="5" step="0.1" value="1"><b id="t5xv"></b></label><label>y = <input type="range" id="t5y" min="0" max="6" step="0.1" value="2"><b id="t5yv"></b></label><label>z = <input type="range" id="t5z" min="-1" max="5" step="0.1" value="1"><b id="t5zv"></b></label></div>
+<svg class="pl" id="t5svg" viewBox="-160 -170 320 300" width="320" height="300"></svg>
+<div class="out" id="t5out"></div>
+</div>
+<div class="box mine"><b>בדיקה עם מספרים (שלי)</b>
+<div class="tw"><table><tr><th>תנאי</th><th class="m">\((1,2,1)\)</th><th class="m">\((2,2,2)\)</th></tr>
+<tr><td class="m">\(x>0\)</td><td>✓</td><td>✓</td></tr>
+<tr><td class="m">\(z>0\)</td><td>✓</td><td>✓</td></tr>
+<tr><td class="m">\(y>1\)</td><td>✓</td><td>✓</td></tr>
+<tr><td class="m">\(x+y+z<5\)</td><td>✓ (4)</td><td>✗ (6)</td></tr>
+<tr><td>מסקנה</td><td class="ok">בתחום</td><td class="bad">מחוץ לתחום</td></tr></table></div>
+<p>ובנקודה הראשונה: \(f(1,2,1)=\frac{0+0}{1}+\ln1=0\).</p></div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 10</span>
+<h2>קווי / משטחי רמה — ודוגמה y − x</h2>
+<div class="pages">עמוד 2, למעלה</div>
+<div class="box rule"><b>הגדרה</b><span class="lv">משטח הרמה c</span> של \(f:\mathbb{R}^n\to\mathbb{R}\) הוא הקבוצה \(\{(x_1,\dots,x_n)\in\mathbb{R}^n : f(x_1,\dots,x_n)=c\}\).</div>
+<p>זה אותו מושג כמו "קו גובה" מההרצאה. עם 2 משתנים זה בדרך כלל <b>קו</b>, ועם 3 משתנים <b>משטח</b>. בציור במחברת: הפרבולואיד \(f=x^2+y^2\) ומתחתיו המעגלים \(c=1,2,3\) (קווי הרמה).</p>
+<div class="box mine"><b>תרגיל 1: \(f(x,y)=y-x\), עם מספרים</b>
+<ol>
+<li><b>שלב 1.</b> כותבים \(f=c\): \(y-x=c\), כלומר \(y=x+c\).</li>
+<li><b>שלב 2.</b> \(c=0\): \(y=x\). הנקודות \((0,0),(1,1),(2,2)\): \(f=0\) בכולן.</li>
+<li><b>שלב 3.</b> \(c=1\): \(y=x+1\). למשל \((0,1)\): \(1-0=1\) ✓. \(c=-1\): \(y=x-1\).</li>
+<li><b>שלב 4.</b> כל קווי הרמה הם <b>ישרים מקבילים עם שיפוע 1</b>. כל c נותן ישר אחר (אף פעם לא ריק).</li>
+<li><b>שלב 5 – הגרף.</b> הגרף \(z=y-x\) הוא <b>מישור</b> משופע. קווי הרמה הם ה"חתכים" שלו בגבהים שונים.</li>
+</ol></div>
+<div class="tool"><h4>המחשה: קווי הרמה של y − x</h4>
+<div class="ctrl"><label>c = <input type="range" id="t6c" min="-3" max="3" step="0.5" value="1"><b id="t6cv" class="lv"></b></label></div>
+<svg class="pl" id="t6svg" viewBox="-150 -150 300 300" width="280" height="280"></svg>
+<div class="out" id="t6out"></div>
+</div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 10</span>
+<h2>משטחי רמה: פרבולואידים וספירות</h2>
+<div class="pages">עמוד 2</div>
+<h3>תרגיל 2: \(f(x,y,z)=\dfrac{2z}{x^2+y^2}\)</h3>
+<div class="box mine"><b>עם מספרים לפני הכלל</b>
+<ol>
+<li><b>שלב 1.</b> \(f(1,0,1)=\frac{2}{1}=2\). גם \(f(0,1,1)=2\), וגם \(f(2,0,4)=\frac{8}{4}=2\).</li>
+<li><b>שלב 2.</b> הנקודות האלה מקיימות \(z=x^2+y^2\): \(1=1\), \(1=1\), \(4=4\). זה פרבולואיד!</li>
+<li><b>שלב 3 – הכלל.</b> \(c=\frac{2z}{x^2+y^2}\iff z=\frac c2(x^2+y^2)\). לכל c — פרבולואיד.</li>
+<li><b>שלב 4.</b> ככל ש-c גדול יותר, הפרבולואיד <b>צר יותר</b> ("סגור יותר" במחברת). c=4: \(z=2(x^2+y^2)\) עולה מהר יותר מ-c=2.</li>
+</ol></div>
+<div class="tool"><h4>המחשה: חתך במישור y=0 (רואים את הפרבולה \(z=\frac c2x^2\))</h4>
+<div class="ctrl"><label>c = <input type="range" id="t7c" min="-4" max="4" step="0.5" value="2"><b id="t7cv" class="lv"></b></label></div>
+<svg class="pl" id="t7svg" viewBox="-150 -150 300 300" width="280" height="280"></svg>
+<div class="out" id="t7out"></div>
+</div>
+<div class="box warn"><b>הערה שלי (בעדינות) — מה שהמחברת לא אומרת</b>
+<ul>
+<li>התחום של f הוא \((x,y)\neq(0,0)\) — כלומר כל המרחב <b>חוץ מציר z</b>. לכן מכל פרבולואיד צריך להוציא את הקודקוד \((0,0,0)\).</li>
+<li>\(c=0\): \(z=0\) — <b>מישור</b> (בלי הראשית), לא פרבולואיד.</li>
+<li>\(c<0\): הפרבולואיד <b>הפוך</b> (פתוח למטה), כמו בציור במחברת (יש שם גם חלק למטה).</li>
+</ul></div>
+
+<h3>תרגיל 3: \(f(x,y,z)=\ln(x^2+y^2+z^2)\)</h3>
+<div class="sim" id="sim7"></div>
+<div class="tool"><h4>המחשה: רדיוס הספירה לפי c</h4>
+<div class="ctrl"><label>c = <input type="range" id="t7bc" min="-3" max="3" step="0.25" value="0"><b id="t7bcv" class="lv"></b></label></div>
+<svg class="pl" id="t7bsvg" viewBox="-150 -150 300 300" width="260" height="260"></svg>
+<div class="out" id="t7bout"></div>
+</div>
+<div class="box note"><b>ספירות "קונצנטריות"</b> = ספירות עם <b>אותו מרכז</b> (כאן הראשית) ורדיוסים שונים — כמו שכבות של בצל. כאן כל c (גם שלילי!) נותן ספירה, כי \(e^c>0\) תמיד.</div>
+<div class="quiz" data-sec="7"></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s8">
+<span class="secno">8 / 10</span>
+<h2>גבול של פונקציה בכמה משתנים — לפי ההגדרה</h2>
+<div class="pages">עמוד 3, למעלה</div>
+<div class="box rule"><b>הגדרה</b>תהי \(f:\mathbb{R}^n\to\mathbb{R}\) מוגדרת בסביבה של \(v_0\in\mathbb{R}^n\). נאמר ש-<span class="li">L</span> הוא הגבול של f ב-<span class="v0">\(v_0\)</span>, ונכתוב \(\lim_{v\to v_0}f(v)=L\), אם לכל \(\varepsilon>0\) קיים \(\delta>0\) כך שלכל \(v\in\mathbb{R}^n\) עם \(0<\|v-v_0\|<\delta\) מתקיים \(|f(v)-L|<\varepsilon\).</div>
+<div class="box warn"><b>הערה שלי</b> במחברת כתוב \(\|v-v_0\|<\delta\) בלי "\(0<\)". בהגדרה של גבול לא בודקים את \(v_0\) עצמה (סביבה <b>מנוקבת</b>, כמו בהרצאה 14). לכן צריך \(0<\|v-v_0\|<\delta\).</div>
+<h3>ניסוח שקול: "קובייה" במקום "כדור"</h3>
+<p>לכל \(\varepsilon>0\) קיים \(\delta>0\) כך שאם <b>כל רכיב</b> קרוב: \(|x_i-x_i^0|<\delta\) לכל \(1\le i\le n\), אז \(|f(v)-L|<\varepsilon\).</p>
+<div class="box mine"><b>למה מותר להחליף כדור בקובייה? (עם מספרים — שלי)</b>
+<ol>
+<li><b>שלב 1 – כדור בתוך קובייה.</b> אם \(\|v-v_0\|<\delta\), אז כל רכיב \(|x_i-x_i^0|\le\|v-v_0\|<\delta\). לדוגמה ב-ℝ²: מרחק 0.1 ⇐ כל רכיב לכל היותר 0.1.</li>
+<li><b>שלב 2 – קובייה בתוך כדור.</b> אם כל רכיב קטן מ-\(\delta\), אז \(\|v-v_0\|<\sqrt{n}\,\delta\). ב-ℝ²: הפינה \((0.1,0.1)\) במרחק \(\approx0.141=\sqrt2\cdot0.1\).</li>
+<li><b>שלב 3 – מסקנה.</b> אם מצאנו δ לקובייה, ה-δ הזה עובד גם לכדור (שלב 1). ואם מצאנו δ לכדור, \(\delta/\sqrt n\) עובד לקובייה (שלב 2). לכן שתי ההגדרות אומרות אותו דבר.</li>
+</ol></div>
+<div class="tool"><h4>המחשה: עיגול ברדיוס δ וריבוע עם חצי-צלע δ (ב-ℝ²)</h4>
+<div class="ctrl"><label><span class="de">δ</span> = <input type="range" id="t8d" min="0.2" max="1" step="0.05" value="0.6"><b id="t8dv" class="de"></b></label></div>
+<svg class="pl" id="t8svg" viewBox="-150 -150 300 300" width="260" height="260"></svg>
+<div class="out" id="t8out"></div>
+</div>
+<div class="quiz" data-sec="8"></div>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="s9">
+<span class="secno">9 / 10</span>
+<h2>תרגיל: הוכחת גבול לפי ההגדרה</h2>
+<p>הוכיחו לפי ההגדרה:</p>
+<p>\[\lim_{(x,y,z)\to(1,2,3)}(x+2y-z)=2\]</p>
+<div class="pages">עמוד 3</div>
+<p>קודם בדיקה: אם מציבים את הנקודה, \(1+2\cdot2-3=2\). אז 2 הוא "המועמד". עכשיו צריך להוכיח לפי ההגדרה (בניסוח עם הקובייה).</p>
+<p><b>מפת שלבים</b>:</p>
+<ol class="map" id="map9"><li>מה רוצים</li><li>מסדרים לפי רכיבים</li><li>אי-שוויון המשולש</li><li>בוחרים δ</li><li>מסיימים</li></ol>
+<div class="sim" id="sim9"></div>
+<div class="box warn"><b>הערות שלי על המחברת (בעדינות)</b>
+<ul>
+<li>אחרי אי-שוויון המשולש כתוב \(|x+1|\) — צריך \(|x-1|\) (בשורה של הבחירה כבר כתוב נכון \(|x-1|<\frac\varepsilon6\)).</li>
+<li>\(\delta=\frac\varepsilon6\) עובד ונותן \(\frac{2\varepsilon}3<\varepsilon\). אפשר גם \(\delta=\frac\varepsilon4\): כל רכיב קטן <b>ממש</b> מ-δ, ולכן הסכום קטן ממש מ-\(\frac\varepsilon4+\frac{2\varepsilon}4+\frac\varepsilon4=\varepsilon\). המרצה בחר ε/6 כדי שיהיה מרווח — גם זה בסדר. אין "δ אחד נכון".</li>
+<li>המילה "רוצים" (באדום) = זה מה שאנחנו <b>שואפים</b> להראות, עוד לא הוכחנו. ההוכחה עצמה הולכת מהבחירה של δ אל המסקנה.</li>
+</ul></div>
+<div class="tool"><h4>משחק ε–δ: בודקים 3000 נקודות בקובייה סביב (1,2,3)</h4>
+<div class="ctrl"><label><span class="ep">ε</span> = <input type="range" id="t9e" min="0.1" max="2" step="0.1" value="0.6"><b id="t9ev" class="ep"></b></label><label><span class="de">δ</span> = <input type="range" id="t9d" min="0.02" max="1" step="0.02" value="0.1"><b id="t9dv" class="de"></b></label></div>
+<div class="out" id="t9out"></div>
+<p style="font-size:14px;color:var(--muted)">בתוך הקובייה הכי גרוע שיכול לקרות הוא \(|f-2|\) קרוב ל-\(4\delta\) (כש-x ו-y בקצה אחד ו-z בקצה השני). לכן כל \(\delta\le\varepsilon/4\) מספיק.</p>
+</div>
+<div class="quiz" data-sec="9"></div>
+</section>
+
+<!-- 10 -->
+<section class="sec" id="s10">
+<span class="secno">10 / 10</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>נורמה ומרחק</td><td>\(\|x\|=\sqrt{x_1^2+\dots+x_n^2}\), מרחק \(\|u-v\|\)</td></tr>
+<tr><td>תחום הגדרה</td><td>ln ⇐ &gt;0, שורש ⇐ ≥0, מכנה ⇐ ≠0, שורש במכנה ⇐ &gt;0. חיתוך של כל התנאים.</td></tr>
+<tr><td>תרגיל 1</td><td>משולש פתוח: \(x>0,\ y>0,\ x+y<1\)</td></tr>
+<tr><td>תרגיל 2</td><td>חצי מרחב מתחת למישור \(x+y+z=1\)</td></tr>
+<tr><td>תרגיל 3</td><td>פירמידה פתוחה עם קודקודים \(A(0,1,4),B(0,1,0),C(0,5,0),D(4,1,0)\)</td></tr>
+<tr><td>משטחי רמה</td><td>\(y-x\): ישרים מקבילים · \(\frac{2z}{x^2+y^2}\): פרבולואידים · \(\ln(x^2+y^2+z^2)\): ספירות ברדיוס \(e^{c/2}\)</td></tr>
+<tr><td>גבול</td><td>\(0<\|v-v_0\|<\delta\Rightarrow|f(v)-L|<\varepsilon\). אפשר כדור או קובייה.</td></tr>
+<tr><td>תרגיל הגבול</td><td>מפרקים לרכיבים, אי-שוויון המשולש, \(\delta=\varepsilon/6\).</td></tr>
+</table></div>
+<div class="quiz" data-sec="10"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+/* ---------- theme ---------- */
+(function(){let t=null;try{t=localStorage.getItem('t08-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('t08-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- bidi ---------- */
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−\-][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+/* ---------- tools ---------- */
+const P3=(x,y,z,k)=>[(y-0.5*x)*k,-z*k+0.4*x*k];
+function ax3(svg,k,mx,my,mz){const o=P3(0,0,0,k);const a=(v,c,l)=>{const e=P3(...v,k);S('line',{x1:o[0],y1:o[1],x2:e[0],y2:e[1],stroke:c,'stroke-width':1.2},svg);const t=S('text',{x:e[0]+3,y:e[1]+4,fill:c,'font-size':13},svg);t.textContent=l;};
+ a([mx,0,0],css('--x'),'x');a([0,my,0],css('--y'),'y');a([0,0,mz],css('--z'),'z');}
+const poly=(svg,pts,k,a)=>S('polygon',Object.assign({points:pts.map(p=>P3(...p,k).join(',')).join(' ')},a),svg);
+const ck=(b,txt)=>`<div>${b?'<b class="ok">✓</b>':'<b class="bad">✗</b>'} ${txt}</div>`;
+/* t3: triangle */
+let t3pt=null;
+function draw3(){const svg=t3svg;svg.innerHTML='';const k=200;
+ S('line',{x1:-55,y1:0,x2:225,y2:0,stroke:css('--muted')},svg);S('line',{x1:0,y1:55,x2:0,y2:-225,stroke:css('--muted')},svg);
+ S('polygon',{points:`0,0 ${k},0 0,${-k}`,fill:css('--c-dd'),'fill-opacity':0.18,stroke:'none'},svg);
+ S('polyline',{points:`0,0 ${k},0 0,${-k} 0,0`,fill:'none',stroke:css('--c-dd'),'stroke-width':2,'stroke-dasharray':'6 5'},svg);
+ [['x',220,14],['y',6,-215],['1',k-4,16],['1',-14,-k+4]].forEach(([t,x,y])=>{const e=S('text',{x,y,fill:css('--muted'),'font-size':13},svg);e.textContent=t;});
+ const lb=S('text',{x:70,y:-120,fill:css('--c-dd'),'font-size':13},svg);lb.textContent='x + y = 1';
+ if(t3pt){const [x,y]=t3pt;S('circle',{cx:x*k,cy:-y*k,r:6,fill:css('--c-v0')},svg);
+  const c1=x>0,c2=y>0,c3=1-x-y>0;let o=`נקודה ${LT('('+x+', '+y+')')}:`+ck(c1,'ln x ⇐ '+LT('x = '+x+' > 0'))+ck(c2,'ln y ⇐ '+LT('y = '+y+' > 0'))+ck(c3,'שורש במכנה ⇐ '+LT('1 − x − y = '+f3(1-x-y)+' > 0'));
+  o+=(c1&&c2&&c3)?`<b class="ok">בתחום.</b> ${LT('f = '+f3(Math.log(x)*Math.log(y)/Math.sqrt(1-x-y)))}`:'<b class="bad">מחוץ לתחום</b> — לפחות תנאי אחד נכשל.';
+  t3out.innerHTML=o;fixBidi(t3out);}}
+t3svg.addEventListener('click',e=>{const p=t3svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(t3svg.getScreenCTM().inverse());t3pt=[Math.round(q.x/200*20)/20,Math.round(-q.y/200*20)/20];draw3();});
+/* t4: half space */
+function draw4(){const x=+t4x.value,y=+t4y.value,z=+t4z.value,svg=t4svg;svg.innerHTML='';const k=80;t4xv.textContent=x.toFixed(1);t4yv.textContent=y.toFixed(1);t4zv.textContent=z.toFixed(1);
+ ax3(svg,k,1.7,1.7,1.7);poly(svg,[[1,0,0],[0,1,0],[0,0,1]],k,{fill:css('--c-pl2'),'fill-opacity':0.3,stroke:css('--c-pl2'),'stroke-width':2});
+ const v=1-x-y-z,ok=v>0;const p=P3(x,y,z,k),b=P3(x,y,0,k);S('line',{x1:p[0],y1:p[1],x2:b[0],y2:b[1],stroke:css('--muted'),'stroke-dasharray':'3 3'},svg);
+ S('circle',{cx:p[0],cy:p[1],r:6,fill:ok?css('--c-ok'):css('--c-bad')},svg);
+ t4out.innerHTML=`${LT('1 − x − y − z = '+f3(v))} ⇐ `+(ok?`<b class="ok">בתחום</b> (מתחת למישור). ${LT('f = ln('+f3(v)+') = '+f3(Math.log(v)))}`:(Math.abs(v)<1e-9?'<b class="bad">על המישור</b> — ln 0 לא מוגדר.':'<b class="bad">מעל המישור</b> — ln של שלילי לא מוגדר.'));fixBidi(t4out);}
+/* t5: tetrahedron */
+function draw5(){const x=+t5x.value,y=+t5y.value,z=+t5z.value,svg=t5svg;svg.innerHTML='';const k=26;t5xv.textContent=x.toFixed(1);t5yv.textContent=y.toFixed(1);t5zv.textContent=z.toFixed(1);
+ ax3(svg,k,5.5,6.2,5.3);const A=[0,1,4],B=[0,1,0],C=[0,5,0],D=[4,1,0];const g=css('--c-pl2');
+ poly(svg,[A,C,D],k,{fill:g,'fill-opacity':0.28,stroke:g,'stroke-width':1.5});poly(svg,[A,B,D],k,{fill:g,'fill-opacity':0.12,stroke:g,'stroke-width':1.2});
+ S('line',{x1:P3(...B,k)[0],y1:P3(...B,k)[1],x2:P3(...C,k)[0],y2:P3(...C,k)[1],stroke:g,'stroke-dasharray':'4 3'},svg);
+ [['A',A],['B',B],['C',C],['D',D]].forEach(([n,v])=>{const p=P3(...v,k);S('circle',{cx:p[0],cy:p[1],r:3,fill:css('--ink')},svg);const t=S('text',{x:p[0]+5,y:p[1]-5,fill:css('--ink'),'font-size':13,'font-weight':700},svg);t.textContent=n;});
+ const c=[x>0,z>0,y>1,x+y+z<5],ok=c.every(Boolean);const p=P3(x,y,z,k),b=P3(x,y,0,k);
+ S('line',{x1:p[0],y1:p[1],x2:b[0],y2:b[1],stroke:css('--muted'),'stroke-dasharray':'3 3'},svg);S('circle',{cx:p[0],cy:p[1],r:6,fill:ok?css('--c-ok'):css('--c-bad')},svg);
+ t5out.innerHTML=`נקודה ${LT('('+x.toFixed(1)+', '+y.toFixed(1)+', '+z.toFixed(1)+')')}:`+ck(c[0],LT('x > 0'))+ck(c[1],LT('z > 0'))+ck(c[2],LT('y > 1'))+ck(c[3],LT('x + y + z = '+f3(x+y+z)+' < 5'))+(ok?'<b class="ok">בתוך הפירמידה ⇐ בתחום.</b>':'<b class="bad">מחוץ לתחום.</b>');fixBidi(t5out);}
+/* t6: lines y = x + c */
+function draw6(){const c=+t6c.value,svg=t6svg;svg.innerHTML='';t6cv.textContent=c;axes(svg,145);const k=40;
+ for(let cc=-3;cc<=3;cc+=1)S('line',{x1:-145,y1:-(-145/k+cc)*k,x2:145,y2:-(145/k+cc)*k,stroke:css('--line'),'stroke-width':1},svg);
+ S('line',{x1:-145,y1:-(-145/k+c)*k,x2:145,y2:-(145/k+c)*k,stroke:css('--c-level'),'stroke-width':3},svg);
+ S('circle',{cx:0,cy:-c*k,r:5,fill:css('--c-level')},svg);
+ t6out.innerHTML=`קו הרמה: ${LT('y = x '+(c<0?'− '+(-c):'+ '+c))}. הוא חותך את ציר y בנקודה ${LT('(0, '+c+')')}. בדיקה בנקודה ${LT('(1, '+(1+c)+')')}: ${LT('y − x = '+(1+c)+' − 1 = '+c)} ✓`;fixBidi(t6out);}
+/* t7: parabola section */
+function draw7(){const c=+t7c.value,svg=t7svg;svg.innerHTML='';t7cv.textContent=c;axes(svg,145,'x','z');const k=40;
+ const par=(cc,col,w)=>{let d='';for(let i=0;i<=120;i++){const x=-3.6+7.2*i/120,z=cc/2*x*x;if(Math.abs(z)>3.8)continue;d+=(d?'L':'M')+(x*k).toFixed(1)+','+(-z*k).toFixed(1);}if(d)S('path',{d,fill:'none',stroke:col,'stroke-width':w},svg);};
+ [1,2,4,-2].forEach(cc=>par(cc,css('--line'),1));
+ if(c===0)S('line',{x1:-145,y1:0,x2:145,y2:0,stroke:css('--c-level'),'stroke-width':3},svg);else par(c,css('--c-level'),3);
+ S('circle',{cx:0,cy:0,r:5,fill:css('--card'),stroke:css('--ink')},svg);
+ t7out.innerHTML=c===0?`${LT('c = 0')}: ${LT('z = 0')} — המישור xy (בלי הראשית).`:`${LT('z = '+f3(c/2)+'·(x² + y²)')} — פרבולואיד ${c>0?'פתוח למעלה':'פתוח למטה'}. ב-${LT('x = 1')} הגובה הוא ${LT(f3(c/2))}. העיגול הריק = הקודקוד לא בתחום.`;fixBidi(t7out);}
+/* t7b: spheres */
+function draw7b(){const c=+t7bc.value,svg=t7bsvg;svg.innerHTML='';t7bcv.textContent=c;axes(svg,145);const k=30;
+ [-2,-1,0,1,2].forEach(cc=>S('circle',{cx:0,cy:0,r:Math.exp(cc/2)*k,fill:'none',stroke:css('--line')},svg));
+ const r=Math.exp(c/2);S('circle',{cx:0,cy:0,r:r*k,fill:'none',stroke:css('--c-level'),'stroke-width':3},svg);
+ t7bout.innerHTML=`רדיוס ${LT('√(e^c) = e^(c/2) = '+f3(r))}. בדיקה בנקודה ${LT('('+f3(r)+', 0, 0)')}: ${LT('ln('+f3(r*r)+') = '+f3(Math.log(r*r)))} ✓`;fixBidi(t7bout);}
+/* t8: ball vs box */
+function draw8(){const d=+t8d.value,svg=t8svg;svg.innerHTML='';t8dv.textContent=d.toFixed(2);axes(svg,145);const k=130;
+ S('rect',{x:-d*k,y:-d*k,width:2*d*k,height:2*d*k,fill:css('--c-de'),'fill-opacity':0.08,stroke:css('--c-de'),'stroke-width':2,'stroke-dasharray':'6 4'},svg);
+ S('circle',{cx:0,cy:0,r:d*k,fill:css('--c-de'),'fill-opacity':0.15,stroke:css('--c-de'),'stroke-width':2.5},svg);
+ S('circle',{cx:0,cy:0,r:Math.SQRT2*d*k,fill:'none',stroke:css('--muted'),'stroke-dasharray':'2 4'},svg);
+ S('circle',{cx:d*k,cy:-d*k,r:4,fill:css('--c-v0')},svg);S('circle',{cx:0,cy:0,r:3.5,fill:css('--ink')},svg);
+ t8out.innerHTML=`העיגול (מלא) ברדיוס ${LT(d.toFixed(2))} נמצא בתוך הריבוע (מקווקו). הפינה ${LT('('+d.toFixed(2)+', '+d.toFixed(2)+')')} במרחק ${LT('√2·'+d.toFixed(2)+' ≈ '+f3(Math.SQRT2*d))} — לכן הריבוע בתוך העיגול האפור ברדיוס ${LT('√2·δ')}.`;fixBidi(t8out);}
+/* t9: eps-delta box */
+function draw9(){const e=+t9e.value,d=+t9d.value;t9ev.textContent=e.toFixed(1);t9dv.textContent=d.toFixed(2);let seed=777,mx=0,bad=0,worst=null;const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647*2-1;};
+ for(let i=0;i<3000;i++){const x=1+d*r(),y=2+d*r(),z=3+d*r();const v=Math.abs(x+2*y-z-2);if(v>mx){mx=v;worst=[x,y,z];}if(v>=e)bad++;}
+ t9out.innerHTML=`הכי רחוק שנמצא: ${LT('|f − 2| = '+mx.toFixed(3))} בנקודה ${LT('('+worst.map(v=>v.toFixed(3)).join(', ')+')')}<br>החסם מההוכחה: ${LT('4δ = '+f3(4*d))} · נקודות שנכשלו: ${LT(bad)} ⇐ `+(bad?'<b class="bad">δ גדול מדי</b>':'<b class="ok">כל הנקודות בתוך ε ✓</b>')+`<br>ההוכחה בוחרת ${LT('δ = ε/6 = '+f3(e/6))}.`;fixBidi(t9out);}
+/* ---------- sims ---------- */
+const SIMS={
+sim3:{title:'פתרון צעד-צעד, עם פאנל "מצב" (התנאים שנאספו)',steps:[
+ {t:'מפרקים את f לחלקים: \\(\\ln x\\), \\(\\ln y\\), ושורש במכנה \\(\\sqrt{1-x-y}\\).',s:'עוד אין תנאים.'},
+ {t:'\\(\\ln x\\) מוגדר רק כש-\\(x>0\\).',s:'<span class="lnc">\\(x>0\\)</span>'},
+ {t:'\\(\\ln y\\) מוגדר רק כש-\\(y>0\\).',s:'<span class="lnc">\\(x>0\\)</span>, <span class="lnc">\\(y>0\\)</span>'},
+ {t:'שורש במכנה: צריך ≥0 (שורש) וגם ≠0 (מכנה), ביחד \\(>0\\).',s:'<span class="lnc">\\(x>0\\)</span>, <span class="lnc">\\(y>0\\)</span>, <span class="sq">\\(1-x-y>0\\)</span>'},
+ {t:'מעבירים אגפים בתנאי השלישי: \\(y<-x+1\\). זה "מתחת לישר" \\(y=-x+1\\).',s:'\\(x>0,\\ y>0,\\ y<-x+1\\)'},
+ {t:'מציירים: \\(x>0\\) = מימין לציר y. \\(y>0\\) = מעל ציר x. \\(y<1-x\\) = מתחת לישר. החיתוך הוא משולש עם קודקודים \\((0,0),(1,0),(0,1)\\) — רק הפנים שלו.',s:'<span class="ans">\\(D=\\{(x,y): x>0,\\ y>0,\\ x+y<1\\}\\)</span> — משולש פתוח'}]},
+sim4:{title:'פתרון צעד-צעד: ציור המישור ובחירת הצד',steps:[
+ {t:'התנאי מ-ln: \\(1-x-y-z>0\\). מעבירים אגפים.',s:'\\(z<-x-y+1\\)'},
+ {t:'הגבול הוא המישור \\(1-x-y-z=0\\). דרך ב: מציבים \\(z=0\\) ⇐ \\(1-x-y=0\\) ⇐ הישר \\(y=-x+1\\) במישור xy.',s:'עקבות במישור xy: \\(y=-x+1\\)'},
+ {t:'מציבים \\(x=0,y=0\\) כדי למצוא את החיתוך עם ציר z: \\(1-0-0-z=0\\).',s:'\\(z=1\\) ⇐ הנקודה \\((0,0,1)\\)'},
+ {t:'שלוש נקודות על הצירים: \\((1,0,0),(0,1,0),(0,0,1)\\). מחברים אותן — זה המשולש שבציור, חלק מהמישור.',s:'המישור עובר דרך שלוש הנקודות'},
+ {t:'איזה צד? \\(z<\\dots\\) = מתחת למישור. בדיקה עם הראשית: \\(1-0>0\\) ✓, והראשית אכן מתחת.',s:'<span class="ans">D = חצי המרחב שמתחת למישור \\(x+y+z=1\\)</span>'}]},
+sim5:{title:'פתרון צעד-צעד: מציאת הקודקודים A, B, C, D',steps:[
+ {t:'ארבעה תנאים: \\(x>0\\), \\(z>0\\), \\(y>1\\), \\(x+y+z<5\\). כל תנאי = צד אחד של מישור.',s:'\\(x>0,\\ z>0,\\ y>1,\\ x+y+z<5\\)'},
+ {t:'קודקוד = נקודה שבה <b>שלושה</b> מהמישורים נפגשים. B: \\(x=0,\\ z=0,\\ y=1\\).',s:'\\(B=(0,1,0)\\)'},
+ {t:'C: \\(x=0,\\ z=0\\) והמישור המשופע: \\(0+y+0=5\\).',s:'\\(B=(0,1,0),\\ C=(0,5,0)\\)'},
+ {t:'D: \\(y=1,\\ z=0\\) והמישור המשופע: \\(x+1+0=5\\Rightarrow x=4\\).',s:'\\(\\dots,\\ D=(4,1,0)\\)'},
+ {t:'A: \\(x=0,\\ y=1\\) והמישור המשופע: \\(0+1+z=5\\Rightarrow z=4\\).',s:'\\(A=(0,1,4)\\)'},
+ {t:'הקודקודים זהים למחברת. הישר הירוק במחברת \\(y=-x+5\\) הוא העקבות של המישור המשופע במישור xy (מציבים z=0), ו-\\(y=1\\) הוא העקבות של המישור \\(y=1\\).',s:'עקבות: \\(y=-x+5\\) ו-\\(y=1\\)'},
+ {t:'התחום: הפנים של הפירמידה (טטרהדר) עם ארבעת הקודקודים. כל הפאות לא בתחום (בכל פאה אחד התנאים הופך לשוויון).',s:'<span class="ans">D = פנים הטטרהדר \\(A(0,1,4),B(0,1,0),C(0,5,0),D(4,1,0)\\)</span>'}]},
+sim7:{title:'פתרון צעד-צעד: \\(\\ln(x^2+y^2+z^2)=c\\)',steps:[
+ {t:'תחום: \\(x^2+y^2+z^2>0\\), כלומר כל המרחב חוץ מהראשית.',s:'\\(D=\\mathbb R^3\\setminus\\{0\\}\\)'},
+ {t:'כותבים \\(f=c\\).',s:'\\(c=\\ln(x^2+y^2+z^2)\\)'},
+ {t:'כדי להיפטר מ-ln מפעילים \\(e^{(\\cdot)}\\) על שני האגפים (\\(e^{\\ln a}=a\\)).',s:'\\(e^c=x^2+y^2+z^2\\)'},
+ {t:'זו ספירה סביב הראשית. הרדיוס הוא השורש של אגף ימין.',s:'רדיוס \\(\\sqrt{e^c}=e^{c/2}\\)'},
+ {t:'עם מספרים: \\(c=0\\) ⇐ רדיוס 1. \\(c=2\\) ⇐ רדיוס \\(e\\approx2.72\\). \\(c=-2\\) ⇐ רדיוס \\(e^{-1}\\approx0.37\\).',s:'<span class="ans">ספירות קונצנטריות ברדיוס \\(e^{c/2}\\), לכל \\(c\\in\\mathbb R\\)</span>'}]},
+sim9:{title:'ההוכחה צעד-צעד, עם \\(\\varepsilon=0.6\\)',steps:[
+ {m:0,t:'יהי \\(\\varepsilon>0\\). רוצים: למצוא δ כך שאם כל רכיב קרוב (פחות מ-δ), אז \\(|x+2y-z-2|<\\varepsilon\\).',s:'רוצים: \\(|x+2y-z-2|<\\varepsilon\\)'},
+ {m:1,t:'מסדרים את הביטוי כך שיופיעו ההפרשים מהנקודה \\((1,2,3)\\): \\(x-1\\), \\(y-2\\), \\(z-3\\). בדיקה: \\((x-1)+2(y-2)+(3-z)=x+2y-z-1-4+3=x+2y-z-2\\) ✓',s:'\\(|x+2y-z-2|=|(x-1)+2(y-2)+(3-z)|\\)'},
+ {m:2,t:'אי-שוויון המשולש: \\(|a+b+c|\\le|a|+|b|+|c|\\). שימו לב \\(|3-z|=|z-3|\\).',s:'\\(\\le|x-1|+2|y-2|+|z-3|\\)'},
+ {m:3,t:'בוחרים \\(\\delta=\\frac\\varepsilon6\\). עם המספרים: \\(\\delta=0.1\\). אז כל רכיב קטן מ-0.1.',s:'\\(|x-1|,\\ |y-2|,\\ |z-3|<\\tfrac\\varepsilon6=0.1\\)'},
+ {m:4,t:'מציבים בחסם: \\(\\frac\\varepsilon6+2\\cdot\\frac\\varepsilon6+\\frac\\varepsilon6=\\frac{4\\varepsilon}6=\\frac{2\\varepsilon}3<\\varepsilon\\).',s:'\\(<\\tfrac{2\\varepsilon}3=0.4<0.6\\) ✓'},
+ {m:4,t:'בדיקה בנקודה \\((1.05,\\,1.95,\\,3.08)\\): \\(f=1.05+3.9-3.08=1.87\\), אז \\(|f-2|=0.13\\). והחסם: \\(0.05+2(0.05)+0.08=0.23<0.4\\) ✓',s:'<span class="ans">\\(\\displaystyle\\lim_{(x,y,z)\\to(1,2,3)}(x+2y-z)=2\\)</span>'}]}
+};
+/* ---------- quiz ---------- */
+const Q={
+1:[
+ {q:'כמה זה \\(\\|(6,8)\\|\\)?',o:['14','10','100','48'],a:1,h:'\\(\\sqrt{36+64}\\).',e:'\\(\\sqrt{100}=10\\).'},
+ {q:'מה המרחק בין \\(u=(2,5,1)\\) ל-\\(v=(0,1,-3)\\)?',o:['\\(6\\)','\\(\\sqrt{12}\\)','\\(\\sqrt{56}\\)','\\(10\\)'],a:0,h:'קודם \\(u-v\\), אחר כך נורמה.',e:'\\(u-v=(2,4,4)\\), \\(\\sqrt{4+16+16}=6\\).'},
+ {q:'ב-ℝ (משתנה אחד), למה שווה \\(\\|x\\|\\)?',o:['ל-\\(x^2\\), הריבוע של המספר','ל-\\(x\\) עצמו, כולל הסימן','ל-\\(|x|\\), הערך המוחלט','ל-\\(\\sqrt x\\), השורש של המספר'],a:2,h:'\\(\\sqrt{x^2}=?\\)',e:'\\(\\sqrt{x^2}=|x|\\).'}],
+2:[
+ {q:'מה התנאי עבור \\(\\sqrt{\\square}\\) (לא במכנה)?',o:['\\(\\square>0\\), חיובי ממש','\\(\\square\\neq0\\), שונה מאפס','\\(\\square\\le0\\), אי-חיובי','\\(\\square\\ge0\\), אי-שלילי'],a:3,h:'מותר להוציא שורש מ-0?',e:'\\(\\sqrt0=0\\) מוגדר. רק שלילי אסור.'},
+ {q:'מה התנאי עבור \\(\\frac{1}{\\sqrt{\\square}}\\)?',o:['\\(\\square>0\\), כי צריך גם שורש וגם מכנה','\\(\\square\\ge0\\), כי זה התנאי של שורש','\\(\\square\\neq0\\), כי זה התנאי של מכנה','\\(\\square<0\\), כי השורש במכנה הופך סימן'],a:0,h:'שני תנאים יחד: ≥0 ו-≠0.',e:'≥0 וגם ≠0 ⇐ \\(>0\\).'},
+ {q:'מה התחום של \\(g(x)=\\frac{\\ln x}{\\sqrt{3-x}}\\)?',o:['\\([0,3]\\)','\\((0,3]\\)','\\((0,3)\\)','\\((-\\infty,3)\\)'],a:2,h:'ln ⇐ x>0. שורש במכנה ⇐ 3−x>0.',e:'\\(x>0\\) וגם \\(x<3\\).'},
+ {q:'איך משלבים את התנאים של כל החלקים?',o:['לוקחים איחוד: מספיק שתנאי אחד מתקיים','לוקחים חיתוך: כל התנאים צריכים להתקיים','לוקחים רק את התנאי הכי חזק מביניהם','לוקחים רק את התנאי של החלק הראשון'],a:1,h:'f צריכה להיות מוגדרת — כל חלק שלה.',e:'כל החלקים צריכים להיות מוגדרים בו-זמנית ⇐ חיתוך.'}],
+3:[
+ {q:'האם \\((0.5,0.5)\\) בתחום של תרגיל 1?',o:['כן, כל שלושת התנאים מתקיימים','לא, כי \\(\\ln0.5\\) שלילי','לא, כי \\(1-x-y=0\\) והמכנה מתאפס','לא, כי \\(y\\) לא קטן מ-\\(x\\)'],a:2,h:'חשב \\(1-0.5-0.5\\).',e:'\\(1-0.5-0.5=0\\) ⇐ חילוק ב-0. הנקודה על הצלע, לא בתחום.'},
+ {q:'למה ln שלילי לא מפריע כאן (למשל \\(\\ln0.2<0\\))?',o:['כי ln מוגדר לכל מספר שונה מאפס','כי התנאי הוא על הקלט של ln, לא על הפלט','כי המכנה מבטל את הסימן השלילי','כי מכפלה של שני שליליים חיובית'],a:1,h:'מה צריך להיות חיובי — מה שבתוך ln, או התוצאה?',e:'ln דורש \\(x>0\\). הערך \\(\\ln x\\) יכול להיות כל מספר.'},
+ {q:'איזו נקודה בתחום של תרגיל 1?',o:['\\((0.2,0.3)\\)','\\((0,0.5)\\)','\\((0.6,0.6)\\)','\\((-0.1,0.2)\\)'],a:0,h:'בדוק x>0, y>0, x+y<1.',e:'\\(0.2>0,\\ 0.3>0,\\ 0.5<1\\) ✓.'},
+ {q:'מה הצורה של התחום בתרגיל 1?',o:['משולש סגור, כולל כל הצלעות','רבע מישור, כל x>0 ו-y>0','משולש פתוח, בלי הצלעות','חצי מישור מתחת לישר x+y=1'],a:2,h:'שלושה תנאים חזקים (>).',e:'שלוש צלעות, כולן בחוץ ⇐ משולש פתוח.'}],
+4:[
+ {q:'איפה המישור \\(1-x-y-z=0\\) חותך את ציר y?',o:['\\((0,-1,0)\\)','\\((1,1,0)\\)','\\((0,0,1)\\)','\\((0,1,0)\\)'],a:3,h:'הצב \\(x=0,\\ z=0\\).',e:'\\(1-y=0\\Rightarrow y=1\\).'},
+ {q:'הנקודה \\((1,1,1)\\) — בתחום של \\(\\ln(1-x-y-z)\\)?',o:['כן, היא מתחת למישור','לא, היא מעל המישור','לא, היא בדיוק על המישור','כן, היא על אחד הצירים'],a:1,h:'\\(1-1-1-1=?\\)',e:'\\(-2<0\\) ⇐ מעל המישור, ln של שלילי.'},
+ {q:'מה עושה "דרך ב" במחברת?',o:['מציבה z=0 כדי לקבל את הישר במישור xy','מחשבת את הנורמל של המישור בעזרת מכפלה','מציבה ערכים אקראיים ובודקת את הסימן','פותרת את המשוואה עבור x בלבד'],a:0,h:'"נציב z=0 ונקבל את כל ערכי המישור שנמצאים על מישור xy".',e:'z=0 נותן את העקבות \\(y=-x+1\\), ואז x=y=0 נותן z=1.'},
+ {q:'למה הראשית עוזרת לבחור צד?',o:['כי הראשית תמיד נמצאת על המישור','כי הראשית תמיד מחוץ לכל תחום','כי קל להציב בה, והיא לא על המישור','כי ln(0) מוגדר רק בראשית'],a:2,h:'\\(1-0-0-0=?\\)',e:'מקבלים 1>0, אז הצד של הראשית הוא התחום.'}],
+5:[
+ {q:'איזה תנאי נותן החלק \\(\\frac{\\cdot}{\\sqrt{y-1}}\\)?',o:['\\(y\\ge1\\)','\\(y\\neq1\\)','\\(y>0\\)','\\(y>1\\)'],a:3,h:'שורש במכנה ⇐ חיובי ממש.',e:'\\(y-1>0\\).'},
+ {q:'מה הקודקוד D (במישור y=1, z=0)?',o:['\\((4,1,0)\\)','\\((5,1,0)\\)','\\((0,1,4)\\)','\\((4,0,1)\\)'],a:0,h:'\\(x+1+0=5\\).',e:'\\(x=4\\).'},
+ {q:'הנקודה \\((1,3,0.5)\\) — בתחום?',o:['לא, כי התנאי \\(y>1\\) נכשל כאן','כן, כל ארבעת התנאים מתקיימים','לא, כי \\(x+y+z\\) גדול מ-5','לא, כי \\(z\\) קטן מ-1 ולכן נכשל'],a:1,h:'\\(1>0,\\ 0.5>0,\\ 3>1,\\ 4.5<5\\).',e:'כל ארבעת התנאים ✓.'},
+ {q:'למה הנקודה B=(0,1,0) <b>לא</b> בתחום?',o:['כי היא מעל המישור המשופע','כי שם x=0, ו-\\(\\ln 0\\) לא מוגדר','כי היא רחוקה מדי מהראשית במרחב','כי היא על ציר z, מחוץ לפירמידה'],a:1,h:'מה קורה ל-\\(\\ln x\\) כש-x=0?',e:'כל הקודקודים והפאות לא בתחום — שם תנאי הופך לשוויון.'}],
+6:[
+ {q:'מהו קו הרמה \\(c=2\\) של \\(f=y-x\\)?',o:['\\(y=x+2\\)','\\(y=x-2\\)','\\(y=2x\\)','\\(y=-x+2\\)'],a:0,h:'\\(y-x=2\\).',e:'מעבירים x: \\(y=x+2\\).'},
+ {q:'מה הקשר בין כל קווי הרמה של \\(y-x\\)?',o:['כולם עוברים דרך הראשית','כולם מעגלים עם אותו מרכז','כולם ישרים מקבילים עם שיפוע 1','כולם ישרים מקבילים עם שיפוע −1'],a:2,h:'\\(y=x+c\\) — מה השיפוע?',e:'שיפוע 1 לכל c, רק החיתוך עם ציר y משתנה.'},
+ {q:'איך נראה הגרף \\(z=y-x\\)?',o:['פרבולואיד שפתוח כלפי מעלה','מישור משופע במרחב','ספירה סביב הראשית','קו ישר במישור xy'],a:1,h:'משוואה לינארית ב-x, y, z.',e:'\\(x-y+z=0\\) — משוואת מישור.'},
+ {q:'משטח רמה של \\(f:\\mathbb R^3\\to\\mathbb R\\) הוא בדרך כלל:',o:['נקודה','קו','אזור תלת-ממדי מלא','משטח'],a:3,h:'משוואה אחת עם 3 משתנים.',e:'לכן קוראים לזה "משטח רמה".'}],
+7:[
+ {q:'מה משטח הרמה \\(c=4\\) של \\(\\frac{2z}{x^2+y^2}\\)?',o:['\\(z=4(x^2+y^2)\\)','\\(z=8(x^2+y^2)\\)','\\(z=2(x^2+y^2)\\)','\\(z=\\frac12(x^2+y^2)\\)'],a:2,h:'\\(z=\\frac c2(x^2+y^2)\\).',e:'\\(\\frac42=2\\).'},
+ {q:'מה קורה לפרבולואיד כש-c גדל?',o:['הוא נעשה רחב יותר ונמוך יותר','הוא נעשה צר יותר ועולה מהר יותר','הוא זז למעלה בלי לשנות צורה','הוא מתהפך ונפתח כלפי מטה'],a:1,h:'המקדם \\(\\frac c2\\) גדל.',e:'מקדם גדול ⇐ z עולה מהר ⇐ צר ("סגור יותר").'},
+ {q:'מה הרדיוס של משטח הרמה \\(c=2\\) של \\(\\ln(x^2+y^2+z^2)\\)?',o:['\\(e^2\\)','\\(\\sqrt2\\)','\\(2\\)','\\(e\\)'],a:3,h:'רדיוס \\(e^{c/2}\\).',e:'\\(e^{2/2}=e\\approx2.72\\).'},
+ {q:'למה גם \\(c=-3\\) נותן ספירה ב-\\(\\ln(x^2+y^2+z^2)\\)?',o:['כי \\(e^{-3}>0\\), אז יש רדיוס חיובי','כי ln של מספר שלילי מוגדר כאן','כי הספירה עוברת דרך הראשית','כי עבור c שלילי הרדיוס הוא \\(-3\\)'],a:0,h:'\\(x^2+y^2+z^2=e^{-3}\\).',e:'\\(e^{-3}\\approx0.05>0\\), רדיוס \\(e^{-1.5}\\approx0.22\\).'}],
+8:[
+ {q:'למה בהגדרת הגבול צריך \\(0<\\|v-v_0\\|\\)?',o:['כדי לא לבדוק את \\(v_0\\) עצמה','כדי שהנורמה תהיה מוגדרת היטב','כדי ש-δ יהיה חיובי ממש תמיד','כדי ש-f תהיה רציפה ב-\\(v_0\\)'],a:0,h:'מתי \\(\\|v-v_0\\|=0\\)?',e:'רק כש-\\(v=v_0\\). גבול לא תלוי בערך בנקודה.'},
+ {q:'אם \\(\\|v-v_0\\|<0.1\\) ב-ℝ², מה ידוע על כל רכיב?',o:['כל רכיב קטן מ-0.05','כל רכיב קטן מ-\\(0.1\\sqrt2\\)','כל רכיב קטן מ-0.1','לא ידוע כלום על הרכיבים'],a:2,h:'\\(|x_i-x_i^0|\\le\\|v-v_0\\|\\).',e:'רכיב אחד ≤ האורך כולו (כמו ניצב ≤ יתר).'},
+ {q:'אם כל רכיב קטן מ-0.1 ב-ℝ², כמה גדול יכול להיות המרחק?',o:['עד 0.1','עד 0.2','עד 0.01','עד \\(\\sqrt2\\cdot0.1\\approx0.141\\)'],a:3,h:'הפינה \\((0.1,0.1)\\).',e:'\\(\\sqrt{0.01+0.01}=0.1\\sqrt2\\).'},
+ {q:'למה ההגדרה עם "קובייה" שקולה להגדרה עם "כדור"?',o:['כי בממד 2 ומעלה עיגול וריבוע הם אותה קבוצה','כי כדור בתוך קובייה, וקובייה בתוך כדור גדול יותר','כי δ תמיד שווה ל-ε בשתי ההגדרות','כי הנורמה תמיד שווה לסכום כל הרכיבים'],a:1,h:'אפשר להקטין את δ כדי לעבור מאחת לשנייה.',e:'ריבוע בחצי-צלע δ ⊆ עיגול ברדיוס \\(\\sqrt n\\delta\\), ועיגול ברדיוס δ ⊆ ריבוע.'}],
+9:[
+ {q:'למה כותבים \\(x+2y-z-2=(x-1)+2(y-2)+(3-z)\\)?',o:['כדי שהביטוי יהיה קצר יותר לחישוב','כדי לקבל ביטוי שתמיד חיובי','כדי שיופיעו ההפרשים מהנקודה (1,2,3)','כדי לבטל את המשתנה z מהביטוי'],a:2,h:'מה ידוע לנו על \\(|x-1|\\)?',e:'על ההפרשים יש לנו שליטה (קטנים מ-δ).'},
+ {q:'עם \\(\\varepsilon=0.3\\), מה ה-δ שההוכחה בוחרת?',o:['\\(0.05\\)','\\(0.075\\)','\\(0.1\\)','\\(1.8\\)'],a:0,h:'\\(\\delta=\\varepsilon/6\\).',e:'\\(0.3/6=0.05\\).'},
+ {q:'למה המקדם של \\(|y-2|\\) הוא 2 בחסם?',o:['כי הנקודה היא y=2','כי \\(|2(y-2)|=2|y-2|\\)','כי יש שני משתנים אחרים','כי δ = ε/2 ברכיב הזה'],a:1,h:'ערך מוחלט של מכפלה.',e:'\\(|ab|=|a||b|\\).'},
+ {q:'מה הסכום \\(\\frac\\varepsilon6+2\\cdot\\frac\\varepsilon6+\\frac\\varepsilon6\\)?',o:['\\(\\frac{\\varepsilon}3\\)','\\(\\frac{3\\varepsilon}6\\)','\\(\\varepsilon\\)','\\(\\frac{2\\varepsilon}3\\)'],a:3,h:'\\(1+2+1=4\\) שישיות.',e:'\\(\\frac{4\\varepsilon}6=\\frac{2\\varepsilon}3<\\varepsilon\\).'}],
+10:[
+ {q:'מה התחום של \\(f(x,y)=\\sqrt{x}+\\ln(y)\\)?',o:['\\(x>0,\\ y>0\\)','\\(x\\ge0,\\ y\\ge0\\)','\\(x\\ge0,\\ y>0\\)','\\(x>0,\\ y\\ge0\\)'],a:2,h:'שורש ⇐ ≥0. ln ⇐ >0.',e:'\\(x\\ge0\\) (שורש לא במכנה) ו-\\(y>0\\).'},
+ {q:'מהם קווי הרמה של \\(f(x,y)=x^2+y^2\\) עבור \\(c>0\\)?',o:['ישרים דרך הראשית','מעגלים ברדיוס \\(\\sqrt c\\)','מעגלים ברדיוס \\(c\\)','פרבולות \\(y=cx^2\\)'],a:1,h:'\\(x^2+y^2=c\\).',e:'מעגל ברדיוס \\(\\sqrt c\\) (כמו בציור הפרבולואיד במחברת).'},
+ {q:'בהוכחה ש-\\(\\lim_{(x,y)\\to(1,1)}(3x+y)=4\\), איזה δ עובד לפי אותה שיטה?',o:['\\(\\delta=\\frac\\varepsilon4\\)','\\(\\delta=4\\varepsilon\\)','\\(\\delta=\\frac\\varepsilon2\\)','\\(\\delta=\\frac\\varepsilon3\\)'],a:0,h:'\\(|3x+y-4|\\le3|x-1|+|y-1|<4\\delta\\).',e:'\\(4\\delta=\\varepsilon\\Rightarrow\\delta=\\varepsilon/4\\).'},
+ {q:'מה התחום של \\(\\ln(4-x^2-y^2-z^2)\\)?',o:['ספירה ברדיוס 2 (רק המעטפת)','חצי מרחב מתחת למישור','החוץ של כדור ברדיוס 2','הפנים של כדור ברדיוס 2'],a:3,h:'\\(x^2+y^2+z^2<4\\).',e:'כל הנקודות במרחק פחות מ-2 מהראשית — כדור פתוח.'}]
+};
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ typeset(box.querySelector('.head'));show();}
+/* quiz */
+const KEY='t08-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){done++;if(saved[k].f)first++;}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ if(done===total)document.getElementById('endmsg').textContent=`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`;else document.getElementById('endmsg').textContent='';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=(i,first)=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);if(s.ok)upd();else{let d=0;}};
+  div.append(el);});
+ typeset(div);}
+function upd2(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ document.getElementById('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+upd=upd2;
+document.getElementById('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+/* ---------- init ---------- */
+function redrawAll(){draw3();draw4();draw5();draw6();draw7();draw7b();draw8();draw9();}
+[t4x,t4y,t4z].forEach(e=>e.oninput=draw4);[t5x,t5y,t5z].forEach(e=>e.oninput=draw5);t6c.oninput=draw6;t7c.oninput=draw7;t7bc.oninput=draw7b;t8d.oninput=draw8;t9e.oninput=draw9;t9d.oninput=draw9;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();['sim3','sim4','sim5','sim7','sim9'].forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>
+
+</body></html>

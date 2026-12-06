@@ -1,0 +1,431 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — הרצאה 19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{window.__mjReady=true;fixBidi(document.body);})}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{
+ --bg:#f7f5ef;--card:#fff;--ink:#1f2633;--muted:#5d6675;--line:#e1ddd2;--soft:#f1eee6;
+ --c-level:#e8590c;--c-graph:#7b3fb0;--c-t:#b7791f;--c-path:#0f766e;--c-field:#9333ea;--c-eps:#b83280;--c-delta:#0369a1;--c-lim:#1e3a8a;--c-x0:#8b5a2b;--c-line:#2f855a;--c-par:#c05621;--c-ok:#047857;--c-bad:#9f1239;--c-ans:#06b6d4;
+ --x:#c53030;--y:#2f855a;--z:#2563eb;
+ --note:#fff8e1;--note-b:#f0c36d;--mine:#eef6ff;--mine-b:#93c5fd;--rule:#ecfdf5;--rule-b:#6ee7b7;--warn:#fff1f2;--warn-b:#fda4af;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#141821;--card:#1c2230;--ink:#e7ebf2;--muted:#9aa5b6;--line:#2d3546;--soft:#232a39;
+ --c-level:#ff9f6b;--c-graph:#c9a2f0;--c-t:#f6c453;--c-path:#5eead4;--c-field:#d8b4fe;--c-eps:#f08ac0;--c-delta:#7dd3fc;--c-lim:#93b4ff;--c-x0:#d6a26e;--c-line:#6fd49b;--c-par:#fbad6e;--c-ok:#6ee7b7;--c-bad:#fb7185;--c-ans:#22d3ee;
+ --x:#fc8181;--y:#68d391;--z:#7aa7ff;
+ --note:#2e2814;--note-b:#8a6d1f;--mine:#16243a;--mine-b:#2f5d99;--rule:#12302a;--rule-b:#2f7d63;--warn:#3a1820;--warn-b:#9b3b4f;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--c-ok);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-size:15px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c-path);border-color:var(--c-path);color:#fff}
+.credit{margin:14px 0 6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:600;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card)}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 20px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--c-path)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.secno{direction:ltr;display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 9px;margin-bottom:4px}
+.pages{color:var(--muted);font-size:14px;margin:-4px 0 10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.note{background:var(--note);border-color:var(--note-b)}
+.box.mine{background:var(--mine);border-color:var(--mine-b)}
+.box.rule{background:var(--rule);border-color:var(--rule-b)}
+.box.warn{background:var(--warn);border-color:var(--warn-b)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.st{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;white-space:pre-wrap;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top;unicode-bidi:plaintext}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+mjx-container[display="true"]{display:block!important;margin:8px 0!important}
+.ans{border-bottom:3px solid var(--c-ans);padding-bottom:1px}
+.lv{color:var(--c-level);font-weight:700}.gr{color:var(--c-graph);font-weight:700}.tt{color:var(--c-t);font-weight:700}.pa{color:var(--c-path);font-weight:700}.fi{color:var(--c-field);font-weight:700}.ep{color:var(--c-eps);font-weight:700}.de{color:var(--c-delta);font-weight:700}.li{color:var(--c-lim);font-weight:700}.x0{color:var(--c-x0);font-weight:700}.ln{color:var(--c-line);font-weight:700}.pr{color:var(--c-par);font-weight:700}.ok{color:var(--c-ok);font-weight:700}.bad{color:var(--c-bad);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.tool h4{margin:0 0 6px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:180px;max-width:60vw}
+select{font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+.out{margin-top:6px}
+svg.pl,canvas.pl{display:block;margin:8px auto;max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.sim{border:2px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;background:var(--bg)}
+.sim .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .cnt{direction:ltr;font-size:14px;color:var(--muted)}
+.sim .ex{margin:8px 0;min-height:60px}
+.sim .state{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.sim .state b{color:var(--muted);font-weight:600;font-size:14px}
+.sim .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{counter-reset:m;list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.map li{border:1px solid var(--line);border-radius:9px;padding:3px 10px;background:var(--card);font-size:15px}
+.map li::before{counter-increment:m;content:counter(m) " · ";color:var(--muted)}
+.map li.on{border-color:var(--c-path);box-shadow:0 0 0 2px var(--c-path) inset}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz h3{margin-top:4px}
+.q{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:right;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:6px 10px}
+.q .opt.wrong{border-color:var(--c-bad);background:var(--warn)}
+.q .opt.right{border-color:var(--c-ok);background:var(--rule)}
+.q .fb{margin-top:6px;font-size:15px}
+.endmsg{font-weight:700;font-size:18px;margin-top:10px}
+@media (max-width:520px){body{font-size:16px}section.sec{padding:14px 12px}}
+
+:root{--c-pa:#0f766e;--c-pl2:#6b7f1a;--c-gr2:#1e3a8a;--c-vv:#c05621;--c-dv:#1386a6;--c-nn:#b83280}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-pa:#5eead4;--c-pl2:#b5c94a;--c-gr2:#93b4ff;--c-vv:#fbad6e;--c-dv:#5cc8e6;--c-nn:#f08ac0}}
+:root[data-theme="dark"]{--c-pa:#5eead4;--c-pl2:#b5c94a;--c-gr2:#93b4ff;--c-vv:#fbad6e;--c-dv:#5cc8e6;--c-nn:#f08ac0}
+.pl2{color:var(--c-pl2);font-weight:700}.gr2{color:var(--c-gr2);font-weight:700}.vv{color:var(--c-vv);font-weight:700}.dv{color:var(--c-dv);font-weight:700}.nn{color:var(--c-nn);font-weight:700}
+td mjx-container,th mjx-container{overflow:visible!important;max-width:none}
+</style>
+</head>
+<body>
+<div class="bar">
+ <span class="score" id="score">0 / 0</span>
+ <div class="meter"><i id="meter"></i></div>
+ <button class="btn" id="reset">↺ איפוס</button>
+ <button class="btn" id="theme">🌙 לילה</button>
+</div>
+<div class="wrap">
+<h1>חדו״א 2 — הרצאה 19</h1>
+<div class="pages">לנדסמן, 29/12/25 · סיכום בכתב יד, 3 עמודים · כלל השרשרת הכללי, נגזרת כיוונית, כיוון העלייה המהירה, גרדיאנט ⊥ משטח רמה, מישור משיק</div>
+<div class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</div>
+
+<div class="legend">
+ <span class="gr2">גרדיאנט ∇f</span><span class="vv">כיוון V</span><span class="dv">נגזרת כיוונית D_V f</span><span class="lv">משטח / קו רמה</span><span class="nn">נורמל</span><span class="pl2">מישור משיק</span><span class="pa">עקומה X(t)</span><span class="tt">t</span><span class="ok">מתקיים</span><span><span class="ans">תשובה סופית</span></span>
+</div>
+
+<ul class="toc">
+ <li><a href="#s1">1 · כלל השרשרת הכללי</a></li>
+ <li><a href="#s2">2 · נגזרת כיוונית</a></li>
+ <li><a href="#s3">3 · כיוון העלייה המהירה ביותר</a></li>
+ <li><a href="#s4">4 · גרדיאנט ⊥ משטח רמה</a></li>
+ <li><a href="#s5">5 · מישור משיק למשטח רמה</a></li>
+ <li><a href="#s6">6 · גרף כמשטח רמה</a></li>
+ <li><a href="#s7">7 · סיכום ומבחן</a></li>
+</ul>
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<span class="secno">1 / 7</span>
+<h2>כלל השרשרת (הראשון) — כללי</h2>
+<div class="pages">עמוד 1</div>
+<div class="box rule"><b>משפט</b>תהי \(f:D\subseteq\mathbb R^n\to\mathbb R\) עם נגזרות חלקיות רציפות ב-D הפתוחה, ותהי <span class="pa">\(X(t)=(x_1(t),\dots,x_n(t))\)</span> גזירה בקטע פתוח I עם \(X(t)\in D\). אז \(F(t)=f(X(t))\) גזירה ב-I ו:
+\[\frac{dF}{dt}=\frac{\partial f}{\partial x_1}\frac{dx_1}{dt}+\dots+\frac{\partial f}{\partial x_n}\frac{dx_n}{dt}=\vec\nabla f(X(t))\cdot X'(t)=D_f(X(t))\cdot D_X(t)\]</div>
+<p>זה אותו כלל מהרצאה 18, רק עם n משתנים במקום 2. הכתיבה האחרונה: "מטריצת נגזרות כפול מטריצת נגזרות" — כמו \((g\circ h)'=g'\cdot h'\) בחדו״א 1.</p>
+<h3>הדוגמה: טמפרטורה של חלקיק על סליל</h3>
+<p>חלקיק זז על <span class="pa">\(X(t)=(\cos t,\sin t,t)\)</span>. הטמפרטורה בנקודה \((x,y,z)\) היא \(f=e^{-x^2-y^2-z^2}\). מה קצב השינוי של הטמפרטורה שהחלקיק מרגיש?</p>
+<div class="sim" id="sim1"></div>
+<div class="tool"><h4>המחשה: הטמפרטורה שהחלקיק מרגיש לאורך הזמן</h4>
+<div class="ctrl"><label>t = <input type="range" id="t1t" min="-3" max="3" step="0.05" value="0.7"><b id="t1tv" class="tt"></b></label></div>
+<svg class="pl" id="t1svg" viewBox="0 0 320 180" width="320" height="180"></svg>
+<div class="out" id="t1out"></div>
+</div>
+<div class="quiz" data-sec="1"></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<span class="secno">2 / 7</span>
+<h2>נגזרת כיוונית</h2>
+<div class="pages">עמוד 1, למטה</div>
+<div class="box mine"><b>מאיפה זה בא? (הערה מהמחברת, עם מספרים)</b>
+<ol>
+<li>רוצים לדעת כמה מהר f משתנה כשיוצאים מ-P בכיוון <span class="vv">V</span>. הולכים על הישר <span class="pa">\(X(t)=P+tV\)</span>, \(t\in[-h,h]\).</li>
+<li>הקצב ב-P הוא \(\lim_{t\to0}\frac{f(X(t))-f(X(0))}{t-0}=\frac{d}{dt}f(X(t))\big|_{t=0}\).</li>
+<li>לפי כלל השרשרת: \(=\vec\nabla f(X(0))\cdot X'(0)=\vec\nabla f(P)\cdot V\) (כי \(X'(t)=V\)).</li>
+<li>מספרים (שלי): \(f=x^2+y^2\), \(P=(1,2)\), \(V=(1,0)\): \(\vec\nabla f(P)=(2,4)\), אז הקצב \(=2\). זו בדיוק \(f'_x\) — נגזרת חלקית היא נגזרת כיוונית בכיוון ציר!</li>
+</ol></div>
+<div class="box rule"><b>הגדרות</b>
+<ul><li>f נקראת <b>גזירה ברציפות</b> ב-D (פתוחה) אם כל הנגזרות החלקיות שלה רציפות ב-D.</li>
+<li>תהי f גזירה ברציפות, \(P\in D\), ו-\(V\in\mathbb R^n\) <b>וקטור יחידה</b>. המספר <span class="dv">\(D_Vf(P)=\vec\nabla f(P)\cdot V\)</span> נקרא <b>הנגזרת הכיוונית</b> של f ב-P בכיוון V.</li></ul></div>
+<div class="box note"><b>למה וקטור יחידה?</b> אם ניקח \(V=(2,0)\) במקום \((1,0)\), נלך פי 2 מהר ונקבל קצב פי 2. כדי שהמספר יתאר רק את <b>הכיוון</b>, דורשים \(\|V\|=1\). אם נתון וקטור כלשהו u — מחלקים: \(V=\frac{u}{\|u\|}\).</div>
+<div class="tool"><h4>המחשה: \(f=4-x^2-y^2\) ב-(1,1). סובב את הכיוון V</h4>
+<div class="ctrl"><label>זווית V = <input type="range" id="t2a" min="0" max="360" step="5" value="225"><b id="t2av" class="vv"></b></label></div>
+<svg class="pl" id="t2svg" viewBox="-150 -150 300 300" width="280" height="280"></svg>
+<div class="out" id="t2out"></div>
+</div>
+<div class="quiz" data-sec="2"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<span class="secno">3 / 7</span>
+<h2>כיוון העלייה המהירה ביותר</h2>
+<div class="pages">עמוד 2, למעלה</div>
+<div class="box rule"><b>הערה (משפט חשוב)</b>כי \(\|V\|=1\):
+\[D_Vf(P)=\vec\nabla f(P)\cdot V=\|\vec\nabla f(P)\|\cos\theta\]
+כאשר θ הזווית בין הגרדיאנט ל-V. לכן:
+<ul><li><b>מקסימום</b> כש-\(\cos\theta=1\): V בכיוון \(\vec\nabla f(P)\). הקצב המקסימלי: \(\|\vec\nabla f(P)\|\).</li>
+<li><b>מינימום</b> כש-\(\cos\theta=-1\): V בכיוון \(-\vec\nabla f(P)\). הקצב: \(-\|\vec\nabla f(P)\|\).</li>
+<li><b>אפס</b> כש-\(\cos\theta=0\): V <b>מאונך</b> לגרדיאנט.</li></ul></div>
+<p><b>אנלוגיה:</b> עומדים על הר. הגרדיאנט = החץ "הכי תלול למעלה". מים זורמים בכיוון \(-\vec\nabla f\). ושביל "בגובה קבוע" ניצב לגרדיאנט.</p>
+<h3>דוגמה 1: הגבעה \(f=4-x^2-y^2\) ב-(1,1)</h3>
+<div class="sim" id="sim3"></div>
+<div class="box warn"><b>הערה שלי על המחברת</b> כתוב \(\vec\nabla f=(2x,2y)\) — צריך \((-2x,-2y)\) (הנגזרת של \(-x^2\) היא \(-2x\)). אחר כך במחברת כבר נכון: \(\vec\nabla f(1,1)=(-2,-2)\).</div>
+<h3>דוגמה 2: \(f=x+y^2+z^4\) ב-(3,2,1)</h3>
+<div class="sim" id="sim3b"></div>
+<div class="box note"><b>הערה שלי</b> "\(x+4y+4z=0\)" במחברת מתאר את כל הווקטורים הניצבים לגרדיאנט (מישור של כיוונים). כיוון = וקטור יחידה, אז צריך גם \(x^2+y^2+z^2=1\) — יוצא מעגל של כיוונים. דוגמה: \(V=\frac{(0,1,-1)}{\sqrt2}\): \(0+4-4=0\) ✓.</div>
+<div class="quiz" data-sec="3"></div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<span class="secno">4 / 7</span>
+<h2>הקשר בין הגרדיאנט למשטחי רמה</h2>
+<div class="pages">עמוד 2, למטה</div>
+<div class="box rule"><b>טענה</b>יהי k מספר, ו-S <span class="lv">משטח הרמה</span> \(f(x,y,z)=k\). נניח: \((a,b,c)\in S\); f גזירה ברציפות על S; \(\vec\nabla f(a,b,c)\neq\vec0\). אז \(\vec\nabla f(a,b,c)\) <span class="nn">נורמל</span> (ניצב) ל-S.</div>
+<ol class="map" id="map4"><li>עקומה על S</li><li>f קבועה עליה</li><li>גוזרים</li><li>כלל השרשרת</li><li>ניצב</li></ol>
+<div class="sim" id="sim4"></div>
+<div class="tool"><h4>המחשה: קווי רמה של \(x^2+2y^2\) והגרדיאנט. לחץ על נקודה</h4>
+<svg class="pl" id="t4svg" viewBox="-150 -150 300 300" width="280" height="280" style="cursor:crosshair"></svg>
+<div class="out" id="t4out">לחץ על נקודה.</div>
+</div>
+<p>במחברת: "בהמשך נלמד את משפט הפונקציות הסתומות, שבעזרתו נוכל להסיק שקיים מישור משיק". המישור המשיק ל-S ב-\((a,b,c)\):</p>
+<div class="box rule"><b>מישור משיק למשטח רמה</b>\[\vec\nabla f(a,b,c)\cdot(x-a,\ y-b,\ z-c)=0\]
+(זו משוואת מישור עם נורמל \(\vec\nabla f\), כמו בהרצאה 12.)</div>
+<div class="quiz" data-sec="4"></div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<span class="secno">5 / 7</span>
+<h2>מישור משיק למשטח רמה — דוגמאות</h2>
+<div class="pages">עמוד 3, למעלה</div>
+<h3>דוגמה 1: \(xyz+z^3=3\) ב-(1,2,1)</h3>
+<div class="sim" id="sim5"></div>
+<h3>דוגמה 2: ספירה \(x^2+y^2+z^2=R^2\)</h3>
+<div class="sim" id="sim5b"></div>
+<div class="tool"><h4>מחשבון: מישור משיק לספירה</h4>
+<div class="ctrl"><label>θ = <input type="range" id="t5t" min="0" max="6.28" step="0.05" value="0.8"><b id="t5tv"></b></label><label>φ = <input type="range" id="t5p" min="0.05" max="3.1" step="0.05" value="1"><b id="t5pv"></b></label><label>R = <input type="range" id="t5r" min="1" max="5" step="0.5" value="3"><b id="t5rv"></b></label></div>
+<div class="out" id="t5out"></div>
+</div>
+<div class="quiz" data-sec="5"></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<span class="secno">6 / 7</span>
+<h2>הגרף של f כמשטח רמה</h2>
+<div class="pages">עמוד 3, למטה</div>
+<p>הגרף S של \(f:\mathbb R^2\to\mathbb R\) הוא \(\{(x,y,f(x,y))\}\). הטריק: מגדירים פונקציה חדשה של 3 משתנים <b>\(g(x,y,z)=f(x,y)-z\)</b>. אז S הוא בדיוק משטח הרמה 0 של g (כי \(z=f(x,y)\iff g=0\)).</p>
+<ol class="map" id="map6"><li>g = f − z</li><li>תנאי הטענה</li><li>∇g</li><li>מישור משיק</li><li>מסדרים</li></ol>
+<div class="sim" id="sim6"></div>
+<div class="box mine"><b>בדיקה עם הרצאה 17 (שלי)</b> \(f=x^2y\) ב-(1,3): \(f_x=6,\ f_y=1,\ f=3\). הנוסחה נותנת \(z=3+6(x-1)+(y-3)\) — בדיוק המשיק שמצאנו שם מהגדרת הגזירות ✓. הנורמל: \((6,1,-1)\).</div>
+<div class="quiz" data-sec="6"></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<span class="secno">7 / 7</span>
+<h2>סיכום ומבחן</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>כלל השרשרת</td><td>\(\frac{d}{dt}f(X(t))=\vec\nabla f(X(t))\cdot X'(t)\)</td></tr>
+<tr><td>נגזרת כיוונית</td><td>\(D_Vf(P)=\vec\nabla f(P)\cdot V\), עם \(\|V\|=1\)</td></tr>
+<tr><td>עלייה מקסימלית</td><td>בכיוון \(\vec\nabla f\), בקצב \(\|\vec\nabla f\|\). ירידה מקסימלית: \(-\vec\nabla f\). קצב 0: ניצב ל-\(\vec\nabla f\)</td></tr>
+<tr><td>משטח רמה</td><td>\(\vec\nabla f\perp S\) (אם \(\neq\vec0\))</td></tr>
+<tr><td>מישור משיק למשטח רמה</td><td>\(\vec\nabla f(a,b,c)\cdot(x-a,y-b,z-c)=0\)</td></tr>
+<tr><td>ספירה</td><td>\(ax+by+cz=R^2\)</td></tr>
+<tr><td>גרף</td><td>\(g=f-z\), נורמל \((f_x,f_y,-1)\), \(z=f(a,b)+f_x(x-a)+f_y(y-b)\)</td></tr>
+</table></div>
+<div class="quiz" data-sec="7"></div>
+<div class="endmsg" id="endmsg"></div>
+</section>
+</div>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+/* ---------- theme ---------- */
+(function(){let t=null;try{t=localStorage.getItem('l19-theme')}catch(e){}
+ if(t)document.documentElement.dataset.theme=t;
+ const b=document.getElementById('theme');
+ const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const lab=()=>b.textContent=isDark()?'☀️ יום':'🌙 לילה';lab();
+ b.onclick=()=>{const n=isDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('l19-theme',n)}catch(e){};lab();redrawAll();};
+})();
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- bidi ---------- */
+function fixBidi(root){
+ const skip=n=>n.closest&&n.closest('mjx-container,bdi,svg,code,pre,.st,script,style,select,option,input,canvas,.secno');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||skip(p))return 2;if(!/[\u0590-\u05FF]/.test(n.data)&&!/[\u0590-\u05FF]/.test(p.textContent))return 2;return /[A-Za-z0-9]/.test(n.data)?1:2;}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const re=/[A-Za-z0-9(√|−\-][A-Za-z0-9 .,=+\-−()\/<>≤≥·×²³⁴⁰¹ⁿᵐ√πεδθ|⃗₀₁₂_^*]*[A-Za-z0-9)²³⁴ⁿᵐπεδθ|⃗₀]|[A-Za-z0-9]/g;
+ for(const n of list){const s=n.data;let m,last=0,frag=document.createDocumentFragment(),any=false;re.lastIndex=0;
+  while((m=re.exec(s))){any=true;frag.append(s.slice(last,m.index));const b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.append(b);last=m.index+m[0].length;}
+  if(any){frag.append(s.slice(last));n.replaceWith(frag);}}
+}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise&&window.__mjReady){MathJax.typesetPromise([el]).then(()=>fixBidi(el)).catch(()=>{});}else{setTimeout(()=>typeset(el),300);}}
+/* ---------- SVG helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
+function axes(svg,R,lx='x',ly='y'){const c=css('--muted');S('line',{x1:-R,y1:0,x2:R,y2:0,stroke:c,'stroke-width':1},svg);S('line',{x1:0,y1:R,x2:0,y2:-R,stroke:c,'stroke-width':1},svg);
+ const t1=S('text',{x:R-12,y:-6,fill:css('--x'),'font-size':13},svg);t1.textContent=lx;const t2=S('text',{x:6,y:-R+14,fill:css('--y'),'font-size':13},svg);t2.textContent=ly;}
+function arrowHead(svg,x1,y1,x2,y2,col,w=1.6){S('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w},svg);const a=Math.atan2(y2-y1,x2-x1),h=6;
+ S('path',{d:`M${x2},${y2} L${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} L${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}Z`,fill:col},svg);}
+const LT=x=>`<bdi dir="ltr">${x}</bdi>`;
+const f3=v=>(Math.abs(v)<1e-12?0:v).toFixed(3).replace(/\.?0+$/,'')||'0';
+/* ---------- tools ---------- */
+function draw1(){const t=+t1t.value,svg=t1svg;svg.innerHTML='';t1tv.textContent=t.toFixed(2);const x0=10,W=300,y0=165,H=140;const F=s=>Math.exp(-(1+s*s));const X=s=>x0+(s+3)/6*W,Y=v=>y0-v/Math.exp(-1)*H;
+ S('line',{x1:x0,y1:y0,x2:x0+W,y2:y0,stroke:css('--muted')},svg);S('line',{x1:X(0),y1:y0,x2:X(0),y2:y0-H-5,stroke:css('--line')},svg);
+ let d='';for(let i=0;i<=300;i++){const s=-3+6*i/300;d+=(i?'L':'M')+X(s).toFixed(1)+','+Y(F(s)).toFixed(1);}S('path',{d,fill:'none',stroke:css('--c-pa'),'stroke-width':2.5},svg);
+ const der=-2*t*F(t);S('line',{x1:X(t-0.8),y1:Y(F(t)-0.8*der),x2:X(t+0.8),y2:Y(F(t)+0.8*der),stroke:css('--c-pl2'),'stroke-width':2,'stroke-dasharray':'5 4'},svg);S('circle',{cx:X(t),cy:Y(F(t)),r:5,fill:css('--c-t')},svg);
+ const h=1e-5,num=(F(t+h)-F(t-h))/(2*h);const P=[Math.cos(t),Math.sin(t),t];
+ t1out.innerHTML=`החלקיק ב-${LT('X(t) = ('+P.map(f3).join(', ')+')')} · ${LT('x² + y² + z² = 1 + t² = '+f3(1+t*t))}<br>טמפרטורה ${LT('F(t) = '+F(t).toFixed(5))} · נומרית ${LT("F′ ≈ "+num.toFixed(5))} · <b class="ok">${LT("−2t·e^(−(1+t²)) = "+der.toFixed(5))}</b>`;fixBidi(t1out);}
+function draw2(){const a=+t2a.value*Math.PI/180,svg=t2svg;svg.innerHTML='';t2av.textContent=t2a.value+'°';axes(svg,145);const k=55;
+ for(const c of [0,1,2,3,3.75])S('circle',{cx:0,cy:0,r:Math.sqrt(4-c)*k,fill:'none',stroke:css('--c-level'),'stroke-opacity':0.45},svg);
+ const P=[1,1];const g=[-2,-2];const gn=Math.hypot(...g);const V=[Math.cos(a),Math.sin(a)];
+ arrowHead(svg,P[0]*k,-P[1]*k,(P[0]+g[0]/gn*0.9)*k,-(P[1]+g[1]/gn*0.9)*k,css('--c-gr2'),3);
+ arrowHead(svg,P[0]*k,-P[1]*k,(P[0]+V[0]*0.9)*k,-(P[1]+V[1]*0.9)*k,css('--c-vv'),3);S('circle',{cx:P[0]*k,cy:-P[1]*k,r:5,fill:css('--c-x0')},svg);
+ const dv=g[0]*V[0]+g[1]*V[1];const th=Math.acos(Math.max(-1,Math.min(1,dv/gn)));
+ t2out.innerHTML=`${LT('V = ('+f3(V[0])+', '+f3(V[1])+')')} · <b class="gr2">${LT('∇f(1,1) = (−2, −2)')}</b><br><b class="dv">${LT('D_V f = ∇f·V = '+f3(dv))}</b> = ${LT('2√2·cos θ')}, עם ${LT('θ = '+f3(th*180/Math.PI)+'°')}<br>`+(Math.abs(dv-gn)<0.01?'<b class="ok">מקסימום! V בכיוון הגרדיאנט (אל הפסגה).</b>':Math.abs(dv+gn)<0.01?'<b class="bad">מינימום — ירידה הכי מהירה.</b>':Math.abs(dv)<0.05?'קצב 0 — V משיק לקו הגובה (הולכים "בגובה קבוע").':'');fixBidi(t2out);}
+let t4pt=[1.2,0.8];
+function draw4(){const svg=t4svg;svg.innerHTML='';axes(svg,145);const k=45;const f=(x,y)=>x*x+2*y*y;
+ for(const c of [0.5,1,2,4,6,8])S('ellipse',{cx:0,cy:0,rx:Math.sqrt(c)*k,ry:Math.sqrt(c/2)*k,fill:'none',stroke:css('--line')},svg);
+ const [x,y]=t4pt,c=f(x,y);S('ellipse',{cx:0,cy:0,rx:Math.sqrt(c)*k,ry:Math.sqrt(c/2)*k,fill:'none',stroke:css('--c-level'),'stroke-width':2.5},svg);
+ const g=[2*x,4*y],gn=Math.hypot(...g);if(gn<1e-9){t4out.textContent='בראשית הגרדיאנט 0 — אין נורמל.';return;}
+ const T=[-g[1]/gn,g[0]/gn];S('line',{x1:(x-T[0])*k,y1:-(y-T[1])*k,x2:(x+T[0])*k,y2:-(y+T[1])*k,stroke:css('--c-pl2'),'stroke-width':2,'stroke-dasharray':'5 4'},svg);
+ arrowHead(svg,x*k,-y*k,(x+g[0]/gn)*k,-(y+g[1]/gn)*k,css('--c-gr2'),3);S('circle',{cx:x*k,cy:-y*k,r:5,fill:css('--c-x0')},svg);
+ t4out.innerHTML=`נקודה ${LT('('+x+', '+y+')')} על קו הרמה ${LT('c = '+f3(c))}<br><b class="gr2">${LT('∇f = (2x, 4y) = ('+f3(g[0])+', '+f3(g[1])+')')}</b> · כיוון המשיק (מקווקו): ${LT('('+f3(T[0])+', '+f3(T[1])+')')}<br>מכפלה סקלרית: ${LT(f3(g[0]*T[0]+g[1]*T[1]))} ⇐ <b class="ok">ניצבים ✓</b>`;fixBidi(t4out);}
+t4svg.addEventListener('click',e=>{const p=t4svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(t4svg.getScreenCTM().inverse());t4pt=[Math.round(q.x/45*10)/10,Math.round(-q.y/45*10)/10];draw4();});
+function draw5(){const th=+t5t.value,ph=+t5p.value,R=+t5r.value;t5tv.textContent=th.toFixed(2);t5pv.textContent=ph.toFixed(2);t5rv.textContent=R;
+ const a=R*Math.sin(ph)*Math.cos(th),b=R*Math.sin(ph)*Math.sin(th),c=R*Math.cos(ph);
+ t5out.innerHTML=`נקודה על הספירה: ${LT('(a,b,c) = ('+f3(a)+', '+f3(b)+', '+f3(c)+')')} (כדוריות מהרצאה 16)<br>נורמל: <b class="nn">${LT('∇f = (2a, 2b, 2c) = ('+f3(2*a)+', '+f3(2*b)+', '+f3(2*c)+')')}</b><br><b class="pl2">${LT(f3(a)+'x + '+f3(b)+'y + '+f3(c)+'z = '+f3(R*R))}</b> (כלומר ${LT('ax + by + cz = R²')})<br>בדיקה: הנקודה עצמה במישור: ${LT(f3(a*a+b*b+c*c)+' = '+f3(R*R))} ✓`;fixBidi(t5out);}
+/* ---------- sims ---------- */
+const SIMS={
+sim1:{title:'טמפרטורה על הסליל — בשתי דרכים',steps:[
+ {t:'<b>דרך 1 (ישירה):</b> מציבים את המסלול: \\(x^2+y^2+z^2=\\cos^2t+\\sin^2t+t^2=1+t^2\\).',s:'\\(F(t)=e^{-(1+t^2)}\\)'},
+ {t:'גוזרים לפי t (שרשרת במשתנה אחד).',s:'\\(F\'(t)=-2t\\,e^{-(1+t^2)}\\)'},
+ {t:'<b>דרך 2 (כלל השרשרת):</b> מהירות החלקיק.',s:'<span class="pa">\\(X\'(t)=(-\\sin t,\\ \\cos t,\\ 1)\\)</span>'},
+ {t:'הגרדיאנט של הטמפרטורה: לפי x: \\(-2xe^{-x^2-y^2-z^2}\\), וכך ב-y, z. מוציאים גורם משותף.',s:'<span class="gr2">\\(\\vec\\nabla f=-2e^{-x^2-y^2-z^2}(x,y,z)\\)</span>'},
+ {t:'מציבים \\(X(t)\\) ומכפילים סקלרית: \\((\\cos t,\\sin t,t)\\cdot(-\\sin t,\\cos t,1)=-\\cos t\\sin t+\\sin t\\cos t+t=t\\).',s:'\\(F\'(t)=-2e^{-(1+t^2)}\\cdot t\\)'},
+ {t:'שתי הדרכים מסכימות. הפירוש: ב-t>0 החלקיק מתרחק מהראשית (z גדל) ומתקרר; ב-t<0 מתחמם.',s:'<span class="ans">\\(F\'(t)=-2te^{-(1+t^2)}\\)</span>'}]},
+sim3:{title:'הגבעה \\(4-x^2-y^2\\) ב-(1,1)',steps:[
+ {t:'הגרדיאנט (שים לב למינוס).',s:'<span class="gr2">\\(\\vec\\nabla f=(-2x,-2y)\\Rightarrow\\vec\\nabla f(1,1)=(-2,-2)\\)</span>'},
+ {t:'כיוון כללי: וקטור \\((a,b)\\), מנורמל: \\(V=\\frac{(a,b)}{\\sqrt{a^2+b^2}}\\).',s:'\\(D_Vf=(-2,-2)\\cdot\\dfrac{(a,b)}{\\sqrt{a^2+b^2}}=-2\\dfrac{a+b}{\\sqrt{a^2+b^2}}\\)'},
+ {t:'המקסימום — בכיוון הגרדיאנט, \\((a,b)=(-1,-1)\\): \\(-2\\cdot\\frac{-2}{\\sqrt2}=2\\sqrt2\\). כלומר הכיוון אל הפסגה (0,0).',s:'<span class="ans">קצב מקסימלי \\(\\|\\vec\\nabla f(1,1)\\|=2\\sqrt2\\approx2.83\\)</span>'},
+ {t:'הכיוון ההפוך \\(-\\vec\\nabla f=(2,2)\\) — הירידה המהירה ביותר, קצב \\(-2\\sqrt2\\). (במחברת: "−∇f(1,1)=(2,2)".)',s:'מינימום: \\(-2\\sqrt2\\)'}]},
+sim3b:{title:'\\(f=x+y^2+z^4\\) ב-(3,2,1)',steps:[
+ {t:'הגרדיאנט.',s:'<span class="gr2">\\(\\vec\\nabla f=(1,\\ 2y,\\ 4z^3)\\Rightarrow(1,4,4)\\)</span>'},
+ {t:'הכיוון של הנגזרת הכיוונית המקסימלית — כיוון הגרדיאנט, מנורמל.',s:'<span class="vv">\\(V=\\frac{(1,4,4)}{\\sqrt{33}}\\)</span>'},
+ {t:'הגודל המקסימלי — אורך הגרדיאנט: \\(\\sqrt{1+16+16}\\).',s:'<span class="ans">\\(\\|\\vec\\nabla f\\|=\\sqrt{33}\\approx5.745\\)</span>'},
+ {t:'כיוון שבו הקצב 0: \\(D_Vf=(1,4,4)\\cdot V=0\\) — V ניצב לגרדיאנט.',s:'\\(V=(x,y,z)\\) עם \\(x+4y+4z=0\\) (ו-\\(\\|V\\|=1\\))'}]},
+sim4:{title:'הוכחה: הגרדיאנט ניצב ל-S',steps:[
+ {m:0,t:'תהי \\(X(t)\\) עקומה גזירה <b>על</b> S שעוברת ב-\\((a,b,c)\\) בזמן \\(t_0\\).',s:'<span class="pa">\\(X(t)\\in S,\\ X(t_0)=(a,b,c)\\)</span>'},
+ {m:1,t:'העקומה על S, ו-S הוא "f=k". לכן לאורך כל העקומה f קבועה.',s:'\\(f(X(t))=k\\)'},
+ {m:2,t:'נגזרת של קבוע היא 0. בפרט ב-\\(t_0\\).',s:'\\(\\frac{d}{dt}f(X(t))\\big|_{t_0}=0\\)'},
+ {m:3,t:'מצד שני, לפי כלל השרשרת:',s:'\\(0=\\vec\\nabla f(X(t_0))\\cdot X\'(t_0)=\\vec\\nabla f(a,b,c)\\cdot X\'(t_0)\\)'},
+ {m:4,t:'\\(X\'(t_0)\\) הוא וקטור משיק לעקומה (ולכן ל-S). מכפלה סקלרית 0 ⇐ ניצבים. וזה לכל עקומה דרך הנקודה ⇐ הגרדיאנט ניצב לכל כיוון משיק.',s:'<span class="ans">\\(\\vec\\nabla f(a,b,c)\\perp S\\)</span>'}]},
+sim5:{title:'מישור משיק ל-\\(xyz+z^3=3\\) ב-(1,2,1)',steps:[
+ {t:'בדיקה שהנקודה על המשטח: \\(1\\cdot2\\cdot1+1^3=3\\) ✓.',s:'\\(f=xyz+z^3,\\ k=3\\)'},
+ {t:'הגרדיאנט: לפי x: \\(yz\\); לפי y: \\(xz\\); לפי z: \\(xy+3z^2\\).',s:'<span class="gr2">\\(\\vec\\nabla f=(yz,\\ xz,\\ xy+3z^2)\\)</span>'},
+ {t:'בנקודה: \\(yz=2\\), \\(xz=1\\), \\(xy+3z^2=2+3=5\\). זה הנורמל למישור המשיק.',s:'<span class="nn">\\(\\vec n=(2,1,5)\\)</span>'},
+ {t:'מציבים במשוואה \\(\\vec n\\cdot(x-1,y-2,z-1)=0\\) ופותחים: \\(2x-2+y-2+5z-5\\).',s:'<span class="ans">\\(2x+y+5z-9=0\\)</span>'}]},
+sim5b:{title:'מישור משיק לספירה ברדיוס R',steps:[
+ {t:'הספירה היא משטח הרמה \\(R^2\\) של \\(f=x^2+y^2+z^2\\).',s:'\\(\\vec\\nabla f=(2x,2y,2z)\\)'},
+ {t:'בנקודה \\((a,b,c)\\) על הספירה: \\(2(a,b,c)\\cdot(x-a,y-b,z-c)=0\\). מחלקים ב-2 ופותחים.',s:'\\(ax+by+cz-a^2-b^2-c^2=0\\)'},
+ {t:'כי הנקודה על הספירה: \\(a^2+b^2+c^2=R^2\\).',s:'<span class="ans">\\(ax+by+cz=R^2\\)</span>'},
+ {t:'פירוש: הנורמל \\((a,b,c)\\) הוא וקטור המקום — הרדיוס. המשיק לספירה ניצב לרדיוס (כמו במעגל).',s:'נורמל = רדיוס'}]},
+sim6:{title:'המישור המשיק לגרף \\(z=f(x,y)\\)',steps:[
+ {m:0,t:'\\(g(x,y,z)=f(x,y)-z\\). הגרף = משטח הרמה 0 של g. בנקודה \\((a,b,f(a,b))\\): \\(g=f(a,b)-f(a,b)=0\\) ✓.',s:'\\(S=\\{g=0\\}\\)'},
+ {m:1,t:'אם f גזירה ברציפות, גם g (החלקיות שלה: \\(f_x,f_y,-1\\)).',s:'g גזירה ברציפות'},
+ {m:2,t:'הגרדיאנט — הרכיב האחרון \\(-1\\), אז הוא אף פעם לא \\(\\vec0\\)!',s:'<span class="gr2">\\(\\vec\\nabla g=(f_x(a,b),\\ f_y(a,b),\\ -1)\\neq\\vec0\\)</span>'},
+ {m:3,t:'מישור משיק למשטח רמה, עם \\(c=f(a,b)\\).',s:'\\((f_x,f_y,-1)\\cdot(x-a,y-b,z-f(a,b))=0\\)'},
+ {m:4,t:'פותחים ומעבירים: \\(f_x(x-a)+f_y(y-b)=z-f(a,b)\\).',s:'<span class="ans">\\(z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\)</span> — בדיוק המשיק מהגדרת הגזירות'}]}
+};
+/* ---------- quiz ---------- */
+const Q={
+1:[
+ {q:'\\(f=x+y+z\\), \\(X(t)=(t,t^2,t^3)\\). מה \\(\\frac{d}{dt}f(X(t))\\)?',o:['\\(1+2t+3t^2\\)','\\(3\\)','\\(t+t^2+t^3\\)','\\(6t\\)'],a:0,h:'\\(\\vec\\nabla f=(1,1,1)\\).',e:'\\((1,1,1)\\cdot(1,2t,3t^2)\\).'},
+ {q:'בדוגמת הסליל, למה \\(x^2+y^2+z^2=1+t^2\\)?',o:['כי t=1 תמיד','כי הסליל מונח על ספירה','כי z=1 לאורך הסליל','כי \\(\\cos^2t+\\sin^2t=1\\)'],a:3,h:'הרכיבים \\(\\cos t,\\sin t,t\\).',e:'\\(\\cos^2+\\sin^2=1\\), ועוד \\(t^2\\).'},
+ {q:'מה סימן \\(F\'(2)\\) בדוגמה, ומה זה אומר?',o:['חיובי — החלקיק מתחמם','אפס — הטמפרטורה קבועה','שלילי — החלקיק מתקרר','חיובי — החלקיק מתקרר'],a:2,h:'\\(-2t\\,e^{\\dots}\\) עם t=2.',e:'\\(-4e^{-5}<0\\) — מתקרר (מתרחק מהראשית).'}],
+2:[
+ {q:'למה דורשים שV יהיה וקטור יחידה?',o:['כדי שהגרדיאנט יהיה מוגדר','כי אחרת המכפלה הסקלרית שלילית','כי רק כך f גזירה בנקודה','כדי שהקצב יתאר כיוון בלבד'],a:3,h:'מה קורה עם \\(2V\\)?',e:'עם \\(2V\\) הקצב כפול — לא רוצים שזה ישפיע.'},
+ {q:'\\(f=x^2+y^2\\), P=(1,2), \\(V=(0,1)\\). מה \\(D_Vf(P)\\)?',o:['2','1','5','4'],a:3,h:'\\((2,4)\\cdot(0,1)\\).',e:'4 = \\(f_y(1,2)\\).'},
+ {q:'מה \\(D_Vf\\) בכיוון ציר x, \\(V=(1,0,\\dots,0)\\)?',o:['\\(\\|\\vec\\nabla f\\|\\)','\\(\\frac{\\partial f}{\\partial x}\\)','\\(f(P)\\)','0'],a:1,h:'מכפלה סקלרית עם וקטור יחידה של ציר.',e:'נגזרת חלקית = נגזרת כיוונית בכיוון ציר.'},
+ {q:'u=(3,4). מה וקטור היחידה בכיוונו?',o:['\\((3,4)\\)','\\((\\frac34,1)\\)','\\((\\frac35,\\frac45)\\)','\\((\\frac17,\\frac17)\\)'],a:2,h:'מחלקים ב-\\(\\|u\\|=5\\).',e:'\\(\\frac{(3,4)}5\\).'}],
+3:[
+ {q:'מה הקצב המקסימלי של \\(f=x+y^2+z^4\\) ב-(3,2,1)?',o:['\\(\\sqrt{33}\\)','9','33','\\(\\sqrt{21}\\)'],a:0,h:'\\(\\|(1,4,4)\\|\\).',e:'\\(\\sqrt{1+16+16}\\).'},
+ {q:'באיזה כיוון f יורדת הכי מהר?',o:['בכיוון \\(\\vec\\nabla f\\)','ניצב ל-\\(\\vec\\nabla f\\)','בכיוון ציר x','בכיוון \\(-\\vec\\nabla f\\)'],a:3,h:'\\(\\cos\\theta=-1\\).',e:'הפוך לגרדיאנט.'},
+ {q:'מה \\(\\vec\\nabla(4-x^2-y^2)\\) ב-(1,1)?',o:['\\((2,2)\\)','\\((-2,-2)\\)','\\((-1,-1)\\)','\\((4,4)\\)'],a:1,h:'\\((-2x,-2y)\\).',e:'מצביע אל הפסגה (0,0).'},
+ {q:'אם V ניצב ל-\\(\\vec\\nabla f(P)\\), מה \\(D_Vf(P)\\)?',o:['\\(\\|\\vec\\nabla f\\|\\)','\\(-\\|\\vec\\nabla f\\|\\)','0','1'],a:2,h:'\\(\\cos90^\\circ\\).',e:'הולכים "בגובה קבוע".'}],
+4:[
+ {q:'בהוכחה, למה \\(\\frac{d}{dt}f(X(t))=0\\)?',o:['כי העקומה X(t) קבועה','כי הגרדיאנט תמיד 0 על S','כי מציבים t=0','כי f(X(t))=k לאורך העקומה'],a:3,h:'העקומה על משטח הרמה.',e:'קבוע ⇐ נגזרת 0.'},
+ {q:'למה צריך \\(\\vec\\nabla f(a,b,c)\\neq\\vec0\\)?',o:['כי וקטור אפס לא יכול להיות נורמל','כי אחרת f לא רציפה על S','כי אחרת המשטח S ריק','כי אז כלל השרשרת לא עובד'],a:0,h:'מה משוואת המישור עם נורמל 0?',e:'\\(\\vec0\\cdot(\\dots)=0\\) מתקיים לכל נקודה — לא מישור.'},
+ {q:'קו הרמה של \\(x^2+2y^2\\) דרך (1,1). מה הנורמל שם?',o:['\\((1,1)\\)','\\((1,2)\\)','\\((4,2)\\)','\\((2,4)\\)'],a:3,h:'\\(\\vec\\nabla=(2x,4y)\\).',e:'\\((2,4)\\).'}],
+5:[
+ {q:'מה המישור המשיק ל-\\(x^2+y^2+z^2=9\\) ב-(2,2,1)?',o:['\\(2x+2y+z=9\\)','\\(2x+2y+z=3\\)','\\(4x+4y+2z=9\\)','\\(x+y+z=5\\)'],a:0,h:'\\(ax+by+cz=R^2\\).',e:'\\(2x+2y+z=9\\).'},
+ {q:'בדוגמה \\(xyz+z^3=3\\), מה \\(\\frac{\\partial f}{\\partial z}\\)?',o:['\\(3z^2\\)','\\(xy+3z^2\\)','\\(xyz+3z^2\\)','\\(xy\\)'],a:1,h:'גם \\(xyz\\) תלוי ב-z.',e:'\\(xy+3z^2\\) ⇐ ב-(1,2,1): 5.'},
+ {q:'הנורמל למישור המשיק לספירה בנקודה (a,b,c) הוא בכיוון:',o:['ציר z','המשיק לקו המשווה','וקטור המקום (a,b,c)','\\((1,1,1)\\)'],a:2,h:'\\(\\vec\\nabla=2(a,b,c)\\).',e:'המשיק ניצב לרדיוס.'}],
+6:[
+ {q:'למה מגדירים \\(g=f(x,y)-z\\)?',o:['כדי שהגרף יהיה משטח רמה של g','כדי שאפשר יהיה לגזור לפי z','כי f עצמה לא גזירה','כדי שהגרף יהפוך לספירה'],a:0,h:'\\(z=f(x,y)\\iff g=0\\).',e:'כך אפשר להשתמש בטענה על משטחי רמה.'},
+ {q:'מה \\(\\vec\\nabla g\\)?',o:['\\((f_x,f_y,1)\\)','\\((f_x,f_y,0)\\)','\\((f_x,f_y,-1)\\)','\\((f_x,f_y,f)\\)'],a:2,h:'\\(\\frac{\\partial}{\\partial z}(-z)\\).',e:'\\(-1\\) — ולכן תמיד שונה מ-\\(\\vec0\\).'},
+ {q:'מה הנורמל לגרף של \\(x^2y\\) ב-(1,3,3)?',o:['\\((6,1,1)\\)','\\((6,1,-1)\\)','\\((2,1,-1)\\)','\\((6,3,-1)\\)'],a:1,h:'\\((f_x,f_y,-1)\\), \\(f_x=6,\\ f_y=1\\).',e:'\\((6,1,-1)\\).'}],
+7:[
+ {q:'\\(f=xy\\). מה הנגזרת הכיוונית ב-(1,2) בכיוון \\(\\frac{(3,4)}5\\)?',o:['2','\\(\\frac{10}5\\)','\\(\\frac{11}5\\)','\\(\\frac{7}5\\)'],a:0,h:'\\(\\vec\\nabla=(y,x)=(2,1)\\).',e:'\\(\\frac{6+4}5=2\\).'},
+ {q:'מה המישור המשיק לגרף \\(z=x^2+y^2\\) ב-(1,2,5)?',o:['\\(z=5+2x+4y\\)','\\(z=5+2(x-1)+4(y-2)\\)','\\(z=2(x-1)+4(y-2)\\)','\\(2x+4y-z=5\\)'],a:1,h:'הנוסחה מסעיף 6.',e:'כמו בהרצאה 16.'},
+ {q:'הגרדיאנט ב-P הוא (0,0). מה נכון?',o:['f מקסימלית ב-P','f קבועה בכל התחום','f לא גזירה ב-P','כל הנגזרות הכיווניות ב-P הן 0'],a:3,h:'\\(D_Vf=\\vec0\\cdot V\\).',e:'בכל כיוון הקצב 0 (נקודה "שטוחה" — הנושא של ההרצאות הבאות).'}]
+};
+function buildSim(id){const box=document.getElementById(id),D=SIMS[id];let i=0;const mp=document.getElementById(id.replace('sim','map'));
+ box.innerHTML=`<div class="head"><b>${D.title}</b><span class="cnt"></span></div><div class="ex"></div><div class="state"><b>המצב עכשיו:</b><div class="sv"></div></div><div class="btns"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>`;
+ const show=()=>{const s=D.steps[i];box.querySelector('.cnt').textContent=(i+1)+' / '+D.steps.length;box.querySelector('.ex').innerHTML=s.t;box.querySelector('.sv').innerHTML=s.s;
+  if(mp)[...mp.children].forEach((li,j)=>li.classList.toggle('on',j===s.m));typeset(box);};
+ box.querySelector('.btns').onclick=e=>{const a=e.target.dataset.a;if(a==='n'&&i<D.steps.length-1)i++;else if(a==='p'&&i>0)i--;else if(a==='r')i=0;show();};
+ typeset(box.querySelector('.head'));show();}
+const KEY='l19-quiz-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const total=Object.values(Q).reduce((a,b)=>a+b.length,0);
+function upd(){let first=0,done=0;for(const k in saved){done++;if(saved[k].f)first++;}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ if(done===total)document.getElementById('endmsg').textContent=`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`;else document.getElementById('endmsg').textContent='';}
+function buildQuiz(div){const sec=div.dataset.sec,qs=Q[sec];div.innerHTML=`<h3>שאלות על סעיף ${sec}</h3>`;
+ qs.forEach((q,qi)=>{const id=sec+'-'+qi,el=document.createElement('div');el.className='q';
+  el.innerHTML=`<div class="qt">${qi+1}. ${q.q}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${['א','ב','ג','ד'][i]}. ${o}</button>`).join('')}</div><div class="fb"></div>`;
+  const fb=el.querySelector('.fb'),st=saved[id];
+  const mark=(i,first)=>{const b=el.querySelectorAll('.opt')[i];if(i===q.a){b.classList.add('right');fb.innerHTML='<b class="ok">נכון!</b> '+q.e;el.querySelectorAll('.opt').forEach(x=>x.disabled=true);}else{b.classList.add('wrong');fb.innerHTML='<b class="bad">לא בדיוק.</b> רמז: '+q.h;}typeset(fb);};
+  if(st){(st.w||[]).forEach(i=>el.querySelectorAll('.opt')[i].classList.add('wrong'));if(st.ok)mark(q.a);}
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;const s=saved[id]||{w:[],f:null};
+   if(s.ok)return;if(i===q.a){s.ok=true;if(s.f===null)s.f=true;}else{if(!s.w.includes(i))s.w.push(i);if(s.f===null)s.f=false;}
+   saved[id]=s;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};mark(i);if(s.ok)upd();else{let d=0;}};
+  div.append(el);});
+ typeset(div);}
+function upd2(){let first=0,done=0;for(const k in saved){if(saved[k].ok){done++;if(saved[k].f)first++;}}document.getElementById('score').textContent=first+' / '+total;document.getElementById('meter').style.width=(done/total*100)+'%';
+ document.getElementById('endmsg').textContent=done===total?`סיימת! ${first} מתוך ${total} נכונות בניסיון הראשון ${first/total>=0.8?'— מצוין 🎉':'— כדאי לחזור על הסעיפים שבהם טעית.'}`:'';}
+upd=upd2;
+document.getElementById('reset').onclick=()=>{if(!confirm('לאפס את כל התשובות?'))return;saved={};try{localStorage.removeItem(KEY)}catch(e){};document.querySelectorAll('.quiz').forEach(buildQuiz);upd();};
+/* ---------- init ---------- */
+function redrawAll(){draw1();draw2();draw4();draw5();}
+t1t.oninput=draw1;t2a.oninput=draw2;[t5t,t5p,t5r].forEach(e=>e.oninput=draw5);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+redrawAll();['sim1','sim3','sim3b','sim4','sim5','sim5b','sim6'].forEach(buildSim);document.querySelectorAll('.quiz').forEach(buildQuiz);upd();
+</script>
+</body>
+</html>
+
+</body></html>

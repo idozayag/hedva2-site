@@ -128,7 +128,7 @@ input[type=range]{direction:ltr}
 @media (max-width:520px){.sim .lines mjx-container{font-size:88%}}
 </style>
 
-<div class="wrap" data-key="calc2-tut05-v1">
+<div class="wrap" data-key="calc2-tut05-v2">
 <div class="bar"><span class="sc" id="score">ניקוד: 0</span><span class="meter" aria-hidden="true"><i id="meter"></i></span><button type="button" id="resetBtn">⟲ איפוס</button><button type="button" id="themeBtn">🌙 לילה</button></div>
 <header class="hero">
 <p class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</p>
@@ -384,6 +384,14 @@ input[type=range]{direction:ltr}
 <tr><td>$p=1$</td><td class="bur">מתבדר</td><td class="bur">מתבדר</td></tr>
 <tr><td>$p\gt 1$</td><td class="bur">מתבדר</td><td class="eme">מתכנס ל-$\frac1{p-1}$</td></tr>
 </table></div>
+<div class="box mine"><b>האם $p=1$ תמיד מתבדר, או שצריך לבדוק את ה-$\ln$ כל פעם? (עם מספרים)</b>
+<ol>
+<li>שלב 1 – התשובה הקצרה: עבור $\frac1x$ עצמה, $p=1$ <b>תמיד</b> <span class="bur">מתבדר</span>. ה-$\ln$ הוא רק הסיבה. לא צריך לחשב מחדש כל פעם.</li>
+<li>שלב 2 – באינסוף (עם $a\gt 0$): $\int_a^b\frac{dx}x=\class{grn}{\ln b}-\ln a$. למשל $\ln 10\approx2.3$ ו-$\ln 1000\approx6.9$. זה עולה בלי סוף, כלומר $\ln b\to+\infty$.</li>
+<li>שלב 3 – ליד 0: $\int_\varepsilon^b\frac{dx}x=\ln b-\class{grn}{\ln\varepsilon}$. למשל $\ln 0.01\approx-4.6$ ו-$\ln 0.0001\approx-9.2$. כלומר $\ln\varepsilon\to-\infty$, והמינוס שלפניו הופך את זה ל-$+\infty$.</li>
+<li>שלב 4 – בשני המקרים ה-$\ln$ בורח: פעם ל-$+\infty$ ופעם ל-$-\infty$. לכן $p=1$ הוא המקרה היחיד שמתבדר משני הצדדים.</li>
+</ol></div>
+<div class="box fix"><b>זהירות: זה נכון רק עבור $\frac1x$ בדיוק</b>פונקציה שרק "נראית כמו" $\frac1x$ צריך לבדוק. למשל $\int_2^\infty\frac{dx}{x\ln^2x}$ <span class="eme">מתכנס</span>, אבל $\int_2^\infty\frac{dx}{x\ln x}$ <span class="bur">מתבדר</span>. בודקים אותן עם הצבה $t=\ln x$ או עם מבחן השוואה.</div>
 <div class="box fix"><b>הערה שלי על המחברת</b>במחברת המקרה $p\gt 1$ כתוב במילה אחת: "מתבדר". הוספתי את הסיבה: $\varepsilon^{1-p}$ הוא $\frac1{\varepsilon^{p-1}}$. וגם: עבור $p\le 0$ אין כאן בעיה בכלל, כי הפונקציה חסומה, והנוסחה עובדת כרגיל.</div>
 <div class="box rule"><b>הכלל לזכור</b>ליד אינסוף צריך $p\gt 1$. ליד 0 צריך $p\lt 1$. עם $p=1$ מתבדר בשניהם.</div>
 <div class="quiz"><div class="qt">שאלות על סעיף 6</div>
@@ -391,6 +399,7 @@ input[type=range]{direction:ltr}
 <div class="qq" data-a="3"><p class="q">מה הערך של $\int_0^1\frac{dx}{x^{1/2}}$ לפי $\frac{b^{1-p}}{1-p}$?</p><ol><li>$\frac12$, כי $1-p=\frac12$ והוא במכנה</li><li>$1$, כי $1^{1-p}=1$ לכל חזקה $p$</li><li>$\infty$, כי הפונקציה לא חסומה ב-0</li><li>$2$, כי מחלקים 1 ב-$\frac12$</li></ol><p class="h">רמז: הציבו $b=1$ ו-$p=\frac12$.</p><p class="e">נכון. בדיוק מה שקיבלנו עם $\varepsilon$ בסעיף 5.</p></div>
 <div class="qq" data-a="0"><p class="q">איזו טענה נכונה לגבי $p=1$?</p><ol><li>מתבדר גם ליד 0 וגם ליד אינסוף</li><li>מתכנס ליד 0 ומתבדר ליד אינסוף</li><li>מתבדר ליד 0 ומתכנס ליד אינסוף</li><li>מתכנס גם ליד 0 וגם ליד אינסוף</li></ol><p class="h">רמז: חשבו על $\ln x$ בשני הקצוות.</p><p class="e">נכון. $\ln x$ בורח גם ב-0 וגם באינסוף.</p></div>
 <div class="qq" data-a="2"><p class="q">למה עבור $p=3$ מתקיים $\int_0^1\frac{dx}{x^3}=\infty$?</p><ol><li>כי $\varepsilon^{1-p}$ שואף ל-0 כש-$\varepsilon$ מתקטן</li><li>כי $b^{1-p}$ שואף לאינסוף כש-$b$ שואף ל-1</li><li>כי $\varepsilon^{-2}$ ענק כש-$\varepsilon$ מתקטן</li><li>כי $\frac1{x^3}$ שלילית בכל הקטע $(0,1]$</li></ol><p class="h">רמז: $1-p=-2$.</p><p class="e">נכון. $\varepsilon^{-2}=\frac1{\varepsilon^2}$, ולכן השטח מתפוצץ.</p></div>
+<div class="qq" data-a="1"><p class="q">סטודנט אומר: "כל אינטגרל שנראה כמו $\frac1x$ מתבדר, כי זה המקרה $p=1$". מה נכון?</p><ol><li>צודק, כי כל פונקציה שדומה ל-$\frac1x$ נותנת קדומה עם $\ln$</li><li>רק $\frac1x$ עצמה תמיד מתבדרת, ופונקציה דומה צריך לבדוק</li><li>טועה, כי $\frac1x$ מתכנס ליד 0 ומתבדר רק באינסוף</li><li>צודק רק באינסוף, כי ליד 0 צריך לבדוק את $\ln\varepsilon$</li></ol><p class="h">רמז: חשבו על $\frac1{x\ln^2x}$ מתיבת הזהירות.</p><p class="e">נכון. $\frac1x$ מתבדר תמיד בשני הקצוות, אבל $\frac1{x\ln^2x}$ מתכנס באינסוף.</p></div>
 </div>
 </section>
 

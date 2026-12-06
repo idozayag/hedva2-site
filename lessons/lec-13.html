@@ -1,0 +1,925 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חדו״א 2 — הרצאה 13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f7f8fc;--card:#ffffff;--ink:#1d2433;--muted:#5b6578;--line:#dfe3ec;--soft:#eef1f8;
+  --om:#4c51bf;--ball:#0369a1;--mk:#c0265b;--lm:#1e3a8a;--ep:#b83280;--nn:#b7791f;
+  --cv:#047857;--dv:#9f1239;--sub:#a16207;--dom:#8b5a2b;--cp:#1386a6;--gr:#7b3fb0;--lv:#e8590c;
+  --ax:#c53030;--ay:#2f855a;--az:#2563eb;--ans:#0891b2;
+  --ok:#047857;--okbg:#e3f6ee;--bad:#c53030;--badbg:#fde8e8;--note:#fff7e0;--notel:#e8b64a;--mine:#eef4ff;--minel:#7aa2e8;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11151f;--card:#1a2030;--ink:#e6eaf3;--muted:#a3adc2;--line:#2c3448;--soft:#222a3c;
+  --om:#9a9eff;--ball:#5cc0f5;--mk:#ff6f9a;--lm:#93b4ff;--ep:#f17cc0;--nn:#f6c35b;
+  --cv:#34d399;--dv:#fb7185;--sub:#facc15;--dom:#d7a77a;--cp:#4fd1e8;--gr:#c49cf0;--lv:#ff9f6b;
+  --ax:#fc8181;--ay:#68d391;--az:#7aa7ff;--ans:#22d3ee;
+  --ok:#34d399;--okbg:#123326;--bad:#fc8181;--badbg:#3a1c1f;--note:#2e2814;--notel:#a8842a;--mine:#1c2640;--minel:#4d6db0;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151f;--card:#1a2030;--ink:#e6eaf3;--muted:#a3adc2;--line:#2c3448;--soft:#222a3c;
+  --om:#9a9eff;--ball:#5cc0f5;--mk:#ff6f9a;--lm:#93b4ff;--ep:#f17cc0;--nn:#f6c35b;
+  --cv:#34d399;--dv:#fb7185;--sub:#facc15;--dom:#d7a77a;--cp:#4fd1e8;--gr:#c49cf0;--lv:#ff9f6b;
+  --ax:#fc8181;--ay:#68d391;--az:#7aa7ff;--ans:#22d3ee;
+  --ok:#34d399;--okbg:#123326;--bad:#fc8181;--badbg:#3a1c1f;--note:#2e2814;--notel:#a8842a;--mine:#1c2640;--minel:#4d6db0;color-scheme:dark}
+html{direction:rtl}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.65}
+main{max-width:880px;margin:0 auto;padding:12px 16px 80px}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.25}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px}
+h2{font-size:clamp(22px,4.5vw,28px);margin:0 0 10px}
+h3{font-size:19px;margin:18px 0 6px}
+.credit{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:600;text-align:center;margin-top:6px}
+.sub{color:var(--muted);margin:0 0 10px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:880px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar .score{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.meter{flex:1;min-width:90px;height:8px;background:var(--soft);border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ans);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 12px;font-weight:600}
+.btn:hover{border-color:var(--ans)}
+.btn.pri{background:var(--ans);color:#fff;border-color:var(--ans)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;background:var(--card)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:10px 0 18px;padding:0;list-style:none}
+.toc a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.toc a:hover{border-color:var(--ans)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0;scroll-margin-top:60px}
+.num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.src{font-size:14px;color:var(--muted)}
+.box{border-radius:12px;padding:10px 14px;margin:12px 0;border:1px solid var(--line);background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.rule{background:var(--okbg);border-color:var(--ok)}
+.note{background:var(--note);border-color:var(--notel)}
+.mine{background:var(--mine);border-color:var(--minel)}
+.steps{counter-reset:st;list-style:none;padding:0;margin:6px 0}
+.steps li{counter-increment:st;position:relative;padding-inline-start:34px;margin:6px 0}
+.steps li::before{content:counter(st);position:absolute;inset-inline-start:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--ans);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:700}
+.state{font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:4px 10px;margin:4px 0;font-size:14px;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+th{background:var(--soft)}
+.tw{overflow-x:auto}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+mjx-container{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+mjx-container[display="true"]{display:block;overflow-x:auto;overflow-y:hidden;margin:8px 0!important;padding:2px 0}
+.c-om{fill:var(--om);stroke:var(--om);color:var(--om)}.c-ball{fill:var(--ball);stroke:var(--ball)}.c-mk{fill:var(--mk);stroke:var(--mk)}.c-lm{fill:var(--lm);stroke:var(--lm)}
+.c-ep{fill:var(--ep);stroke:var(--ep)}.c-nn{fill:var(--nn);stroke:var(--nn)}.c-cv{fill:var(--cv);stroke:var(--cv)}.c-dv{fill:var(--dv);stroke:var(--dv)}
+.c-sub{fill:var(--sub);stroke:var(--sub)}.c-dom{fill:var(--dom);stroke:var(--dom)}.c-cp{fill:var(--cp);stroke:var(--cp)}.c-gr{fill:var(--gr);stroke:var(--gr)}
+.c-lv{fill:var(--lv);stroke:var(--lv)}.c-ans{fill:var(--ans);stroke:var(--ans)}
+.k-om{color:var(--om);font-weight:700}.k-ball{color:var(--ball);font-weight:700}.k-mk{color:var(--mk);font-weight:700}.k-lm{color:var(--lm);font-weight:700}
+.k-ep{color:var(--ep);font-weight:700}.k-nn{color:var(--nn);font-weight:700}.k-cv{color:var(--cv);font-weight:700}.k-dv{color:var(--dv);font-weight:700}
+.k-sub{color:var(--sub);font-weight:700}.k-dom{color:var(--dom);font-weight:700}.k-cp{color:var(--cp);font-weight:700}.k-gr{color:var(--gr);font-weight:700}.k-lv{color:var(--lv);font-weight:700}
+.tool{border:1px solid var(--line);border-radius:12px;padding:10px;margin:12px 0;background:var(--bg)}
+.tool .tt{font-weight:700;margin-bottom:6px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ctrl label{display:flex;gap:6px;align-items:center;font-size:15px}
+.ctrl input[type=range]{width:150px}
+.ctrl input[type=number]{width:70px;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);direction:ltr}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;font-size:15px}
+.seg button.on{background:var(--ans);color:#fff;border-color:var(--ans)}
+canvas{display:block;width:100%;max-width:520px;margin:6px auto;background:var(--card);border:1px solid var(--line);border-radius:10px;touch-action:none}
+.out{font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:6px}
+.sim{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:14px 0;background:var(--bg)}
+.sim .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sim .hd b{font-size:16px}
+.sim .cnt{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:isolate;font-size:13px;color:var(--muted)}
+.sim .stt{font-weight:700;margin-top:6px;color:var(--ans)}
+.sim .ex{min-height:60px}
+.sim .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-top:6px;font-size:15px}
+.sim .panel .pt{font-size:13px;color:var(--muted);font-weight:700}
+.sim .nav{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.map{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.map span{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--card)}
+.map span.on{background:var(--ans);color:#fff;border-color:var(--ans)}
+.quiz{margin-top:16px;border-top:2px dashed var(--line);padding-top:10px}
+.quiz > h3{margin-top:0}
+.q{margin:12px 0}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .opts{display:grid;gap:6px}
+.q .opt{text-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;line-height:1.5}
+.q .opt:hover{border-color:var(--ans)}
+.q .opt.right{border-color:var(--ok);background:var(--okbg)}
+.q .opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.q .fb{margin-top:6px;font-size:15px;border-radius:8px;padding:6px 10px;display:none}
+.q .fb.show{display:block}
+.q .fb.r{background:var(--okbg)}.q .fb.w{background:var(--badbg)}
+.ans{text-decoration:underline;text-decoration-color:var(--ans);text-decoration-thickness:3px;text-underline-offset:4px}
+.end{font-size:18px;font-weight:700;text-align:center;padding:10px}
+svg text{font-family:Assistant,sans-serif}
+@media (max-width:520px){body{font-size:16px}section{padding:14px 12px}.ctrl input[type=range]{width:120px}}
+</style>
+<script>
+window.MathJax={loader:{load:['[tex]/html']},tex:{packages:{'[+]':['html']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{
+om:['\\class{c-om}{#1}',1],ball:['\\class{c-ball}{#1}',1],mk:['\\class{c-mk}{#1}',1],lm:['\\class{c-lm}{#1}',1],
+ep:['\\class{c-ep}{#1}',1],nn:['\\class{c-nn}{#1}',1],cv:['\\class{c-cv}{#1}',1],dv:['\\class{c-dv}{#1}',1],
+sb:['\\class{c-sub}{#1}',1],dm:['\\class{c-dom}{#1}',1],cp:['\\class{c-cp}{#1}',1],gr:['\\class{c-gr}{#1}',1],
+lv:['\\class{c-lv}{#1}',1],ans:['\\class{c-ans}{\\underline{#1}}',1],R:'\\mathbb{R}'}},
+svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <span>ציון: <span class="score" id="score">0 / 0</span></span>
+  <div class="meter"><i id="meter"></i></div>
+  <button class="btn" id="reset">איפוס</button>
+  <button class="btn" id="night">🌙 לילה</button>
+</div></div>
+<main>
+<p class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</p>
+<h1>חדו״א 2 — הרצאה 13</h1>
+<p class="sub">לנדסמן, 08/12/25 · סיכום בכתב יד, עמודים 1 עד 3 · חסימות, סדרות ב-\(\R^n\), קומפקטיות, פונקציות בכמה משתנים, גרף וקווי גובה</p>
+
+<div class="legend">
+  <span><b style="background:var(--om)"></b>הקבוצה Ω</span>
+  <span><b style="background:var(--ball)"></b>כדור / רדיוס R / δ</span>
+  <span><b style="background:var(--mk)"></b>איברי הסדרה M_k</span>
+  <span><b style="background:var(--lm)"></b>הגבול M</span>
+  <span><b style="background:var(--ep)"></b>ε (דיוק)</span>
+  <span><b style="background:var(--nn)"></b>N (מאיפה)</span>
+  <span><b style="background:var(--cv)"></b>מתכנס</span>
+  <span><b style="background:var(--dv)"></b>מתבדר</span>
+  <span><b style="background:var(--sub)"></b>תת-סדרה</span>
+  <span><b style="background:var(--dom)"></b>תחום D</span>
+  <span><b style="background:var(--cp)"></b>פונקציות רכיב f_j</span>
+  <span><b style="background:var(--gr)"></b>גרף</span>
+  <span><b style="background:var(--lv)"></b>קו גובה / c</span>
+  <span><b style="background:var(--ans)"></b>תשובה סופית</span>
+</div>
+
+<ul class="toc">
+  <li><a href="#s1">1 · קבוצה חסומה (התיבה)</a></li>
+  <li><a href="#s2">2 · קבוצה לא חסומה</a></li>
+  <li><a href="#s3">3 · סגורה ⇔ המשלים פתוח</a></li>
+  <li><a href="#s4">4 · סדרות ב-ℝⁿ</a></li>
+  <li><a href="#s5">5 · התכנסות רכיב-רכיב</a></li>
+  <li><a href="#s6">6 · קומפקטיות וסדרות</a></li>
+  <li><a href="#s7">7 · פונקציות ℝⁿ ← ℝᵐ</a></li>
+  <li><a href="#s8">8 · פונקציות סקלריות</a></li>
+  <li><a href="#s9">9 · הגרף של f(x,y)</a></li>
+  <li><a href="#s10">10 · קווי גובה ומפה טופוגרפית</a></li>
+  <li><a href="#s11">11 · סיכום ושאלות מסכמות</a></li>
+</ul>
+
+<!-- ============ S1 ============ -->
+<section id="s1">
+<span class="num">1 / 11</span>
+<h2>קבוצה חסומה — הדוגמה של התיבה</h2>
+<p class="src">עמוד 1, תזכורת + דוגמה 1</p>
+<p>בהרצאה הקודמת הגדרנו קבוצה חסומה. עכשיו מוכיחים שקבוצה מסוימת חסומה.</p>
+<div class="box rule"><b>ההגדרה (תזכורת)</b>
+קבוצה \(\om{\Omega}\subseteq\R^n\) נקראת <b>חסומה</b> אם יש כדור ברדיוס סופי שמכיל את כולה.
+כלומר: קיים \(\ball{R}>0\) כך ש-\(\om{\Omega}\subseteq \ball{B_R(0)}\).
+במילים: כל הנקודות של Ω נמצאות במרחק לכל היותר \(\ball{R}\) מהראשית.</div>
+
+<div class="box mine"><b>מה זה חסומה? (מההתחלה, דוגמה עם מספרים — הדוגמה שלי)</b>
+<ol class="steps">
+<li>מה יש לנו: קבוצה ב-\(\R^2\) — הריבוע \(\om{\{0\le x\le 3,\ 0\le y\le 4\}}\).</li>
+<li>הנקודה הכי רחוקה מהראשית בריבוע היא הפינה \((3,4)\). המרחק שלה: \(\sqrt{9+16}=5\).
+<div class="state">farthest corner = (3,4)   distance = 5</div></li>
+<li>לכן העיגול ברדיוס \(\ball{R=5}\) סביב הראשית מכיל את כל הריבוע. מצאנו R ⇒ הריבוע חסום.
+<div class="state">R = 5   ->   square inside B_5(0)</div></li>
+<li>שימו לב: גם \(R=100\) עובד. מספיק למצוא R <b>אחד</b>. לא צריך את הקטן ביותר.</li>
+</ol>
+<b>למה זה נקרא "חסומה"?</b> כי יש "גדר" (הכדור) שהקבוצה לא יוצאת ממנה. כמו כבשים בתוך גדר עגולה.
+</div>
+
+<h3>הדוגמה מההרצאה</h3>
+\[\om{\Omega}=\{(x,y,z)\in\R^3 \mid 1\le x\le 2,\ -10\le y\le 10,\ \sqrt5< z\le 20\}\]
+<p>זו "תיבה" (קובייה מוארכת) במרחב. במחברת מצויר ריבוע בתוך עיגול: התיבה בתוך הכדור.</p>
+
+<div class="box"><b>מילים וסימנים</b>
+<ul>
+<li>\(B_R(0)\) = כדור ברדיוס R סביב הראשית \(0=(0,0,0)\).</li>
+<li>המרחק של \((x,y,z)\) מהראשית הוא \(\sqrt{x^2+y^2+z^2}\) (פיתגורס בתלת-ממד).</li>
+<li>"תיבה" = כל קואורדינטה נמצאת בקטע משלה.</li>
+</ul></div>
+
+<div class="map" id="map1"><span>מפת שלבים:</span><span>1 · מה צריך להראות</span><span>2 · לחסום כל קואורדינטה</span><span>3 · לחבר ריבועים</span><span>4 · שורש ⇒ R</span></div>
+<div class="sim" id="sim1"></div>
+
+<div class="tool"><div class="tt">המחשה: בחרו נקודה בתיבה ובדקו שהיא בתוך הכדור</div>
+<div class="ctrl">
+<label>x <input type="range" id="t1x" min="1" max="2" step="0.05" value="1.5"></label>
+<label>y <input type="range" id="t1y" min="-10" max="10" step="0.5" value="3"></label>
+<label>z <input type="range" id="t1z" min="2.3" max="20" step="0.1" value="8"></label>
+</div>
+<div class="out" id="t1out"></div>
+<svg id="t1bar" viewBox="0 0 320 40" style="width:100%;max-width:520px;display:block;margin:6px auto"></svg>
+</div>
+
+<div class="box rule"><b>הכלל לזכור</b>
+כדי להוכיח ש-Ω חסומה: מוצאים מספר R אחד, ומראים שכל נקודה של Ω רחוקה מהראשית לכל היותר R. בתיבה: מחברים את הריבועים הכי גדולים של כל קואורדינטה.</div>
+
+<div class="quiz" data-q="1"></div>
+</section>
+
+<!-- ============ S2 ============ -->
+<section id="s2">
+<span class="num">2 / 11</span>
+<h2>קבוצה לא חסומה</h2>
+<p class="src">עמוד 1, דוגמה 2</p>
+\[\om{\Omega}=\{(x,y)\in\R^2 \mid x\le y^2\}\]
+<p>צריך להוכיח ש-Ω <b>לא</b> חסומה. מה זה אומר? הפוך מההגדרה:</p>
+<div class="tw"><table>
+<tr><th>חסומה</th><th>לא חסומה</th></tr>
+<tr><td><b>קיים</b> R כך ש<b>כל</b> נקודה של Ω במרחק \(\le R\)</td><td><b>לכל</b> R <b>קיימת</b> נקודה של Ω במרחק \(> R\)</td></tr>
+<tr><td>מוצאים R אחד</td><td>לא משנה איזה R ייתנו לנו — מוצאים נקודה שבורחת ממנו</td></tr>
+</table></div>
+
+<div class="box mine"><b>מה זו הקבוצה \(x\le y^2\)? (מספרים — הדוגמה שלי)</b>
+<ol class="steps">
+<li>בודקים נקודה \((3,2)\): האם \(3\le 2^2=4\)? כן ⇒ בפנים.</li>
+<li>נקודה \((5,1)\): האם \(5\le 1\)? לא ⇒ בחוץ.</li>
+<li>נקודה \((-7,0)\): האם \(-7\le 0\)? כן ⇒ בפנים. <b>כל</b> נקודה עם x שלילי בפנים, כי \(y^2\ge 0\).</li>
+<li>הגבול של הקבוצה הוא הפרבולה \(x=y^2\) (שוכבת על הצד). הקבוצה = כל מה שמשמאל לפרבולה ומעליה/מתחתיה. זה האזור המקווקו בציור.</li>
+</ol>
+<div class="state">(3,2): 3 <= 4  in      (5,1): 5 <= 1  out      (-7,0): -7 <= 0  in</div>
+</div>
+
+<div class="map"><span>מפת שלבים:</span><span>1 · נותנים לנו R</span><span>2 · בוחרים נקודה</span><span>3 · בודקים שהיא ב-Ω</span><span>4 · בודקים שהיא רחוקה מ-R</span></div>
+<div class="sim" id="sim2"></div>
+
+<div class="tool"><div class="tt">המחשה: הזיזו את R — הנקודה \((-2R,0)\) תמיד בורחת מהעיגול</div>
+<div class="ctrl"><label>R <input type="range" id="t2r" min="0.3" max="2" step="0.05" value="1"></label></div>
+<canvas id="t2c" width="520" height="400"></canvas>
+<div class="out" id="t2out"></div>
+</div>
+
+<div class="box rule"><b>הכלל לזכור</b>
+כדי להוכיח "לא חסומה": מתחילים ב"יהי R>0" (R כלשהו), ובונים נקודה <b>שתלויה ב-R</b> (כאן \((-2R,0)\)). בודקים שתי דברים: שהיא ב-Ω, ושהמרחק שלה גדול מ-R.</div>
+<div class="quiz" data-q="2"></div>
+</section>
+
+<!-- ============ S3 ============ -->
+<section id="s3">
+<span class="num">3 / 11</span>
+<h2>סגורה ⇔ המשלים פתוח</h2>
+<p class="src">עמוד 1, למטה</p>
+<div class="box rule"><b>הטענה מההרצאה</b>
+קבוצה \(\om{\Omega}\subseteq\R^n\) <b>סגורה</b> אם ורק אם המשלים \(\R^n\setminus\om{\Omega}\) הוא קבוצה <b>פתוחה</b>.<br>
+אבל: המשלים של קבוצה פתוחה לא בהכרח קומפקטית.</div>
+
+<div class="box"><b>מילים וסימנים</b>
+<ul>
+<li>משלים \(\R^n\setminus\Omega\) = כל הנקודות של המרחב שלא ב-Ω.</li>
+<li>פתוחה = כל נקודה שלה היא נקודה פנימית (יש סביבה קטנה שכולה בפנים).</li>
+<li>סגורה = מכילה את כל נקודות השפה שלה.</li>
+<li>קומפקטית = סגורה <b>וגם</b> חסומה.</li>
+</ul></div>
+
+<div class="box mine"><b>למה זה נכון? (מספרים — הדוגמה שלי)</b>
+<ol class="steps">
+<li>ניקח \(\om{\Omega}=[0,1]\) ב-\(\R\). זו סגורה (השפה היא 0 ו-1, ושתיהן בפנים).</li>
+<li>המשלים: \((-\infty,0)\cup(1,\infty)\). ניקח ממנו נקודה, למשל \(1.2\). הסביבה \((1.1,\,1.3)\) כולה במשלים ⇒ פנימית.</li>
+<li>גם \(1.0001\) פנימית במשלים (סביבה ברדיוס \(0.00005\)). כל נקודה במשלים כזו ⇒ המשלים פתוח.</li>
+<li>עכשיו \(\om{\Omega}=(0,1]\): הנקודה 0 היא שפה ולא בפנים ⇒ לא סגורה. ובמשלים \((-\infty,0]\cup(1,\infty)\) הנקודה 0 לא פנימית (כל סביבה שלה נוגעת ב-Ω) ⇒ המשלים לא פתוח. מתאים לטענה!</li>
+</ol>
+<b>הרעיון:</b> נקודות השפה "יושבות על הגדר". אם הגדר שייכת ל-Ω, אז לכל נקודה במשלים יש מרווח מהגדר ⇒ המשלים פתוח.
+</div>
+
+<div class="box mine"><b>למה "המשלים של פתוחה לא בהכרח קומפקטית"? (הדוגמה שלי)</b>
+המשלים של פתוחה הוא תמיד סגור (לפי הטענה). אבל קומפקטית צריכה גם חסומה.
+למשל: העיגול הפתוח \(\{x^2+y^2<1\}\). המשלים שלו \(\{x^2+y^2\ge1\}\) — סגור, אבל ממשיך לאינסוף ⇒ לא חסום ⇒ לא קומפקטי.
+</div>
+
+<div class="tw"><table>
+<tr><th>Ω</th><th>Ω סגורה?</th><th>המשלים</th><th>המשלים פתוח?</th></tr>
+<tr><td>\([0,1]\)</td><td class="k-cv">כן</td><td>\((-\infty,0)\cup(1,\infty)\)</td><td class="k-cv">כן</td></tr>
+<tr><td>\((0,1]\)</td><td class="k-dv">לא</td><td>\((-\infty,0]\cup(1,\infty)\)</td><td class="k-dv">לא</td></tr>
+<tr><td>\(\{x^2+y^2\le 1\}\)</td><td class="k-cv">כן</td><td>\(\{x^2+y^2>1\}\)</td><td class="k-cv">כן</td></tr>
+<tr><td>\(\R^n\)</td><td class="k-cv">כן</td><td>\(\emptyset\)</td><td class="k-cv">כן</td></tr>
+</table></div>
+
+<div class="box note"><b>הערה שלי (עדינה)</b>
+במחברת זה כתוב תחת הכותרת "דוגמה", אבל זו בעצם <b>טענה</b> (משפט): דרך שקולה להגדרת "סגורה". בהרצאה 12 הגדרנו סגורה כ-\(\partial\Omega\subseteq\Omega\), ובתרגול 7 כ"המשלים פתוח". הטענה אומרת ששתי ההגדרות שקולות.</div>
+<div class="quiz" data-q="3"></div>
+</section>
+
+<!-- ============ S4 ============ -->
+<section id="s4">
+<span class="num">4 / 11</span>
+<h2>סדרות ב-\(\R^n\)</h2>
+<p class="src">עמוד 1, למטה</p>
+<p>בחדו״א 1 היו סדרות של מספרים. עכשיו כל איבר בסדרה הוא <b>נקודה</b> במרחב.</p>
+
+<div class="box mine"><b>מה זה סדרה של נקודות? (מספרים — מהציור במחברת)</b>
+<ol class="steps">
+<li>הסדרה: \(\mk{M_k}=\left(1+\frac1k,\ 2-\frac1k\right)\). כל k נותן נקודה במישור.</li>
+<li>\(k=1\): \(\mk{M_1}=(2,1)\). \(k=2\): \(\mk{M_2}=(1.5,1.5)\). \(k=10\): \(\mk{M_{10}}=(1.1,1.9)\).
+<div class="state">M_1 = (2, 1)   M_2 = (1.5, 1.5)   M_10 = (1.1, 1.9)   M_100 = (1.01, 1.99)</div></li>
+<li>הנקודות מתקרבות ל-\(\lm{M}=(1,2)\). איך מודדים "מתקרבות"? עם המרחק \(d(\mk{M_k},\lm{M})\).</li>
+<li>\(d(\mk{M_{10}},\lm{M})=\sqrt{0.1^2+0.1^2}\approx0.141\). \(d(\mk{M_{100}},\lm{M})\approx0.0141\). המרחק שואף ל-0.</li>
+</ol></div>
+
+<div class="box rule"><b>ההגדרה</b>
+סדרה \(\{\mk{M_k}\}_{k=1}^\infty\) ב-\(\R^n\) <b>מתכנסת</b> לנקודה \(\lm{M}\) אם \(\lim_{k\to\infty} d(\mk{M_k},\lm{M})=0\).<br>
+כלומר: לכל \(\ep{\varepsilon}>0\) קיים \(\nn{N}\in\mathbb N\) כך שלכל \(k>\nn{N}\) מתקיים \(d(\mk{M_k},\lm{M})<\ep{\varepsilon}\).<br>
+ובאופן שקול: \(\mk{M_k}\xrightarrow{k\to\infty}\lm{M}\) אם לכל \(\ball{\delta}>0\) קיים \(\nn N\) כך שלכל \(k>\nn N\): \(\mk{M_k}\in \ball{U_\delta}(\lm M)\).</div>
+
+<div class="box"><b>מילים וסימנים</b>
+<ul>
+<li>\(U_\delta(M)\) = סביבת δ של M = הכדור הפתוח ברדיוס δ סביב M (מהרצאה 12).</li>
+<li>\(d(M_k,M)<\varepsilon\) ו-\(M_k\in U_\varepsilon(M)\) — <b>אותו דבר</b> בשתי מילים שונות. לכן שתי ההגדרות שקולות.</li>
+<li>ε = "כמה קרוב אני דורש". N = "מאיזה מקום בסדרה זה קורה".</li>
+</ul></div>
+<p><b>אנלוגיה:</b> חצים שנורים לעבר מטרה. ε הוא גודל העיגול סביב מרכז המטרה. "מתכנס" = לא משנה כמה קטן העיגול שתבחרו, מאיזשהו חץ והלאה <b>כל</b> החצים בתוכו.</p>
+
+<div class="map"><span>מפת שלבים:</span><span>1 · לחשב את ההפרש</span><span>2 · לחשב את המרחק</span><span>3 · לפתור d &lt; ε</span><span>4 · לבחור N</span></div>
+<div class="sim" id="sim3"></div>
+
+<div class="tool"><div class="tt">המחשה: בחרו ε וראו מאיזה N כל הנקודות בתוך העיגול</div>
+<div class="ctrl"><label>ε <input type="range" id="t3e" min="0.05" max="0.8" step="0.01" value="0.3"></label></div>
+<canvas id="t3c" width="520" height="400"></canvas>
+<div class="out" id="t3out"></div>
+</div>
+
+<div class="box note"><b>הערה שלי (עדינה)</b>
+ליד הציור במחברת כתוב \(\left(1+\frac1n,\,2-\frac1n\right)\) עם n, אבל הסדרה מסומנת ב-k (וב-\(\R^n\) האות n כבר תפוסה למימד). הנכון: \(\mk{M_k}=\left(1+\frac1k,\,2-\frac1k\right)\).</div>
+<div class="quiz" data-q="4"></div>
+</section>
+
+<!-- ============ S5 ============ -->
+<section id="s5">
+<span class="num">5 / 11</span>
+<h2>התכנסות רכיב-רכיב</h2>
+<p class="src">עמוד 2, למעלה</p>
+<div class="box rule"><b>המשפט</b>
+סדרה \(\mk{M_k}=(x_1^k,x_2^k,\dots,x_n^k)\) מתכנסת לנקודה \(\lm{M}=(x_1,\dots,x_n)\) אם ורק אם <b>לכל</b> רכיב \(i\):
+\[\lim_{k\to\infty} x_i^k = x_i\]
+במילים: נקודות מתכנסות ⇔ כל קואורדינטה מתכנסת בנפרד (כמו סדרה רגילה מחדו״א 1).</div>
+
+<div class="box"><b>מילים וסימנים</b>
+<ul><li>\(x_i^k\): ה-k למעלה הוא <b>מספר האיבר</b> בסדרה, לא חזקה! ה-i למטה הוא מספר הקואורדינטה.</li>
+<li>למשל \(x_2^5\) = הקואורדינטה השנייה של האיבר החמישי.</li></ul></div>
+
+<div class="box mine"><b>למה זה נכון? (עם מספרים — הדוגמה שלי)</b>
+<ol class="steps">
+<li>ניקח \(\mk{M_k}-\lm M=(0.3,\ 0.4)\) (ההפרש ברכיבים). המרחק: \(\sqrt{0.09+0.16}=0.5\).</li>
+<li>כל הפרש של רכיב לבד קטן מהמרחק: \(0.3\le0.5\), \(0.4\le0.5\). כי \(\sqrt{a^2}\le\sqrt{a^2+b^2}\).
+<div class="state">|dx| = 0.3 <= 0.5     |dy| = 0.4 <= 0.5</div></li>
+<li>כיוון ⇐: אם המרחק → 0, אז כל הפרש רכיב (שקטן ממנו) → 0. כלומר כל רכיב מתכנס.</li>
+<li>כיוון ⇒: אם כל הפרש רכיב → 0, אז הסכום של הריבועים → 0, והשורש → 0. כלומר המרחק → 0.</li>
+</ol></div>
+
+<h3>הדוגמה מההרצאה</h3>
+\[\mk{M_k}=\left(\frac{k}{2^k},\ \arctan k\right)\ \xrightarrow{k\to\infty}\ \lm{M}=\left(0,\ \tfrac{\pi}{2}\right)\]
+<div class="sim" id="sim4"></div>
+
+<div class="tool"><div class="tt">טבלה חיה: הזיזו את k</div>
+<div class="ctrl"><label>k <input type="range" id="t4k" min="1" max="40" step="1" value="1"></label></div>
+<div class="out" id="t4out"></div></div>
+
+<div class="box rule"><b>הכלל לזכור</b>
+גבול של סדרת נקודות = מחשבים את הגבול של כל קואורדינטה לבד. אם אפילו רכיב אחד לא מתכנס — כל הסדרה לא מתכנסת.</div>
+<div class="quiz" data-q="5"></div>
+</section>
+
+<!-- ============ S6 ============ -->
+<section id="s6">
+<span class="num">6 / 11</span>
+<h2>קומפקטיות וסדרות</h2>
+<p class="src">עמוד 2</p>
+<div class="box rule"><b>המשפט</b>
+קבוצה \(\om{\Omega}\subseteq\R^n\) קומפקטית אם ורק אם <b>לכל</b> סדרה \(\{\mk{M_k}\}\) ב-Ω יש <span class="k-sub">תת-סדרה</span> שמתכנסת לנקודה <b>של Ω</b>.</div>
+
+<div class="box"><b>מילים וסימנים</b>
+<ul>
+<li><b>תת-סדרה</b> = בוחרים חלק מהאיברים, לפי הסדר, ולא מדלגים לאחור. למשל רק k זוגיים: \(M_2,M_4,M_6,\dots\).</li>
+<li>"סדרה ב-Ω" = כל האיברים שלה שייכים ל-Ω.</li>
+<li>שימו לב: לא דורשים שהסדרה עצמה תתכנס. רק שיהיה <b>חלק</b> ממנה שמתכנס.</li>
+</ul></div>
+
+<div class="box mine"><b>מה זו תת-סדרה מתכנסת? (מספרים — הדוגמה שלי)</b>
+<ol class="steps">
+<li>ניקח את הריבוע \(\om{[-1,1]^2}\) (סגור וחסום ⇒ קומפקטי). הסדרה \(\mk{M_k}=\left((-1)^k,\ \frac1k\right)\).</li>
+<li>האיברים: \((-1,1),\ (1,0.5),\ (-1,0.33),\ (1,0.25),\dots\) — קופצת בין ימין לשמאל ⇒ <span class="k-dv">לא מתכנסת</span>.</li>
+<li>תת-סדרה של k זוגיים: \((1,0.5),\,(1,0.25),\,(1,0.17),\dots\to(1,0)\) — <span class="k-cv">מתכנסת</span>, ו-\((1,0)\) בריבוע.
+<div class="state">even k:  (1, 1/k)  ->  (1, 0)   inside the square</div></li>
+<li>זה מה שהמשפט מבטיח: בקבוצה קומפקטית תמיד אפשר "לחלץ" חלק שמתכנס, והגבול לא יוצא מהקבוצה.</li>
+</ol></div>
+
+<div class="tool"><div class="tt">המחשה: בחרו איזה איברים לקחת</div>
+<div class="seg" id="t5seg"><button data-m="all" class="on">כל k</button><button data-m="even">k זוגיים</button><button data-m="odd">k אי-זוגיים</button></div>
+<canvas id="t5c" width="520" height="360"></canvas>
+<div class="out" id="t5out"></div></div>
+
+<h3>למה צריך גם סגורה וגם חסומה? (הדוגמה שלי)</h3>
+<div class="tw"><table>
+<tr><th>מה חסר</th><th>קבוצה</th><th>סדרה שמקלקלת</th><th>מה קורה</th></tr>
+<tr><td>לא סגורה</td><td>\((0,1]\)</td><td>\(\frac1k\)</td><td>כל תת-סדרה → 0, ו-0 <span class="k-dv">לא ב-Ω</span></td></tr>
+<tr><td>לא חסומה</td><td>\(\R^n\)</td><td>\((k,k,\dots,k)\)</td><td>כל תת-סדרה בורחת לאינסוף ⇒ <span class="k-dv">לא מתכנסת</span></td></tr>
+</table></div>
+
+<h3>הדוגמה מההרצאה: \(\R^n\) לא קומפקטית</h3>
+<div class="sim" id="sim5"></div>
+
+<div class="box rule"><b>הכלל לזכור</b>
+להוכיח "לא קומפקטית" בעזרת המשפט: מוצאים <b>סדרה אחת</b> ב-Ω ש<b>לאף</b> תת-סדרה שלה אין גבול ב-Ω.</div>
+<div class="quiz" data-q="6"></div>
+</section>
+
+<!-- ============ S7 ============ -->
+<section id="s7">
+<span class="num">7 / 11</span>
+<h2>פונקציות במספר משתנים \(F:\R^n\to\R^m\)</h2>
+<p class="src">עמוד 2, אמצע</p>
+
+<div class="box mine"><b>מה זו פונקציה כזו? (מספרים — הדוגמה מההרצאה)</b>
+<ol class="steps">
+<li>ניקח \(F(x,y)=\left(\cp{xy},\ \cp{x^2+y^2},\ \cp{x^3}\right)\). נכנסת נקודה במישור (2 מספרים).</li>
+<li>מכניסים \((2,3)\): הרכיב הראשון \(2\cdot3=6\).</li>
+<li>הרכיב השני: \(4+9=13\). הרכיב השלישי: \(2^3=8\).
+<div class="state">F(2,3) = (6, 13, 8)</div></li>
+<li>יצאה נקודה במרחב (3 מספרים). לכן \(F:\R^2\to\R^3\).</li>
+</ol>
+<b>למה "וקטורית"?</b> כי הפלט הוא וקטור (כמה מספרים), לא מספר אחד.
+</div>
+
+<div class="box rule"><b>ההגדרה</b>
+פונקציה \(F:\dm{D}\subseteq\R^n\to E\subseteq\R^m\) מתאימה לכל \(x\in\dm D\) וקטור יחיד \(F(x)\in\R^m\). נכתוב:
+\[F(x)=\big(\cp{f_1(x)},\ \cp{f_2(x)},\ \dots,\ \cp{f_m(x)}\big)\]
+הפונקציות \(\cp{f_j}\) נקראות <b>פונקציות הרכיב</b> של F. \(\dm D\) = התחום (מאיפה נכנסים), \(E\) = הטווח (לאן יוצאים).</div>
+
+<div class="box"><b>מילים וסימנים</b>
+<ul>
+<li>\(\R^n\) בצד שמאל של החץ = כמה מספרים <b>נכנסים</b>. \(\R^m\) בצד ימין = כמה <b>יוצאים</b>.</li>
+<li>x כאן הוא <b>וקטור</b> \((x_1,\dots,x_n)\), לא מספר אחד.</li>
+<li>\(f_j\) = הקואורדינטה ה-j של הפלט. כל אחת היא פונקציה שמחזירה מספר אחד.</li>
+</ul></div>
+<p><b>אנלוגיה:</b> מכונה עם n כפתורי קלט ו-m מסכים. כל מסך (פונקציית רכיב) מציג מספר משלו.</p>
+
+<div class="tool"><div class="tt">מחשבון: \(F(x,y)=(xy,\ x^2+y^2,\ x^3)\)</div>
+<div class="ctrl"><label>x <input type="number" id="t6x" value="2" step="any"></label><label>y <input type="number" id="t6y" value="3" step="any"></label></div>
+<div class="out" id="t6out"></div></div>
+
+<div class="box note"><b>הערה שלי (עדינה)</b>
+במחברת כתוב \(F(x)=\{f_1(x),\dots,f_m(x)\}\) עם סוגריים מסולסלים. סוגריים מסולסלים הם <b>קבוצה</b> (אין בה סדר, ואיברים חוזרים נספרים פעם אחת). פה הסדר חשוב, ולכן צריך סוגריים עגולים: \(F(x)=(f_1(x),\dots,f_m(x))\) — כמו בדוגמה \(F(x,y)=(xy,x^2+y^2,x^3)\) שכתובה נכון.</div>
+<div class="quiz" data-q="7"></div>
+</section>
+
+<!-- ============ S8 ============ -->
+<section id="s8">
+<span class="num">8 / 11</span>
+<h2>פונקציות סקלריות \(f:\R^n\to\R\)</h2>
+<p class="src">עמוד 2, למטה</p>
+<div class="box rule"><b>ההגדרה</b>
+פונקציה \(f:\R^n\to\R\) (נכנסים n מספרים, יוצא <b>מספר אחד</b>) נקראת <b>פונקציה סקלרית</b>. זה המקרה \(m=1\) של הסעיף הקודם.</div>
+<p>"סקלר" = מספר בודד (בניגוד לוקטור). זו הפונקציה שנעבוד איתה הכי הרבה מעכשיו.</p>
+
+<h3>הדוגמאות מההרצאה</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>מה זה</th><th>נוסחה</th><th>תחום לפי המשמעות</th><th>מספרים (שלי)</th></tr>
+<tr><td>1</td><td>שטח מלבן באורך x ורוחב y</td><td>\(A(x,y)=xy\)</td><td>\(\dm{D=\{x>0,\ y>0\}}\)</td><td>\(A(3,5)=15\)</td></tr>
+<tr><td>2</td><td>נפח תיבה: אורך x, רוחב y, גובה z</td><td>\(V(x,y,z)=xyz\)</td><td>\(\dm{D=\{x,y,z>0\}}\)</td><td>\(V(2,3,4)=24\)</td></tr>
+<tr><td>3</td><td>המרחק של \((x,y)\) מהראשית</td><td>\(g(x,y)=\sqrt{x^2+y^2}\)</td><td>\(\dm{D=\R^2}\)</td><td>\(g(3,4)=5\)</td></tr>
+</table></div>
+
+<div class="box mine"><b>תחום "לפי המשמעות" מול תחום "של הנוסחה" (הדוגמה מההרצאה, עם מספרים)</b>
+<ol class="steps">
+<li>הנוסחה \(xy\) מוגדרת לכל זוג מספרים: \((-2)\cdot3=-6\) זה חישוב חוקי.</li>
+<li>אבל מלבן באורך \(-2\)? אין דבר כזה. גם אורך 0 הוא לא מלבן.</li>
+<li>לכן בבעיה של השטח, התחום הוא רק \(\dm{x>0,\ y>0}\). זה מה שהמחברת אומרת: "הפונקציה עצמה כמובן מוגדרת לכל \((x,y)\in\R^2\)".</li>
+</ol></div>
+
+<div class="box rule"><b>הכלל לזכור</b>
+סקלרית = יוצא מספר אחד. התחום תלוי בשאלה: מה הנוסחה מרשה, ומה הבעיה (שטח, נפח...) מרשה.</div>
+<div class="quiz" data-q="8"></div>
+</section>
+
+<!-- ============ S9 ============ -->
+<section id="s9">
+<span class="num">9 / 11</span>
+<h2>הגרף של \(f(x,y)\)</h2>
+<p class="src">עמוד 3, למעלה</p>
+<p>במשתנה אחד, הגרף נותן לנו "לראות" את הפונקציה. עושים אותו דבר עם שני משתנים:</p>
+<div class="tw"><table>
+<tr><th>פונקציה</th><th>הגרף = אוסף הנקודות</th><th>איפה הוא גר</th></tr>
+<tr><td>\(y=f(x)\)</td><td>\((x,\ f(x))\)</td><td>במישור \(\R^2\) — עקומה</td></tr>
+<tr><td>\(z=f(x,y)\)</td><td>\((x,\ y,\ f(x,y))\)</td><td>במרחב \(\R^3\) — <span class="k-gr">משטח</span></td></tr>
+</table></div>
+
+<div class="box mine"><b>איך בונים גרף של \(f(x,y)\)? (מספרים — הדוגמה שלי)</b>
+<ol class="steps">
+<li>בוחרים נקודה במישור, למשל \((1,2)\). מחשבים \(f(1,2)=1+4=5\) עבור \(f=x^2+y^2\).</li>
+<li>שמים נקודה <b>בגובה 5</b> מעל \((1,2)\): הנקודה \((1,2,5)\).
+<div class="state">(x,y) = (1,2)  ->  height z = 5  ->  point (1,2,5)</div></li>
+<li>עושים את זה לכל \((x,y)\). כל הנקודות ביחד יוצרות "יריעה" במרחב = הגרף.</li>
+</ol>
+<b>אנלוגיה:</b> המישור xy הוא מפה, ו-\(f(x,y)\) הוא הגובה של ההר בכל נקודה. הגרף = ההר עצמו.</div>
+
+<h3>דוגמה 1: \(f(x,y)=7\)</h3>
+<p>הגובה תמיד 7, לא משנה איפה. הגרף = המישור האופקי \(z=7\) (מקביל למישור xy).</p>
+<h3>דוגמה 2: \(z=f(x,y)=x^2+y^2\)</h3>
+<p>שמים לב ש-\(f\ge0\). חותכים בגובה \(\lv{z=c}\):</p>
+<ul>
+<li>\(\lv{c=1}\): \(x^2+y^2=1\) — מעגל ברדיוס 1.</li>
+<li>באופן כללי \(\lv{c}\ge0\): \(x^2+y^2=\lv c\) — מעגל ברדיוס \(\sqrt{\lv c}\) סביב ציר z.</li>
+<li>מעגלים שהולכים וגדלים כשעולים ⇒ "קערה" שנקראת <span class="k-gr">פרבולואיד</span>.</li>
+</ul>
+<div class="sim" id="sim6"></div>
+
+<div class="tool"><div class="tt">המחשה תלת-ממדית: סובבו, והזיזו את גובה החיתוך c</div>
+<div class="seg" id="t7seg"><button data-f="par" class="on">\(x^2+y^2\)</button><button data-f="seven">\(7\)</button></div>
+<div class="ctrl"><label>סיבוב <input type="range" id="t7a" min="-60" max="60" step="1" value="15"></label><label>c <input type="range" id="t7c" min="0" max="9" step="0.25" value="4"></label></div>
+<canvas id="t7c3" width="520" height="440"></canvas>
+<div class="out" id="t7out"></div></div>
+
+<div class="box rule"><b>הכלל לזכור</b>
+הגרף של \(f(x,y)\) הוא משטח במרחב: מעל כל \((x,y)\) שמים נקודה בגובה \(f(x,y)\). כדי להבין את הצורה — חותכים בגבהים קבועים \(z=c\).</div>
+<div class="quiz" data-q="9"></div>
+</section>
+
+<!-- ============ S10 ============ -->
+<section id="s10">
+<span class="num">10 / 11</span>
+<h2>קווי גובה ומפה טופוגרפית</h2>
+<p class="src">עמוד 3, למטה</p>
+<div class="box rule"><b>ההגדרה</b>
+תהי \(f:\dm D\subseteq\R^n\to\R\) ויהי \(\lv c\) מספר. הקבוצה של כל הנקודות \((x_1,\dots,x_n)\in\dm D\) שעבורן
+\[f(x_1,\dots,x_n)=\lv c\]
+נקראת <b>קו הגובה \(\lv c\)</b> של f. אוסף קווי הגובה נקרא <b>המפה הטופוגרפית</b> של f.</div>
+
+<div class="box mine"><b>מה זה קו גובה? (מספרים — מהציור במחברת)</b>
+<ol class="steps">
+<li>\(f=x^2+y^2\), \(\lv{c=4}\). מחפשים את כל הנקודות שבהן \(x^2+y^2=4\).</li>
+<li>למשל \((2,0)\): \(4+0=4\) ✓. \((0,-2)\) ✓. \((\sqrt2,\sqrt2)\): \(2+2=4\) ✓. כולן על מעגל ברדיוס 2.</li>
+<li>בציור במחברת: \(\lv{c=0}\) נקודה, \(\lv{c=1}\) רדיוס 1, \(\lv{c=4}\) רדיוס 2, \(\lv{c=9}\) רדיוס 3.
+<div class="state">c = 0 -> point   c = 1 -> r = 1   c = 4 -> r = 2   c = 9 -> r = 3</div></li>
+<li>מסתכלים מלמעלה על ההר ומציירים את "קווי החיתוך" — זו המפה הטופוגרפית. כמו במפת טיולים!</li>
+</ol>
+<b>איך לקרוא מפה?</b> קווים <b>צפופים</b> = ההר <b>תלול</b> (הגובה משתנה מהר). קווים רחוקים = מתון.
+</div>
+
+<div class="tool"><div class="tt">מפה טופוגרפית: בחרו פונקציה וגובה c</div>
+<div class="seg" id="t8seg"><button data-f="par" class="on">\(x^2+y^2\)</button><button data-f="lin">\(x+y\)</button><button data-f="hyp">\(xy\)</button><button data-f="seven">\(7\)</button></div>
+<div class="ctrl"><label>c <input type="range" id="t8c" min="0" max="9" step="0.5" value="4"></label></div>
+<canvas id="t8cv" width="440" height="440"></canvas>
+<div class="out" id="t8out"></div></div>
+
+<div class="tw"><table>
+<tr><th>f</th><th>קו הגובה c</th><th>צורה</th></tr>
+<tr><td>\(x^2+y^2\)</td><td>\(x^2+y^2=c\)</td><td>מעגל ברדיוס \(\sqrt c\) כש-\(c>0\), נקודה כש-\(c=0\), ריק כש-\(c<0\)</td></tr>
+<tr><td>\(x+y\) (שלי)</td><td>\(x+y=c\)</td><td>ישרים מקבילים</td></tr>
+<tr><td>\(xy\) (שלי)</td><td>\(xy=c\)</td><td>היפרבולות כש-\(c\ne0\), שני הצירים כש-\(c=0\)</td></tr>
+<tr><td>\(7\)</td><td>\(7=c\)</td><td>כל המישור כש-\(c=7\), ריק בכל מקרה אחר</td></tr>
+</table></div>
+
+<div class="box note"><b>הערה שלי (עדינה)</b>
+המילה "קו" קצת מטעה: (1) קו גובה יכול להיות נקודה אחת (\(c=0\) ב-\(x^2+y^2\)), ריק (\(c<0\)), או כל המישור (\(f=7,\ c=7\)). (2) כשיש 3 משתנים (\(n=3\)), \(f(x,y,z)=c\) הוא <b>משטח</b> ולא קו — למשל \(x^2+y^2+z^2=4\) הוא ספירה ברדיוס 2. לכן לפעמים אומרים "משטח גובה" או "קבוצת רמה".</div>
+<div class="quiz" data-q="10"></div>
+</section>
+
+<!-- ============ S11 ============ -->
+<section id="s11">
+<span class="num">11 / 11</span>
+<h2>סיכום</h2>
+<div class="tw"><table>
+<tr><th>נושא</th><th>מה לזכור</th></tr>
+<tr><td>חסומה</td><td>קיים R כך ש-\(\Omega\subseteq B_R(0)\). בתיבה: \(R=\sqrt{\text{סכום הריבועים הגדולים}}\).</td></tr>
+<tr><td>לא חסומה</td><td>לכל R קיימת נקודה של Ω במרחק &gt; R (בונים נקודה שתלויה ב-R).</td></tr>
+<tr><td>סגורה</td><td>Ω סגורה ⇔ \(\R^n\setminus\Omega\) פתוחה.</td></tr>
+<tr><td>סדרה מתכנסת</td><td>\(d(M_k,M)\to0\); לכל ε קיים N כך שלכל k&gt;N: \(d(M_k,M)<\varepsilon\).</td></tr>
+<tr><td>רכיב-רכיב</td><td>\(M_k\to M\) ⇔ כל קואורדינטה מתכנסת בנפרד.</td></tr>
+<tr><td>קומפקטית</td><td>⇔ לכל סדרה ב-Ω יש תת-סדרה שמתכנסת לנקודה של Ω. \(\R^n\) לא קומפקטית.</td></tr>
+<tr><td>\(F:\R^n\to\R^m\)</td><td>\(F=(f_1,\dots,f_m)\), \(f_j\) = פונקציות רכיב.</td></tr>
+<tr><td>סקלרית</td><td>\(f:\R^n\to\R\), יוצא מספר אחד. תחום לפי המשמעות.</td></tr>
+<tr><td>גרף</td><td>\(\{(x,y,f(x,y))\}\subseteq\R^3\). \(x^2+y^2\) = פרבולואיד.</td></tr>
+<tr><td>קו גובה</td><td>\(\{f=c\}\). כל הקווים = מפה טופוגרפית.</td></tr>
+</table></div>
+<div class="quiz" data-q="11"></div>
+<div class="end" id="endmsg"></div>
+</section>
+</main>
+
+<script id="quizdata">
+var QZ={
+1:[
+{q:"מה אומר שקבוצה \\(\\Omega\\subseteq\\R^n\\) חסומה?",o:["קיים \\(R>0\\) כך שכל Ω נמצאת בתוך כדור ברדיוס R סביב הראשית","לכל \\(R>0\\) כל Ω נמצאת בתוך כדור ברדיוס R סביב הראשית","קיים \\(R>0\\) כך שכדור ברדיוס R סביב הראשית נמצא כולו בתוך Ω","קיים \\(R>0\\) כך שלפחות נקודה אחת של Ω בכדור ברדיוס R"],h:"שימו לב לכמת: מספיק R אחד, והקבוצה צריכה להיות בתוך הכדור (לא הפוך).",e:"נכון. מוצאים R אחד, וכל הקבוצה בתוך הכדור \\(B_R(0)\\)."},
+{q:"בתיבה מההרצאה, שבה \\(1\\le x\\le2,\\ -10\\le y\\le10,\\ \\sqrt5\\lt z\\le20\\), מה הרדיוס R הקטן ביותר שמכיל את כל התיבה?",o:["\\(\\sqrt{504}\\)","\\(\\sqrt{106}\\)","\\(32\\)","\\(20\\)"],h:"מחפשים את הפינה הכי רחוקה: x=2, |y|=10, z=20.",e:"נכון. הפינה \\((2,\\pm10,20)\\) במרחק \\(\\sqrt{4+100+400}=\\sqrt{504}\\approx22.4\\). 32 גם עובד, אבל הוא לא הקטן ביותר; \\(\\sqrt{106}\\) בא מהקצוות התחתונים."},
+{q:"בתיבה מההרצאה, שבה \\(1\\le x\\le2,\\ -10\\le y\\le10,\\ \\sqrt5\\lt z\\le20\\), איזו נקודה שייכת לתיבה?",o:["\\((1.5,\\,-10,\\,3)\\)","\\((0.5,\\,0,\\,10)\\)","\\((2,\\,11,\\,5)\\)","\\((1,\\,0,\\,2)\\)"],h:"בדקו כל קואורדינטה בקטע שלה. \\(\\sqrt5\\approx2.24\\).",e:"נכון. 1.5 בין 1 ל-2, \\(-10\\) מותר, ו-3 גדול מ-\\(\\sqrt5\\approx2.24\\)."},
+{q:"בהוכחה כתוב \\(|x|\\le\\sqrt{x^2+y^2+z^2}\\). למה זה נכון?",o:["כי מוסיפים מתחת לשורש רק מספרים אי-שליליים \\(y^2+z^2\\)","כי שורש של סכום תמיד קטן מסכום השורשים של המחוברים","כי x חיובי בתיבה, ולכן \\(|x|\\) שווה בדיוק לשורש הזה","כי בכדור ברדיוס R כל קואורדינטה שווה בדיוק ל-R"],h:"\\(|x|=\\sqrt{x^2}\\). מה קורה כשמוסיפים מספרים מתחת לשורש?",e:"נכון. \\(|x|=\\sqrt{x^2}\\le\\sqrt{x^2+y^2+z^2}\\) כי \\(y^2+z^2\\ge0\\) והשורש פונקציה עולה."}
+],
+2:[
+{q:"מה צריך כדי להוכיח שקבוצה Ω לא חסומה?",o:["לכל \\(R>0\\) למצוא נקודה של Ω שהמרחק שלה מהראשית גדול מ-R","למצוא \\(R>0\\) אחד ונקודה של Ω שהמרחק שלה מהראשית גדול מ-R","להראות שלכל \\(R>0\\) כל נקודות Ω רחוקות מהראשית יותר מ-R","למצוא נקודה אחת של Ω שהמרחק שלה מהראשית הוא אינסופי"],h:"הופכים את \"קיים R ... לכל נקודה\".",e:"נכון. השלילה של \"קיים R כך שכל הנקודות קרובות\" היא \"לכל R יש נקודה רחוקה\"."},
+{q:"בקבוצה \\(x\\le y^2\\), עם \\(R=5\\): איזו נקודה ההוכחה מההרצאה בוחרת?",o:["\\((-10,\\,0)\\)","\\((-5,\\,0)\\)","\\((10,\\,0)\\)","\\((5,\\,0)\\)"],h:"ההוכחה בוחרת \\((-2R,0)\\).",e:"נכון. \\((-2\\cdot5,0)=(-10,0)\\): \\(-10\\le0\\) ✓ והמרחק \\(10>5\\) ✓. הנקודה \\((-5,0)\\) במרחק בדיוק 5, לא יותר."},
+{q:"האם הנקודה \\((3,-2)\\) שייכת ל-\\(\\{x\\le y^2\\}\\)?",o:["כן, כי \\(3\\le(-2)^2=4\\)","לא, כי צריך \\(x\\le y\\), ו-\\(3>-2\\)","לא, כי \\((-2)^2=-4\\), ו-\\(3>-4\\)","כן, כי כל נקודה עם x חיובי בקבוצה"],h:"מציבים: האם \\(x\\le y^2\\)? ריבוע של מספר שלילי הוא חיובי.",e:"נכון. \\((-2)^2=4\\) ו-\\(3\\le4\\). (לא כל x חיובי בקבוצה: \\((5,1)\\) בחוץ.)"},
+{q:"איזו מהקבוצות הבאות ב-\\(\\R^2\\) חסומה?",o:["\\(\\{x^2+y^2\\le9\\}\\)","\\(\\{y\\ge x^2\\}\\)","\\(\\{x=y\\}\\)","\\(\\{0\\le x\\le1\\}\\)"],h:"חפשו קבוצה שנכנסת כולה לתוך עיגול אחד.",e:"נכון. העיגול ברדיוס 3 בתוך \\(B_3(0)\\). הרצועה \\(0\\le x\\le1\\) ממשיכה בלי סוף למעלה ולמטה (y לא מוגבל)."}
+],
+3:[
+{q:"קבוצה \\(\\Omega\\subseteq\\R^n\\) סגורה בדיוק כאשר:",o:["המשלים \\(\\R^n\\setminus\\Omega\\) הוא קבוצה פתוחה","המשלים \\(\\R^n\\setminus\\Omega\\) הוא קבוצה סגורה","Ω עצמה היא לא קבוצה פתוחה בכלל","המשלים \\(\\R^n\\setminus\\Omega\\) הוא קבוצה חסומה"],h:"זו הטענה מעמוד 1. \"לא פתוחה\" זה לא אותו דבר כמו \"סגורה\".",e:"נכון. סגורה ⇔ המשלים פתוח. (\\((0,1]\\) לא פתוחה וגם לא סגורה.)"},
+{q:"מה נכון לגבי המשלים של העיגול הפתוח \\(\\{x^2+y^2<1\\}\\)?",o:["סגור ולא חסום, ולכן לא קומפקטי","סגור וחסום, ולכן הוא קומפקטי","פתוח ולא חסום, ולכן לא קומפקטי","פתוח וחסום, ולכן לא קומפקטי"],h:"המשלים הוא \\(\\{x^2+y^2\\ge1\\}\\). האם הוא ממשיך לאינסוף?",e:"נכון. לפי הטענה הוא סגור (כי העיגול פתוח), אבל הוא ממשיך לאינסוף. זו הדוגמה ל\"המשלים של פתוחה לא בהכרח קומפקטית\"."},
+{q:"המשלים של \\((0,1]\\) ב-\\(\\R\\) הוא \\((-\\infty,0]\\cup(1,\\infty)\\). מה נכון?",o:["הוא לא פתוח, ולכן \\((0,1]\\) לא סגורה","הוא פתוח, ולכן \\((0,1]\\) כן סגורה","הוא סגור, ולכן \\((0,1]\\) כן סגורה","הוא ריק, ולכן \\((0,1]\\) כן פתוחה"],h:"האם 0 היא נקודה פנימית של המשלים?",e:"נכון. כל סביבה של 0 נוגעת ב-\\((0,1]\\), אז 0 לא פנימית במשלים ⇒ המשלים לא פתוח ⇒ \\((0,1]\\) לא סגורה."},
+{q:"המשלים של \\(\\R^n\\) הוא \\(\\emptyset\\). מה זה אומר לפי הטענה?",o:["\\(\\emptyset\\) פתוחה, ולכן \\(\\R^n\\) סגורה","\\(\\emptyset\\) ריקה, ולכן \\(\\R^n\\) לא סגורה","\\(\\emptyset\\) חסומה, ולכן \\(\\R^n\\) קומפקטית","\\(\\emptyset\\) סגורה, ולכן \\(\\R^n\\) פתוחה בלבד"],h:"קבוצה ריקה: אין בה אף נקודה שתפר את התנאי של \"פתוחה\".",e:"נכון. \\(\\emptyset\\) פתוחה (אין נקודה לבדוק), לכן \\(\\R^n\\) סגורה. (\\(\\R^n\\) גם פתוחה — היא גם וגם.)"}
+],
+4:[
+{q:"עבור \\(M_k=(1+\\frac1k,\\,2-\\frac1k)\\): מה זה \\(M_4\\)?",o:["\\((1.25,\\,1.75)\\)","\\((1.25,\\,2.25)\\)","\\((1.75,\\,1.25)\\)","\\((5,\\,-2)\\)"],h:"מציבים \\(k=4\\): \\(\\frac14=0.25\\).",e:"נכון. \\(1+0.25=1.25\\), \\(2-0.25=1.75\\)."},
+{q:"עבור \\(M_k=(1+\\frac1k,\\,2-\\frac1k)\\) ו-\\(M=(1,2)\\): מה זה \\(d(M_k,M)\\)?",o:["\\(\\frac{\\sqrt2}{k}\\)","\\(\\frac{2}{k}\\)","\\(\\frac{\\sqrt2}{k^2}\\)","\\(\\frac{1}{k}\\)"],h:"ההפרש \\((\\frac1k,-\\frac1k)\\). מרחק = שורש סכום הריבועים.",e:"נכון. \\(\\sqrt{\\frac1{k^2}+\\frac1{k^2}}=\\frac{\\sqrt2}{k}\\)."},
+{q:"באותה סדרה, \\(d(M_k,M)=\\frac{\\sqrt2}{k}\\). עם \\(\\varepsilon=0.1\\): מה ה-N הקטן ביותר שעובד?",o:["\\(N=14\\)","\\(N=10\\)","\\(N=15\\)","\\(N=141\\)"],h:"פותרים \\(\\frac{\\sqrt2}{k}<0.1\\) ⇒ \\(k>14.14\\). צריך שזה יתקיים לכל \\(k>N\\).",e:"נכון. לכל \\(k>14\\) (כלומר מ-15): \\(\\frac{\\sqrt2}{15}\\approx0.094<0.1\\). עם \\(N=13\\) נכנס k=14 ו-\\(\\frac{\\sqrt2}{14}\\approx0.101\\) לא מספיק. 15 עובד אבל לא הקטן ביותר."},
+{q:"מה המשמעות של \\(d(M_k,M)<\\varepsilon\\)?",o:["\\(M_k\\) נמצאת בתוך הכדור הפתוח ברדיוס ε סביב M","M נמצאת בתוך הכדור הסגור ברדיוס ε סביב הראשית","כל הקואורדינטות של \\(M_k\\) קטנות מ-ε בערך מוחלט","\\(M_k\\) נמצאת מחוץ לכדור הפתוח ברדיוס ε סביב M"],h:"זה בדיוק \\(M_k\\in U_\\varepsilon(M)\\).",e:"נכון. מרחק קטן מ-ε מ-M ⇔ בתוך הכדור הפתוח \\(U_\\varepsilon(M)\\). לכן שתי ההגדרות שקולות."}
+],
+5:[
+{q:"מה הגבול של \\(M_k=\\left(\\frac{k}{2^k},\\ \\arctan k\\right)\\)?",o:["\\((0,\\ \\frac{\\pi}{2})\\)","\\((0,\\ \\frac{\\pi}{4})\\)","\\((\\frac12,\\ \\frac{\\pi}{2})\\)","\\((0,\\ \\pi)\\)"],h:"\\(2^k\\) גדל הרבה יותר מהר מ-k. ו-\\(\\arctan\\) שואף לאסימפטוטה.",e:"נכון. \\(\\frac{k}{2^k}\\to0\\) ו-\\(\\arctan k\\to\\frac\\pi2\\). (\\(\\frac\\pi4=\\arctan1\\), כלומר הערך ב-k=1.)"},
+{q:"האם \\(M_k=\\left((-1)^k,\\ \\frac1k\\right)\\) מתכנסת?",o:["לא, כי הרכיב הראשון \\((-1)^k\\) לא מתכנס","כן, ל-\\((0,0)\\), כי הממוצע של \\(\\pm1\\) הוא 0","כן, ל-\\((1,0)\\), כי ב-k זוגי הרכיב הראשון 1","לא, כי הרכיב השני \\(\\frac1k\\) לא מתכנס"],h:"לפי המשפט: בודקים כל רכיב לבד.",e:"נכון. \\((-1)^k\\) קופץ בין \\(-1\\) ל-1, ולכן הסדרה לא מתכנסת (גם אם \\(\\frac1k\\to0\\))."},
+{q:"בהוכחת המשפט: למה \\(|x_i^k-x_i|\\le d(M_k,M)\\)?",o:["כי ריבוע של רכיב אחד הוא חלק מסכום הריבועים שבשורש","כי המרחק הוא תמיד סכום ההפרשים של כל הרכיבים","כי כל הפרש של רכיב שווה למרחק חלקי מספר הרכיבים","כי המרחק תמיד שווה להפרש הגדול ביותר בין הרכיבים"],h:"\\(d=\\sqrt{\\sum (x_j^k-x_j)^2}\\). מה קורה אם משאירים רק איבר אחד?",e:"נכון. \\(\\sqrt{(x_i^k-x_i)^2}\\le\\sqrt{\\sum_j (x_j^k-x_j)^2}\\), כמו \\(0.3\\le0.5\\) בדוגמה."},
+{q:"מה הגבול של \\(\\left((1+\\frac1k)^k,\\ \\sin\\frac1k,\\ 3\\right)\\)?",o:["\\((e,\\,0,\\,3)\\)","\\((1,\\,0,\\,3)\\)","\\((e,\\,1,\\,3)\\)","\\((e,\\,0,\\,0)\\)"],h:"גבול מפורסם מחדו״א 1, \\(\\sin\\) של משהו ששואף ל-0, וסדרה קבועה.",e:"נכון. \\((1+\\frac1k)^k\\to e\\), \\(\\sin\\frac1k\\to\\sin0=0\\), והקבוע 3 נשאר 3."}
+],
+6:[
+{q:"לפי המשפט, Ω קומפקטית ⇔:",o:["לכל סדרה ב-Ω יש תת-סדרה שמתכנסת לנקודה של Ω","כל סדרה ב-Ω מתכנסת בעצמה לנקודה ששייכת ל-Ω","לכל סדרה ב-Ω יש תת-סדרה שמתכנסת לנקודה כלשהי ב-\\(\\R^n\\)","יש ב-Ω לפחות סדרה אחת שמתכנסת לנקודה של Ω"],h:"שלושה חלקים: לכל סדרה, תת-סדרה (לא הסדרה עצמה), והגבול בתוך Ω.",e:"נכון. לכל סדרה ⇒ קיימת תת-סדרה ⇒ הגבול שלה ב-Ω."},
+{q:"למה הסדרה \\(\\frac1k\\) מראה ש-\\((0,1]\\) לא קומפקטית?",o:["כל תת-סדרה שלה מתכנסת ל-0, ו-0 לא שייכת ל-\\((0,1]\\)","הסדרה \\(\\frac1k\\) לא מתכנסת, ולכן אין לה תת-סדרה בכלל","הקבוצה \\((0,1]\\) לא חסומה, ולכן אין לה תת-סדרה מתכנסת","כל תת-סדרה שלה מתכנסת ל-1, ו-1 לא שייכת ל-\\((0,1]\\)"],h:"לאן \\(\\frac1k\\) שואפת? והאם הנקודה הזו בקבוצה?",e:"נכון. תת-סדרה של סדרה מתכנסת מתכנסת לאותו גבול, 0, ו-0 מחוץ ל-\\((0,1]\\)."},
+{q:"למה הסדרה \\((k,k,\\dots,k)\\) מוכיחה ש-\\(\\R^n\\) לא קומפקטית?",o:["המרחק שלה מהראשית \\(k\\sqrt n\\) גדל, וכל תת-סדרה בורחת לאינסוף","היא מתכנסת לנקודה \\((\\infty,\\dots,\\infty)\\) שלא שייכת ל-\\(\\R^n\\)","כל הרכיבים שלה שווים זה לזה, ולכן היא לא סדרה אמיתית","יש לה תת-סדרה מתכנסת, אבל הגבול שלה לא ב-\\(\\R^n\\)"],h:"\\(\\infty\\) הוא לא נקודה. מה קורה למרחק מהראשית?",e:"נכון. \\(d=k\\sqrt n\\to\\infty\\), ותת-סדרה \\(k_j\\ge j\\) גם בורחת. אז אין תת-סדרה מתכנסת בכלל."},
+{q:"בריבוע \\([-1,1]^2\\), הסדרה \\(((-1)^k,\\ \\frac1k)\\). איזו תת-סדרה מתכנסת, ולאן?",o:["k זוגיים, לנקודה \\((1,0)\\)","k זוגיים, לנקודה \\((-1,0)\\)","k אי-זוגיים, לנקודה \\((1,0)\\)","k זוגיים, לנקודה \\((1,1)\\)"],h:"\\((-1)^k=1\\) כש-k זוגי. והרכיב השני \\(\\frac1k\\to0\\).",e:"נכון. ב-k זוגי: \\((1,\\frac1k)\\to(1,0)\\), והנקודה בריבוע. (אי-זוגיים → \\((-1,0)\\).)"}
+],
+7:[
+{q:"עבור \\(F(x,y)=(xy,\\ x^2+y^2,\\ x^3)\\): מה זה \\(F(2,3)\\)?",o:["\\((6,\\,13,\\,8)\\)","\\((6,\\,13,\\,6)\\)","\\((5,\\,13,\\,8)\\)","\\((6,\\,25,\\,8)\\)"],h:"\\(2\\cdot3\\), \\(4+9\\), \\(2^3\\).",e:"נכון. \\(xy=6\\), \\(x^2+y^2=13\\), \\(x^3=8\\). (25 בא מ-\\((x+y)^2\\) — זו טעות נפוצה.)"},
+{q:"מה המשמעות של \\(F:\\R^2\\to\\R^3\\)?",o:["נכנסים 2 מספרים ויוצאים 3 מספרים","נכנסים 3 מספרים ויוצאים 2 מספרים","נכנס מספר אחד ויוצאים 3 מספרים","יש 2 פונקציות רכיב, וכל אחת מקבלת 3"],h:"משמאל לחץ = מאיפה, מימין = לאן.",e:"נכון. הקלט ב-\\(\\R^2\\) (זוג), הפלט ב-\\(\\R^3\\) (שלישייה) ⇒ 3 פונקציות רכיב."},
+{q:"מה פונקציית הרכיב \\(f_2\\) של \\(F(x,y)=(xy,\\ x^2+y^2,\\ x^3)\\)?",o:["\\(x^2+y^2\\)","\\(xy\\)","\\(x^3\\)","\\((xy,\\ x^2+y^2)\\)"],h:"\\(f_j\\) = הקואורדינטה ה-j של הפלט.",e:"נכון. הרכיב השני הוא \\(x^2+y^2\\). כל \\(f_j\\) מחזירה מספר אחד."},
+{q:"למה עדיף לכתוב \\(F(x)=(f_1,\\dots,f_m)\\) עם סוגריים עגולים?",o:["כי הסדר של הרכיבים חשוב, ובקבוצה אין סדר","כי סוגריים מסולסלים מותרים רק בהגדרה של התחום","כי בסוגריים מסולסלים רכיב שחוזר נספר פעמיים","כי פונקציה וקטורית מחזירה תמיד מספר אחד בלבד"],h:"\\(\\{a,b\\}=\\{b,a\\}\\), אבל \\((1,2)\\ne(2,1)\\).",e:"נכון. וקטור = רשימה מסודרת. קבוצה לא שומרת סדר (וגם לא סופרת איבר פעמיים)."}
+],
+8:[
+{q:"עבור \\(V(x,y,z)=xyz\\) (נפח תיבה): מה זה \\(V(2,3,4)\\)?",o:["\\(24\\)","\\(9\\)","\\(29\\)","\\(14\\)"],h:"כופלים את שלושת המספרים.",e:"נכון. \\(2\\cdot3\\cdot4=24\\). (9 = חיבור, 29 = סכום ריבועים.)"},
+{q:"עבור \\(g(x,y)=\\sqrt{x^2+y^2}\\): מה זה \\(g(3,4)\\)?",o:["\\(5\\)","\\(7\\)","\\(25\\)","\\(1\\)"],h:"\\(\\sqrt{9+16}\\).",e:"נכון. \\(\\sqrt{25}=5\\) — המרחק של \\((3,4)\\) מהראשית."},
+{q:"מה התחום \"לפי המשמעות\" של \\(A(x,y)=xy\\) (שטח מלבן)?",o:["\\(x>0\\) ו-\\(y>0\\), כי אורך ורוחב חייבים להיות חיוביים","כל \\(\\R^2\\), כי הנוסחה \\(xy\\) מוגדרת לכל זוג מספרים","\\(x\\ge0\\) ו-\\(y\\ge0\\), כי גם מלבן עם צלע 0 הוא מלבן","\\(x>0\\) בלבד, כי רק האורך של המלבן חייב להיות חיובי"],h:"יש הבדל בין מה שהנוסחה מרשה לבין מה שהבעיה מרשה.",e:"נכון. זה התחום שכתוב במחברת: \\(D=\\{x>0,y>0\\}\\). הנוסחה עצמה מוגדרת בכל \\(\\R^2\\)."},
+{q:"למה \\(f:\\R^n\\to\\R\\) נקראת פונקציה סקלרית?",o:["כי הפלט שלה הוא מספר אחד בלבד","כי הקלט שלה הוא וקטור של n מספרים","כי הקלט שלה הוא מספר אחד בלבד","כי יש לה בדיוק n פונקציות רכיב"],h:"סקלר = מספר בודד. איפה המספר הבודד — בקלט או בפלט?",e:"נכון. היא מחזירה סקלר (מספר), אפילו שהקלט הוא n מספרים."}
+],
+9:[
+{q:"הגרף של \\(f(x,y)\\) הוא תת-קבוצה של:",o:["\\(\\R^3\\)","\\(\\R^2\\)","\\(\\R^4\\)","\\(\\R\\)"],h:"כל נקודה בגרף היא \\((x,y,f(x,y))\\). כמה קואורדינטות?",e:"נכון. 3 קואורדינטות ⇒ \\(\\R^3\\). הגרף הוא משטח במרחב."},
+{q:"חותכים את \\(z=x^2+y^2\\) בגובה \\(z=4\\). מה מקבלים?",o:["מעגל ברדיוס 2 סביב ציר z","מעגל ברדיוס 4 סביב ציר z","מעגל ברדיוס 16 סביב ציר z","שתי נקודות בלבד \\(\\pm2\\)"],h:"\\(x^2+y^2=4\\) — זו משוואת מעגל ברדיוס \\(\\sqrt4\\).",e:"נכון. רדיוס \\(\\sqrt c=\\sqrt4=2\\)."},
+{q:"איך נראה הגרף של \\(f(x,y)=7\\)?",o:["מישור אופקי בגובה 7, מקביל למישור xy","קו ישר בגובה 7 שנמצא מעל ציר x","מישור אנכי שעובר דרך הקו \\(x=7\\)","נקודה אחת בגובה 7 מעל הראשית"],h:"מעל כל \\((x,y)\\) שמים נקודה בגובה 7.",e:"נכון. כל הנקודות \\((x,y,7)\\) ⇒ המישור \\(z=7\\)."},
+{q:"חותכים את \\(z=x^2+y^2\\) בגובה \\(z=-1\\). מה מקבלים?",o:["ריק, כי \\(x^2+y^2\\) לא יכול להיות שלילי","מעגל ברדיוס 1, כי לוקחים את \\(|c|\\)","נקודה אחת \\((0,0,-1)\\), כמו ב-\\(c=0\\)","את כל המישור \\(z=-1\\), כי אין הגבלה"],h:"בדיוק בגלל זה המחברת אומרת \"שימו לב ש-\\(f\\ge0\\)\".",e:"נכון. אין \\((x,y)\\) עם \\(x^2+y^2=-1\\), ולכן החיתוך ריק. הקערה כולה מעל \\(z=0\\)."}
+],
+10:[
+{q:"מה קו הגובה \\(c=9\\) של \\(f=x^2+y^2\\)?",o:["מעגל ברדיוס 3 סביב הראשית","מעגל ברדיוס 9 סביב הראשית","מעגל ברדיוס 81 סביב הראשית","הנקודה \\((3,3)\\) בלבד במישור"],h:"\\(x^2+y^2=9\\).",e:"נכון. רדיוס \\(\\sqrt9=3\\). (\\((3,3)\\) נותן 18, לא 9.)"},
+{q:"במפה של \\(x^2+y^2\\) עם \\(c=1,2,3,4\\), המעגלים מתקרבים זה לזה ככל שמתרחקים מהמרכז. מה זה אומר?",o:["הגרף נעשה תלול יותר ככל שמתרחקים מהראשית","הגרף נעשה שטוח יותר ככל שמתרחקים מהראשית","הפונקציה יורדת ככל שמתרחקים מהראשית","הגרף בכל מקום באותה תלילות בדיוק"],h:"קווים צפופים = על מרחק קצר עולים יחידה שלמה של גובה.",e:"נכון. רדיוסים \\(1,1.41,1.73,2\\) — הרווחים קטנים ⇒ הקערה תלולה יותר בחוץ."},
+{q:"מה קווי הגובה של \\(f(x,y)=x+y\\)?",o:["ישרים מקבילים \\(x+y=c\\)","מעגלים סביב הראשית \\(x^2+y^2=c\\)","היפרבולות \\(xy=c\\)","ישרים שכולם עוברים דרך הראשית"],h:"\\(x+y=c\\) ⇒ \\(y=-x+c\\). מה משתנה כש-c משתנה?",e:"נכון. \\(y=-x+c\\): אותו שיפוע \\(-1\\), רק הזזה ⇒ ישרים מקבילים."},
+{q:"עבור \\(f:\\R^3\\to\\R\\), מה זה בדרך כלל \\(\\{f=c\\}\\)?",o:["משטח במרחב, למשל ספירה עבור \\(x^2+y^2+z^2=4\\)","קו במישור, למשל מעגל עבור \\(x^2+y^2+z^2=4\\)","נקודה אחת במרחב, למשל \\((2,2,2)\\) עבור \\(c=4\\)","גוף מלא במרחב, למשל כדור מלא עבור \\(c=4\\)"],h:"ב-\\(\\R^3\\) משוואה אחת מורידה ממד אחד.",e:"נכון. ב-3 משתנים מקבלים משטח (\"משטח גובה\"), למשל ספירה ברדיוס 2."},
+{q:"מה קבוצות הגובה של \\(f(x,y)=7\\)?",o:["כל המישור עבור \\(c=7\\), וריק עבור כל c אחר","ישר אחד \\(y=7\\) עבור \\(c=7\\), וריק אחרת","מעגל ברדיוס \\(\\sqrt7\\) עבור כל c חיובי","הנקודה \\((0,0)\\) עבור \\(c=7\\), וריק אחרת"],h:"באיזה נקודות \\(7=c\\)?",e:"נכון. אם \\(c=7\\) כל נקודה מקיימת, ואם \\(c\\ne7\\) אף נקודה."}
+],
+11:[
+{q:"איזו קבוצה ב-\\(\\R^2\\) קומפקטית?",o:["\\(\\{x^2+y^2\\le1\\}\\)","\\(\\{x^2+y^2<1\\}\\)","\\(\\{y=0\\}\\)","\\(\\{x\\ge0\\}\\)"],h:"קומפקטית = סגורה וגם חסומה.",e:"נכון. העיגול הסגור מכיל את השפה וחסום. הפתוח לא סגור; הציר והחצי-מישור לא חסומים."},
+{q:"האם הסדרה \\(M_k=(\\frac1k,\\ k)\\) מתכנסת?",o:["לא, כי הרכיב השני k שואף לאינסוף","כן, ל-\\((0,0)\\), כי \\(\\frac1k\\to0\\)","כן, ל-\\((0,1)\\), כי \\(\\frac1k\\cdot k=1\\)","לא, כי הרכיב הראשון \\(\\frac1k\\) לא מתכנס"],h:"בודקים כל רכיב לבד.",e:"נכון. \\(\\frac1k\\to0\\) אבל \\(k\\to\\infty\\) ⇒ לא מתכנסת."},
+{q:"מה קו הגובה \\(c=0\\) של \\(x^2+y^2\\)?",o:["הנקודה \\((0,0)\\) בלבד","מעגל ברדיוס 1 סביב הראשית","כל המישור \\(\\R^2\\) כולו","ריק, אין נקודות בכלל"],h:"מתי סכום של שני ריבועים שווה 0?",e:"נכון. רק כש-\\(x=y=0\\). בציור במחברת: \\(c=0\\) היא נקודה במרכז."},
+{q:"כדי להוכיח ש-Ω לא חסומה, מה הצעד הראשון בהוכחה מההרצאה?",o:["\"יהי \\(R>0\\)\" — לוקחים R כלשהו ובונים נקודה לפיו","\"נבחר \\(R=1\\)\" — מספיק להראות נקודה רחוקה מ-1","\"נבחר נקודה\" — ואז מוצאים R גדול ממנה","\"נניח \\(R=\\infty\\)\" — ואז כל נקודה בתוך הכדור"],h:"צריך להראות משהו לכל R.",e:"נכון. מתחילים ב-R כללי, ואז בונים נקודה שתלויה בו (\\((-2R,0)\\))."}
+]};
+var POS=[0,3,3,0,2,1,0,3,2,1,2,3,1,0,3,3,1,3,3,2,2,0,2,1,0,0,3,1,2,3,1,1,2,1,2,0,0,1,0,1,2,3,2,0,2];
+</script>
+
+<script>
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+var CSSV=function(n){return getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim();};
+var $=function(s){return document.querySelector(s);};
+function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k));}localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+var SKEY='calc2-lec13-v1';
+var redrawers=[];
+function redrawAll(){redrawers.forEach(function(f){try{f();}catch(e){}});}
+function typeset(el){if(window.MathJax&&MathJax.typesetPromise){return MathJax.typesetPromise(el?[el]:undefined).then(function(){bidiFix(el||document.body);}).catch(function(){});}return Promise.resolve();}
+
+/* ---------- theme ---------- */
+(function(){
+  var b=$('#night');
+  function cur(){var t=document.documentElement.dataset.theme;if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  function lab(){b.textContent=cur()==='dark'?'☀️ יום':'🌙 לילה';}
+  var s=store('calc2-theme');if(s)document.documentElement.dataset.theme=s;lab();
+  b.onclick=function(){var n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store('calc2-theme',n);lab();redrawAll();};
+})();
+
+/* ---------- bidi fix ---------- */
+var LAT=/[A-Za-z0-9\u0370-\u03FF\u2200-\u22FF\u00B2\u00B3\u2070-\u209F\u211D\u2115\u221E=<>+\-*/^|()\[\]{}.,:;√∞≤≥≠⇔⇒∈⊆∅Ωεδπ_'’]+/g;
+function bidiFix(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode;if(!p)return 2;
+    if(p.closest&&p.closest('mjx-container,bdi,.m,svg,code,pre,.state,script,style,canvas,.num,.cnt,.score,title'))return 2;
+    if(n.nodeValue.indexOf('\\(')>=0||n.nodeValue.indexOf('\\[')>=0)return 2;
+    return /[\u0590-\u05FF]/.test(n.nodeValue)&&/[A-Za-z0-9]/.test(n.nodeValue)?1:2;}});
+  var list=[];while(w.nextNode())list.push(w.currentNode);
+  list.forEach(function(n){
+    var s=n.nodeValue,frag=document.createDocumentFragment(),last=0,m;
+    var re=/[A-Za-z0-9\u0370-\u03FF\u00B2\u00B3\u2070-\u209F\u211D\u221E][A-Za-z0-9\u0370-\u03FF\u00B2\u00B3\u2070-\u209F\u211D\u221E=<>+\-*/^|()\[\]{}.,_' ]*[A-Za-z0-9\u0370-\u03FF\u00B2\u00B3\u2070-\u209F\u211D\u221E)\]}']|[A-Za-z0-9\u0370-\u03FF\u211D]/g;
+    var any=false;
+    while((m=re.exec(s))){
+      if(!/[A-Za-z0-9]/.test(m[0]))continue;
+      any=true;frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+      var b=document.createElement('bdi');b.dir='ltr';b.textContent=m[0];frag.appendChild(b);last=m.index+m[0].length;}
+    if(!any)return;frag.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(frag,n);
+  });
+}
+
+/* ---------- quiz ---------- */
+var ANS=store(SKEY)||{};var qIndex=0,TOTAL=0;
+function updScore(){var c=0,d=0;for(var k in ANS){d++;if(ANS[k].first)c++;}$('#score').textContent=c+' / '+TOTAL;$('#meter').style.width=(TOTAL?100*d/TOTAL:0)+'%';
+  if(d===TOTAL&&TOTAL){$('#endmsg').textContent='סיימת את כל '+TOTAL+' השאלות! '+c+' נכונות בניסיון ראשון. כל הכבוד, ביג בוס 🎉';}else{$('#endmsg').textContent='';}}
+document.querySelectorAll('.quiz').forEach(function(box){
+  var sec=box.dataset.q,arr=QZ[sec];var h=document.createElement('h3');h.textContent='שאלות על סעיף '+(sec==='11'?'הסיכום':sec);box.appendChild(h);
+  arr.forEach(function(Q,i){
+    var id=sec+'-'+i,p=POS[qIndex++%POS.length];TOTAL++;
+    var order=[1,2,3];order.splice(p,0,0);
+    var d=document.createElement('div');d.className='q';
+    d.innerHTML='<div class="qt">'+(i+1)+'. '+Q.q+'</div><div class="opts"></div><div class="fb"></div>';
+    var opts=d.querySelector('.opts'),fb=d.querySelector('.fb');
+    var letters=['א','ב','ג','ד'];
+    order.forEach(function(oi,pos){
+      var b=document.createElement('button');b.className='opt';b.innerHTML=letters[pos]+'. '+Q.o[oi];b.dataset.oi=oi;
+      b.onclick=function(){
+        if(ANS[id]&&ANS[id].done)return;
+        if(oi===0){b.classList.add('right');fb.className='fb show r';fb.innerHTML='✔ '+Q.e;
+          ANS[id]={done:true,first:!(ANS[id]&&ANS[id].tried)};}
+        else{b.classList.add('wrong');fb.className='fb show w';fb.innerHTML='✘ רמז: '+Q.h;ANS[id]={tried:true};}
+        store(SKEY,ANS);updScore();typeset(fb);};
+      opts.appendChild(b);});
+    box.appendChild(d);
+    if(ANS[id]&&ANS[id].done){var rb=opts.querySelector('[data-oi="0"]');rb.classList.add('right');fb.className='fb show r';fb.innerHTML='✔ '+Q.e;}
+  });
+});
+$('#reset').onclick=function(){if(!confirm('לאפס את כל התשובות?'))return;ANS={};store(SKEY,ANS);location.reload();};
+updScore();
+
+/* ---------- sim engine ---------- */
+function makeSim(id,title,steps,onStep){
+  var el=document.getElementById(id),i=0;
+  el.innerHTML='<div class="hd"><b>▶ סימולציה: '+title+'</b><span class="cnt"></span></div><div class="stt"></div><div class="ex"></div><div class="panel"><div class="pt">מצב</div><div class="pv"></div></div><div class="nav"><button class="btn" data-a="p">→ הקודם</button><button class="btn pri" data-a="n">הבא ←</button><button class="btn" data-a="r">↺ מההתחלה</button></div>';
+  function show(){var s=steps[i];el.querySelector('.cnt').textContent=(i+1)+' / '+steps.length;el.querySelector('.stt').innerHTML=s.t;el.querySelector('.ex').innerHTML=s.x;el.querySelector('.pv').innerHTML=s.s;
+    if(onStep)onStep(i);typeset(el);}
+  el.querySelector('.nav').onclick=function(e){var a=e.target.dataset.a;if(!a)return;if(a==='n'&&i<steps.length-1)i++;if(a==='p'&&i>0)i--;if(a==='r')i=0;show();};
+  show();
+}
+
+makeSim('sim1','הוכחה שהתיבה חסומה',[
+{t:'שלב 1 · מה צריך להראות',x:'צריך למצוא \\(\\ball{R}>0\\) כך שלכל \\((x,y,z)\\in\\om\\Omega\\): \\(\\sqrt{x^2+y^2+z^2}\\le\\ball R\\). עוד לא יודעים מה R.',s:'\\(\\ball R=\\ ?\\)'},
+{t:'שלב 2 · לחסום כל קואורדינטה',x:'מהגדרת Ω: \\(1\\le x\\le2\\) ⇒ \\(|x|\\le2\\). \\(-10\\le y\\le10\\) ⇒ \\(|y|\\le10\\). \\(\\sqrt5\\lt z\\le20\\) ⇒ \\(|z|\\le20\\).',s:'\\(|x|\\le2,\\ |y|\\le10,\\ |z|\\le20\\)'},
+{t:'שלב 3 · לעלות בריבוע',x:'ריבוע של מספר אי-שלילי שומר על הסדר: \\(x^2\\le4,\\ y^2\\le100,\\ z^2\\le400\\).',s:'\\(x^2\\le4,\\ y^2\\le100,\\ z^2\\le400\\)'},
+{t:'שלב 4 · לחבר',x:'מחברים את שלושת האי-שוויונות: \\(x^2+y^2+z^2\\le4+100+400=504\\).',s:'\\(x^2+y^2+z^2\\le504\\)'},
+{t:'שלב 5 · שורש ⇒ R',x:'השורש פונקציה עולה: \\(\\sqrt{x^2+y^2+z^2}\\le\\sqrt{504}\\). זה בדיוק מה שהמחברת כותבת.',s:'\\(\\ball{R}=\\ans{\\sqrt{504}}\\approx22.45\\)'},
+{t:'שלב 6 · מסקנה + בדיקה',x:'לכל נקודה של Ω המרחק \\(\\le\\sqrt{504}\\) ⇒ \\(\\om\\Omega\\subseteq\\ball{B_{\\sqrt{504}}(0)}\\) ⇒ Ω חסומה. בדיקה: הפינה \\((2,10,20)\\) במרחק בדיוק \\(\\sqrt{504}\\), אז R הזה אפילו הכי קטן שאפשר.',s:'\\(\\om\\Omega\\subseteq\\ball{B_{\\sqrt{504}}(0)}\\ \\Rightarrow\\ \\) <span class="k-cv">חסומה ✓</span>'}
+]);
+
+makeSim('sim2','הוכחה ש-\\(x\\le y^2\\) לא חסומה',[
+{t:'שלב 1 · נותנים לנו R',x:'"יהי \\(\\ball R>0\\)". R הוא <b>כלשהו</b> — ההוכחה צריכה לעבוד לכל R. כדי לראות מספרים ניקח לרגע \\(\\ball{R=3}\\).',s:'\\(\\ball R=3\\) (דוגמה)'},
+{t:'שלב 2 · בוחרים נקודה שתלויה ב-R',x:'המחברת בוחרת \\((-2\\ball R,0)\\). עם \\(R=3\\): \\((-6,0)\\). למה שמאלה? כי כל x שלילי נמצא ב-Ω בלי בעיה.',s:'נקודה: \\((-6,0)\\)'},
+{t:'שלב 3 · בודקים שהיא ב-Ω',x:'צריך \\(x\\le y^2\\): \\(-6\\le0^2=0\\) ✓. באופן כללי: \\(-2R\\le0\\) ✓ כי \\(R>0\\).',s:'\\((-6,0)\\in\\om\\Omega\\) ✓'},
+{t:'שלב 4 · בודקים שהיא רחוקה',x:'המרחק מהראשית: \\(\\sqrt{36+0}=6>3\\) ✓. באופן כללי: \\(\\sqrt{4R^2+0}=2R>R\\) ✓.',s:'\\(d=2\\ball R>\\ball R\\) ✓'},
+{t:'שלב 5 · מסקנה',x:'לכל R מצאנו נקודה של Ω מחוץ לכדור \\(\\ball{B_R(0)}\\). לכן אין כדור שמכיל את Ω ⇒ Ω <b>לא</b> חסומה. בסוף כותבים "מש״ל" (מה שהיה להוכיח).',s:'<span class="k-dv">לא חסומה ✓</span>'}
+]);
+
+makeSim('sim3','מציאת N עבור \\(\\varepsilon=0.1\\)',[
+{t:'שלב 1 · ההפרש',x:'\\(\\mk{M_k}-\\lm M=\\left(1+\\frac1k-1,\\ 2-\\frac1k-2\\right)=\\left(\\frac1k,\\ -\\frac1k\\right)\\).',s:'\\(\\Delta=(\\frac1k,-\\frac1k)\\)'},
+{t:'שלב 2 · המרחק',x:'\\(d(\\mk{M_k},\\lm M)=\\sqrt{\\frac1{k^2}+\\frac1{k^2}}=\\sqrt{\\frac2{k^2}}=\\frac{\\sqrt2}{k}\\). כש-\\(k\\to\\infty\\) זה → 0, אז הסדרה מתכנסת ל-\\((1,2)\\).',s:'\\(d=\\frac{\\sqrt2}{k}\\to0\\)'},
+{t:'שלב 3 · לפתור \\(d<\\varepsilon\\)',x:'רוצים \\(\\frac{\\sqrt2}{k}<\\ep{0.1}\\) ⇔ \\(k>\\frac{\\sqrt2}{0.1}=10\\sqrt2\\approx14.14\\).',s:'\\(k>14.14\\)'},
+{t:'שלב 4 · לבחור N',x:'נבחר \\(\\nn{N=14}\\): לכל \\(k>14\\) (כלומר \\(k\\ge15\\)) מתקיים \\(k>14.14\\). בדיקה: \\(\\frac{\\sqrt2}{15}\\approx0.094<0.1\\) ✓, ו-\\(\\frac{\\sqrt2}{14}\\approx0.101\\) לא.',s:'\\(\\nn N=\\ans{14}\\)'},
+{t:'שלב 5 · לכל ε',x:'אותו חשבון לכל \\(\\ep\\varepsilon\\): בוחרים \\(\\nn N\\ge\\frac{\\sqrt2}{\\ep\\varepsilon}\\). כך הוכחנו לפי ההגדרה ש-\\(\\mk{M_k}\\to\\lm{(1,2)}\\).',s:'\\(\\nn N\\ge\\frac{\\sqrt2}{\\ep\\varepsilon}\\) ⇒ <span class="k-cv">מתכנסת ✓</span>'}
+]);
+
+makeSim('sim4','הגבול של \\((\\frac{k}{2^k},\\arctan k)\\) רכיב-רכיב',[
+{t:'שלב 1 · מפרקים לרכיבים',x:'לפי המשפט מספיק לבדוק כל קואורדינטה לבד: \\(x_1^k=\\frac{k}{2^k}\\) ו-\\(x_2^k=\\arctan k\\).',s:'\\(x_1^k=\\frac{k}{2^k},\\quad x_2^k=\\arctan k\\)'},
+{t:'שלב 2 · רכיב ראשון',x:'\\(2^k\\) גדל הרבה יותר מהר מ-k: \\(k=10\\) נותן \\(\\frac{10}{1024}\\approx0.0098\\). (פורמלית: לופיטל על \\(\\frac{x}{2^x}\\) נותן \\(\\frac{1}{2^x\\ln2}\\to0\\).)',s:'\\(\\frac{k}{2^k}\\to0\\)'},
+{t:'שלב 3 · רכיב שני',x:'ל-\\(\\arctan\\) יש אסימפטוטה אופקית \\(y=\\frac\\pi2\\approx1.5708\\). \\(\\arctan10\\approx1.4711\\), \\(\\arctan100\\approx1.5608\\).',s:'\\(\\arctan k\\to\\frac\\pi2\\)'},
+{t:'שלב 4 · מרכיבים חזרה',x:'שני הרכיבים מתכנסים ⇒ הסדרה מתכנסת לנקודה שמורכבת מהגבולות.',s:'\\(\\lm M=\\ans{(0,\\ \\tfrac\\pi2)}\\)'}
+]);
+
+makeSim('sim5','\\(\\R^n\\) לא קומפקטית (עם \\(n=2\\))',[
+{t:'שלב 1 · הסדרה',x:'לוקחים \\(\\mk{M_k}=(k,k)\\): \\((1,1),(2,2),(3,3),\\dots\\). כל האיברים ב-\\(\\R^2\\).',s:'\\(\\mk{M_k}=(k,k)\\)'},
+{t:'שלב 2 · המרחק מהראשית',x:'\\(d(\\mk{M_k},0)=\\sqrt{k^2+k^2}=k\\sqrt2\\). למשל \\(k=10\\): \\(\\approx14.1\\). גדל בלי גבול.',s:'\\(d=k\\sqrt2\\to\\infty\\)'},
+{t:'שלב 3 · כל תת-סדרה',x:'תת-סדרה לוקחת אינדקסים \\(\\sb{k_1<k_2<\\dots}\\), ולכן \\(\\sb{k_j}\\ge j\\). אז \\(d(\\mk{M_{k_j}},0)\\ge j\\sqrt2\\to\\infty\\). סדרה מתכנסת חייבת להיות חסומה ⇒ <span class="k-dv">אף תת-סדרה לא מתכנסת</span>.',s:'\\(\\sb{k_j}\\ge j\\ \\Rightarrow\\ d\\to\\infty\\)'},
+{t:'שלב 4 · מסקנה',x:'מצאנו סדרה בלי תת-סדרה מתכנסת ⇒ התנאי של המשפט לא מתקיים ⇒ \\(\\R^n\\) לא קומפקטית. (מתאים: \\(\\R^n\\) סגורה אבל לא חסומה.)',s:'\\(\\R^n\\): <span class="k-dv">לא קומפקטית</span>'}
+]);
+
+/* paraboloid sim uses 3D tool */
+var T7={f:'par',a:15,c:4};
+makeSim('sim6','חיתוכים של \\(z=x^2+y^2\\)',[
+{t:'שלב 1 · \\(c=0\\)',x:'\\(x^2+y^2=0\\) רק ב-\\((0,0)\\). החיתוך הוא נקודה — תחתית הקערה.',s:'\\(\\lv{c=0}\\): נקודה'},
+{t:'שלב 2 · \\(c=1\\)',x:'\\(x^2+y^2=1\\): מעגל ברדיוס 1 בגובה 1.',s:'\\(\\lv{c=1}\\): \\(r=1\\)'},
+{t:'שלב 3 · \\(c=4\\)',x:'\\(x^2+y^2=4\\): מעגל ברדיוס \\(\\sqrt4=2\\) בגובה 4.',s:'\\(\\lv{c=4}\\): \\(r=2\\)'},
+{t:'שלב 4 · \\(c=9\\)',x:'\\(x^2+y^2=9\\): מעגל ברדיוס 3 בגובה 9. הגובה גדל פי 9, הרדיוס רק פי 3 — לכן הקערה נפתחת לאט.',s:'\\(\\lv{c=9}\\): \\(r=3\\)'},
+{t:'שלב 5 · ביחד',x:'כל המעגלים יחד ⇒ <span class="k-gr">פרבולואיד</span>. ומבט מלמעלה על המעגלים = המפה הטופוגרפית (סעיף 10).',s:'<span class="k-gr">פרבולואיד</span>'}
+],function(i){T7.f='par';T7.c=[0,1,4,9,9][i];var cs=$('#t7c');if(cs){cs.value=T7.c;}document.querySelectorAll('#t7seg button').forEach(function(b){b.classList.toggle('on',b.dataset.f==='par');});if(window.drawT7)drawT7();});
+
+/* ---------- canvas helper ---------- */
+function setupCanvas(cv){var dpr=window.devicePixelRatio||1,w=cv.clientWidth||cv.width,ratio=cv.height/cv.width;var ctx=cv.getContext('2d');
+  cv.width=Math.round(w*dpr);cv.height=Math.round(w*ratio*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx:ctx,w:w,h:w*ratio};}
+function plot2d(cv,xmin,xmax,ymin,ymax){var o=setupCanvas(cv);o.X=function(x){return (x-xmin)/(xmax-xmin)*o.w;};o.Y=function(y){return o.h-(y-ymin)/(ymax-ymin)*o.h;};
+  var c=o.ctx;c.clearRect(0,0,o.w,o.h);c.strokeStyle=CSSV('muted');c.lineWidth=1;c.beginPath();c.moveTo(0,o.Y(0));c.lineTo(o.w,o.Y(0));c.moveTo(o.X(0),0);c.lineTo(o.X(0),o.h);c.stroke();
+  c.fillStyle=CSSV('muted');c.font='13px Assistant';c.fillText('x',o.w-12,o.Y(0)-5);c.fillText('y',o.X(0)+5,12);return o;}
+function fmt(v,d){return (+v).toFixed(d===undefined?2:d).replace(/\.?0+$/,'')||'0';}
+
+/* T1 box */
+function drawT1(){var x=+$('#t1x').value,y=+$('#t1y').value,z=+$('#t1z').value,d=Math.sqrt(x*x+y*y+z*z),R=Math.sqrt(504);
+  $('#t1out').innerHTML='הנקודה <span class="m">('+fmt(x)+', '+fmt(y)+', '+fmt(z,1)+')</span> · מרחק מהראשית <span class="m"><span class="k-mk">'+fmt(d)+'</span> ≤ <span class="k-ball">√504 ≈ 22.45</span></span> ✓';
+  var s=$('#t1bar'),f=300/25;s.innerHTML='<rect x="10" y="14" width="'+(R*f)+'" height="12" rx="6" fill="'+CSSV('ball')+'" opacity=".25"/><rect x="10" y="14" width="'+(d*f)+'" height="12" rx="6" fill="'+CSSV('mk')+'"/><line x1="'+(10+R*f)+'" y1="6" x2="'+(10+R*f)+'" y2="34" stroke="'+CSSV('ball')+'" stroke-width="2"/><text x="'+(10+R*f)+'" y="10" fill="'+CSSV('ball')+'" font-size="10" text-anchor="middle">R</text>';}
+['#t1x','#t1y','#t1z'].forEach(function(s){$(s).oninput=drawT1;});redrawers.push(drawT1);
+
+/* T2 region x<=y^2 */
+function drawT2(){var R=+$('#t2r').value;var o=plot2d($('#t2c'),-5,5,-4,4),c=o.ctx;
+  c.fillStyle=CSSV('om');c.globalAlpha=.18;c.beginPath();
+  // region x<=y^2: fill whole then cut parabola interior
+  for(var px=0;px<o.w;px+=3)for(var py=0;py<o.h;py+=3){var X=-5+px/o.w*10,Y=4-py/o.h*8;if(X<=Y*Y)c.rect(px,py,3,3);}c.fill();c.globalAlpha=1;
+  c.strokeStyle=CSSV('om');c.lineWidth=2;c.beginPath();for(var t=-4;t<=4;t+=0.02){var X=t*t,Y=t;if(t===-4)c.moveTo(o.X(X),o.Y(Y));else c.lineTo(o.X(X),o.Y(Y));}c.stroke();
+  c.strokeStyle=CSSV('ball');c.lineWidth=2.5;c.beginPath();c.arc(o.X(0),o.Y(0),R*o.w/10,0,7);c.stroke();
+  c.fillStyle=CSSV('mk');c.beginPath();c.arc(o.X(-2*R),o.Y(0),6,0,7);c.fill();
+  c.fillStyle=CSSV('ink');c.font='14px Assistant';c.fillText('(−2R, 0)',o.X(-2*R)-20,o.Y(0)-10);
+  c.fillStyle=CSSV('ball');c.fillText('R',o.X(R*0.7)+3,o.Y(R*0.7)-3);
+  $('#t2out').innerHTML='<span class="m k-ball">R = '+fmt(R)+'</span> · הנקודה <span class="m k-mk">('+fmt(-2*R)+', 0)</span>: <span class="m">'+fmt(-2*R)+' ≤ 0</span> ⇒ ב-Ω ✓ · מרחק <span class="m">'+fmt(2*R)+' > '+fmt(R)+'</span> ⇒ מחוץ לעיגול ✓';}
+$('#t2r').oninput=drawT2;redrawers.push(drawT2);
+
+/* T3 sequence eps */
+function drawT3(){var e=+$('#t3e').value,N=Math.max(0,Math.ceil(Math.SQRT2/e)-1);while(Math.SQRT2/(N+1)>=e)N++;
+  var o=plot2d($('#t3c'),-0.2,2.4,0.6,2.6),c=o.ctx,sc=o.w/2.6;
+  c.fillStyle=CSSV('ep');c.globalAlpha=.12;c.beginPath();c.arc(o.X(1),o.Y(2),e*sc,0,7);c.fill();c.globalAlpha=1;
+  c.strokeStyle=CSSV('ep');c.lineWidth=2;c.beginPath();c.arc(o.X(1),o.Y(2),e*sc,0,7);c.stroke();
+  for(var k=1;k<=60;k++){var x=1+1/k,y=2-1/k,inn=Math.SQRT2/k<e;c.fillStyle=inn?CSSV('cv'):CSSV('mk');c.beginPath();c.arc(o.X(x),o.Y(y),k<=6?5:3,0,7);c.fill();
+    if(k<=4){c.fillStyle=CSSV('ink');c.font='12px Assistant';c.fillText('M'+k,o.X(x)+6,o.Y(y)+4);}}
+  c.fillStyle=CSSV('lm');c.beginPath();c.arc(o.X(1),o.Y(2),5,0,7);c.fill();c.font='13px Assistant';c.fillText('M=(1,2)',o.X(1)-60,o.Y(2)-8);
+  $('#t3out').innerHTML='<span class="m k-ep">ε = '+fmt(e)+'</span> · צריך <span class="m">√2/k &lt; '+fmt(e)+'</span> ⇔ <span class="m">k &gt; '+fmt(Math.SQRT2/e)+'</span> ⇒ <span class="m k-nn">N = '+N+'</span>. נקודות ירוקות = בתוך העיגול (מ-<span class="m">k = '+(N+1)+'</span> והלאה כולן ירוקות).';}
+$('#t3e').oninput=drawT3;redrawers.push(drawT3);
+
+/* T4 table */
+function drawT4(){var k=+$('#t4k').value;$('#t4out').innerHTML='<div class="tw"><table style="direction:ltr"><tr><th>k</th><th>k / 2^k</th><th>arctan k</th><th>π/2 − arctan k</th></tr><tr><td>'+k+'</td><td>'+(k/Math.pow(2,k)).toPrecision(4)+'</td><td>'+Math.atan(k).toFixed(4)+'</td><td>'+(Math.PI/2-Math.atan(k)).toFixed(4)+'</td></tr></table></div>';}
+$('#t4k').oninput=drawT4;drawT4();
+
+/* T5 subsequence */
+var T5m='all';
+function drawT5(){var o=plot2d($('#t5c'),-1.5,1.5,-0.25,1.15),c=o.ctx;
+  c.strokeStyle=CSSV('om');c.lineWidth=2;c.strokeRect(o.X(-1),o.Y(1),o.X(1)-o.X(-1),o.Y(-1)-o.Y(1));
+  for(var k=1;k<=30;k++){var sel=T5m==='all'||(T5m==='even'&&k%2===0)||(T5m==='odd'&&k%2===1);var x=Math.pow(-1,k),y=1/k;
+    c.fillStyle=sel?(T5m==='all'?CSSV('mk'):CSSV('sub')):CSSV('line');c.beginPath();c.arc(o.X(x),o.Y(y),sel?5:3,0,7);c.fill();
+    if(k<=4&&sel){c.fillStyle=CSSV('ink');c.font='12px Assistant';c.fillText('M'+k,o.X(x)+(x>0?-30:8),o.Y(y)+4);}}
+  if(T5m!=='all'){var L=T5m==='even'?1:-1;c.strokeStyle=CSSV('cv');c.lineWidth=2.5;c.beginPath();c.arc(o.X(L),o.Y(0),9,0,7);c.stroke();}
+  $('#t5out').innerHTML=T5m==='all'?'כל האיברים: קופצים בין <span class="m">x = −1</span> ל-<span class="m">x = 1</span> ⇒ <span class="k-dv">הסדרה לא מתכנסת</span>.':(T5m==='even'?'k זוגיים: <span class="m">(1, 1/k) → (1, 0)</span> ⇒ <span class="k-cv">תת-סדרה מתכנסת</span>, והגבול בתוך הריבוע.':'k אי-זוגיים: <span class="m">(−1, 1/k) → (−1, 0)</span> ⇒ <span class="k-cv">גם היא מתכנסת</span>, והגבול בתוך הריבוע.');}
+$('#t5seg').onclick=function(e){var m=e.target.closest('button');if(!m)return;T5m=m.dataset.m;this.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===m);});drawT5();};redrawers.push(drawT5);
+
+/* T6 calc */
+function drawT6(){var x=parseFloat($('#t6x').value)||0,y=parseFloat($('#t6y').value)||0;
+  $('#t6out').innerHTML='<span class="m">F('+fmt(x,3)+', '+fmt(y,3)+') = (<span class="k-cp">'+fmt(x*y,3)+'</span>, <span class="k-cp">'+fmt(x*x+y*y,3)+'</span>, <span class="k-cp">'+fmt(x*x*x,3)+'</span>)</span><br>נכנסו 2 מספרים, יצאו 3.';}
+$('#t6x').oninput=drawT6;$('#t6y').oninput=drawT6;drawT6();
+
+/* T7 3D */
+function drawT7(){var cv=$('#t7c3'),o=setupCanvas(cv),c=o.ctx;c.clearRect(0,0,o.w,o.h);
+  var a=T7.a*Math.PI/180,S=o.w/11,cx=o.w/2,cy=o.h*0.86,zs=0.42;
+  function P(x,y,z){var xr=x*Math.cos(a)-y*Math.sin(a),yr=x*Math.sin(a)+y*Math.cos(a);return [cx+(yr-xr)*0.866*S,cy-(z*zs-(xr+yr)*0.25)*S];}
+  function line(p,q,col,w,dash){c.strokeStyle=col;c.lineWidth=w||1;c.setLineDash(dash||[]);c.beginPath();var A=P.apply(null,p),B=P.apply(null,q);c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke();c.setLineDash([]);}
+  function circ(r,z,col,w,dash){c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();for(var t=0;t<=64;t++){var th=t/64*2*Math.PI,p=P(r*Math.cos(th),r*Math.sin(th),z);if(t)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1]);}c.stroke();c.setLineDash([]);}
+  line([0,0,0],[4,0,0],CSSV('ax'),2);line([0,0,0],[0,4,0],CSSV('ay'),2);line([0,0,0],[0,0,10.5],CSSV('az'),2);
+  c.font='14px Assistant';var lx=P(4.3,0,0),ly=P(0,4.3,0),lz=P(0,0,11);c.fillStyle=CSSV('ax');c.fillText('x',lx[0],lx[1]);c.fillStyle=CSSV('ay');c.fillText('y',ly[0],ly[1]);c.fillStyle=CSSV('az');c.fillText('z',lz[0],lz[1]);
+  var g=CSSV('gr'),lv=CSSV('lv');
+  if(T7.f==='par'){
+    for(var z=1;z<=9;z++)circ(Math.sqrt(z),z,g,1,[]);
+    for(var m=0;m<12;m++){var th=m/12*2*Math.PI;c.strokeStyle=g;c.lineWidth=1;c.beginPath();for(var r=0;r<=3.001;r+=0.1){var p=P(r*Math.cos(th),r*Math.sin(th),r*r);if(r)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1]);}c.stroke();}
+    var cc=T7.c;if(cc>0){circ(Math.sqrt(cc),cc,lv,3.5);circ(Math.sqrt(cc),0,lv,1.5,[5,4]);var q=P(0,0,cc);c.fillStyle=lv;c.fillText('z = '+fmt(cc),q[0]+6,q[1]-4);}
+    else{var q0=P(0,0,0);c.fillStyle=lv;c.beginPath();c.arc(q0[0],q0[1],5,0,7);c.fill();}
+    $('#t7out').innerHTML='חיתוך בגובה <span class="m k-lv">z = '+fmt(cc)+'</span>: '+(cc>0?'מעגל <span class="m">x² + y² = '+fmt(cc)+'</span> ברדיוס <span class="m k-lv">√'+fmt(cc)+' ≈ '+fmt(Math.sqrt(cc))+'</span>. הקו המקווקו למטה = ההטלה שלו למישור xy (קו הגובה).':'הנקודה <span class="m">(0,0)</span> בלבד — תחתית הקערה.');
+  }else{
+    var corners=[[-3,-3],[3,-3],[3,3],[-3,3]];c.fillStyle=g;c.globalAlpha=.18;c.beginPath();corners.forEach(function(p,i){var q=P(p[0],p[1],7);if(i)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);});c.closePath();c.fill();c.globalAlpha=1;
+    for(var i=0;i<=6;i++){line([-3+i,-3,7],[-3+i,3,7],g,1);line([-3,-3+i,7],[3,-3+i,7],g,1);}
+    var cc2=T7.c;if(Math.abs(cc2-7)>0.01){c.strokeStyle=lv;c.setLineDash([5,4]);c.lineWidth=1.5;c.beginPath();corners.forEach(function(p,i){var q=P(p[0],p[1],cc2);if(i)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);});c.closePath();c.stroke();c.setLineDash([]);}
+    $('#t7out').innerHTML='הגרף של <span class="m">f = 7</span> = המישור <span class="m k-gr">z = 7</span>. '+(Math.abs(cc2-7)<0.01?'בגובה <span class="m k-lv">c = 7</span> החיתוך הוא <b>כל</b> המישור.':'בגובה <span class="m k-lv">c = '+fmt(cc2)+'</span> (המסגרת המקווקוות) אין שום נקודה של הגרף — החיתוך ריק.');
+  }
+}
+$('#t7a').oninput=function(){T7.a=+this.value;drawT7();};$('#t7c').oninput=function(){T7.c=+this.value;drawT7();};
+$('#t7seg').onclick=function(e){var m=e.target.closest('button');if(!m)return;T7.f=m.dataset.f;this.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===m);});drawT7();};
+redrawers.push(drawT7);
+
+/* T8 topographic */
+var T8f='par';var T8F={par:{f:function(x,y){return x*x+y*y;},min:0,max:9,st:.5,lev:[1,2,3,4,5,6,7,8,9],init:4},lin:{f:function(x,y){return x+y;},min:-4,max:4,st:.5,lev:[-4,-3,-2,-1,0,1,2,3,4],init:1},hyp:{f:function(x,y){return x*y;},min:-4,max:4,st:.5,lev:[-4,-3,-2,-1,1,2,3,4],init:1},seven:{f:function(){return 7;},min:5,max:9,st:.5,lev:[],init:7}};
+function drawT8(){var F=T8F[T8f],cc=+$('#t8c').value,o=plot2d($('#t8cv'),-4,4,-4,4),c=o.ctx;
+  var W=Math.round(o.w),H=Math.round(o.h),dpr=window.devicePixelRatio||1;
+  function hex(s){var d=document.createElement('div');d.style.color=s;document.body.appendChild(d);var v=getComputedStyle(d).color;d.remove();return v.match(/\d+/g).map(Number);}
+  var gcol=hex(CSSV('muted')),lcol=hex(CSSV('lv'));
+  if(T8f==='seven'){if(Math.abs(cc-7)<.01){c.fillStyle=CSSV('lv');c.globalAlpha=.35;c.fillRect(0,0,W,H);c.globalAlpha=1;}}
+  else{var img=c.getImageData(0,0,Math.round(W*dpr),Math.round(H*dpr)),D=img.data,IW=img.width,IH=img.height,h=8/IW;
+    for(var py=0;py<IH;py++)for(var px=0;px<IW;px++){var x=-4+px*h,y=4-py*h,v=F.f(x,y),gx=(F.f(x+h,y)-F.f(x-h,y))/(2*h),gy=(F.f(x,y+h)-F.f(x,y-h))/(2*h),gm=Math.sqrt(gx*gx+gy*gy)*h+1e-9,col=null,al=0;
+      if(Math.abs(v-cc)/gm<1.6*dpr){col=lcol;al=255;}
+      else{for(var j=0;j<F.lev.length;j++){if(Math.abs(v-F.lev[j])/gm<0.6*dpr){col=gcol;al=150;break;}}}
+      if(col){var q=(py*IW+px)*4;D[q]=col[0];D[q+1]=col[1];D[q+2]=col[2];D[q+3]=al;}}
+    c.putImageData(img,0,0);
+    if(T8f==='par'&&cc===0){c.fillStyle=CSSV('lv');c.beginPath();c.arc(o.X(0),o.Y(0),5,0,7);c.fill();}}
+  c.strokeStyle=CSSV('muted');c.lineWidth=1;c.beginPath();c.moveTo(0,o.Y(0));c.lineTo(o.w,o.Y(0));c.moveTo(o.X(0),0);c.lineTo(o.X(0),o.h);c.stroke();
+  c.fillStyle=CSSV('muted');c.font='13px Assistant';c.fillText('x',o.w-12,o.Y(0)-5);c.fillText('y',o.X(0)+5,12);
+  var txt={par:(cc>0?'מעגל ברדיוס <span class="m">√'+fmt(cc)+' ≈ '+fmt(Math.sqrt(cc))+'</span>':'נקודה אחת <span class="m">(0,0)</span>'),
+    lin:'הישר <span class="m">y = −x '+(cc>=0?'+ ':'− ')+fmt(Math.abs(cc))+'</span>',
+    hyp:(cc===0?'שני הצירים <span class="m">x = 0</span> או <span class="m">y = 0</span>':'היפרבולה <span class="m">y = '+fmt(cc)+'/x</span>'),
+    seven:(Math.abs(cc-7)<.01?'<b>כל</b> המישור (צבוע)':'ריק — אין אף נקודה')}[T8f];
+  $('#t8out').innerHTML='קו הגובה <span class="m k-lv">c = '+fmt(cc)+'</span>: '+txt+'. הקווים האפורים = קווי גובה אחרים (המפה הטופוגרפית).';}
+function setT8(f){T8f=f;var F=T8F[f],r=$('#t8c');r.min=F.min;r.max=F.max;r.step=F.st;r.value=F.init;drawT8();}
+$('#t8c').oninput=drawT8;
+$('#t8seg').onclick=function(e){var m=e.target.closest('button');if(!m)return;this.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===m);});setT8(m.dataset.f);};
+redrawers.push(drawT8);
+
+/* start */
+function start(){redrawAll();typeset().then(function(){bidiFix(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&!n.closest('mjx-container'))bidiFix(n);});});}).observe(document.body,{childList:true,subtree:true});});}
+window.addEventListener('resize',function(){clearTimeout(window._rt);window._rt=setTimeout(redrawAll,150);});
+if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(start);}else{window.addEventListener('load',function(){if(window.MathJax&&MathJax.startup)MathJax.startup.promise.then(start);else start();});}
+</script>
+</body>
+</html>
+
+</body></html>

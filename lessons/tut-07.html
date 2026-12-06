@@ -1,0 +1,735 @@
+<!doctype html><html><head><script>(function(){try{var m=localStorage.getItem("hedva2-theme");if(m==="dark"||m==="light")document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>חדו״א 2 — תרגול 7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>/* Layout: a calm math notebook — one reading column (max 860px), sticky score bar, section cards on a faint grid. */
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --ink:#1d2533; --muted:#5b6678; --line:#dfe5ee; --soft:#eef2f8; --grid:rgba(40,80,140,.05);
+  --accent:#6d4bd8; --accent-soft:#efeafd; --ok:#1f8a52; --ok-soft:#ddf4e7; --bad:#c53030; --bad-soft:#fde7e7; --note:#fff7dc; --note-line:#e9c46a; --mine:#e8f3ff; --mine-line:#7fb2ea;
+  --amb:#b7791f; --tea:#1386a6; --pur:#7a3fd1; --blu:#2563eb; --pnk:#c2417a; --grn:#2f855a; --org:#c05621; --red:#c53030; --olv:#6b7f1a;
+  --ind:#4c51bf; --brn:#8b5a2b; --mag:#b83280; --sea:#2c7a7b; --plm:#7b3fb0; --rub:#c0265b; --cyn:#0891b2; --sky:#0369a1; --lim:#4d7c0f; --nav:#1e3a8a; --eme:#047857; --bur:#9f1239; --jad:#0f766e; --stl:#475569; --ocr:#a16207; --rus:#a8441a;
+  --f-head:"Secular One","Assistant",system-ui,sans-serif; --f-body:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11161f; --card:#18202c; --ink:#e6ebf3; --muted:#9aa7ba; --line:#2a3546; --soft:#1f2937; --grid:rgba(160,190,255,.04);
+  --accent:#a48bff; --accent-soft:#2a2346; --ok:#6fd49b; --ok-soft:#163626; --bad:#ff8a80; --bad-soft:#3d1c1c; --note:#2f2a14; --note-line:#a58a2c; --mine:#15283d; --mine-line:#3f6f9f;
+  --amb:#f0b75a; --tea:#4cc3e0; --pur:#b48cff; --blu:#7aa7ff; --pnk:#f58bbb; --grn:#6fd49b; --org:#f6a26b; --red:#ff8a80; --olv:#b5c95a;
+  --ind:#a3a8ff; --brn:#d6a77a; --mag:#f08ad0; --sea:#6fd1cf; --plm:#c99af0; --rub:#ff7aa3; --cyn:#5fd8f0; --sky:#7cc4f5; --lim:#a3d65c; --nav:#93b4ff; --eme:#34d399; --bur:#fb7185; --jad:#5eead4; --stl:#a5b4c8; --ocr:#facc15; --rus:#f0936a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161f; --card:#18202c; --ink:#e6ebf3; --muted:#9aa7ba; --line:#2a3546; --soft:#1f2937; --grid:rgba(160,190,255,.04);
+  --accent:#a48bff; --accent-soft:#2a2346; --ok:#6fd49b; --ok-soft:#163626; --bad:#ff8a80; --bad-soft:#3d1c1c; --note:#2f2a14; --note-line:#a58a2c; --mine:#15283d; --mine-line:#3f6f9f;
+  --amb:#f0b75a; --tea:#4cc3e0; --pur:#b48cff; --blu:#7aa7ff; --pnk:#f58bbb; --grn:#6fd49b; --org:#f6a26b; --red:#ff8a80; --olv:#b5c95a;
+  --ind:#a3a8ff; --brn:#d6a77a; --mag:#f08ad0; --sea:#6fd1cf; --plm:#c99af0; --rub:#ff7aa3; --cyn:#5fd8f0; --sky:#7cc4f5; --lim:#a3d65c; --nav:#93b4ff; --eme:#34d399; --bur:#fb7185; --jad:#5eead4; --stl:#a5b4c8; --ocr:#facc15; --rus:#f0936a; color-scheme:dark}
+html{direction:rtl}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 64px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--card);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .sc{font-weight:700;font-size:15px}
+.bar .sc bdi{font-family:var(--f-mono)}
+.bar .meter{flex:1 1 120px;height:8px;background:var(--soft);border-radius:99px;overflow:hidden;min-width:80px}
+.bar .meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.bar button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}
+header.hero{padding-block:22px 6px}
+.credit{font-size:15px;background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:6px 12px;display:inline-block;margin:0 0 12px}
+.eyebrow{font-size:13px;color:var(--muted);letter-spacing:.04em}
+h1{font-family:var(--f-head);font-weight:400;font-size:clamp(30px,6vw,42px);line-height:1.15;margin:4px 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend span{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--card)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-inline-end:6px;vertical-align:middle}
+nav.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin:12px 0 4px}
+nav.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:15px;font-weight:600}
+nav.toc a:hover{border-color:var(--accent)}
+nav.toc a b{color:var(--accent);font-family:var(--f-mono);margin-inline-end:4px}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;margin-top:18px;scroll-margin-top:64px}
+@media (max-width:520px){section.sec{padding:14px 12px 6px;border-radius:12px}}
+.secno{font-family:var(--f-mono);font-size:13px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+h2{font-family:var(--f-head);font-weight:400;font-size:26px;margin:2px 0 10px;line-height:1.25;text-wrap:balance}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:8px 0}
+.box{border-radius:12px;padding:10px 14px;margin:12px 0;border:1px solid var(--line);background:var(--soft)}
+.box > b:first-child{display:block;margin-bottom:4px}
+.box.rule{background:var(--accent-soft);border-color:var(--accent)}
+.box.mine{background:var(--mine);border-color:var(--mine-line)}
+.box.fix{background:var(--note);border-color:var(--note-line)}
+.box.terms{background:var(--soft)}
+.box ol,.box ul{margin:4px 0;padding-inline-start:22px}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:start;vertical-align:top}
+th{background:var(--soft)}
+.disp{overflow-x:auto;overflow-y:hidden;text-align:center;margin:10px 0;padding:4px 0}
+mjx-container{direction:ltr;unicode-bidi:isolate}
+mjx-container[display="true"]{margin:.4em 0!important}
+.disp mjx-container{display:inline-block!important}
+.ans{border-bottom:3px solid var(--cyn);padding-bottom:2px}
+.amb{color:var(--amb)}.tea{color:var(--tea)}.pur{color:var(--pur)}.blu{color:var(--blu)}.pnk{color:var(--pnk)}.grn{color:var(--grn)}.org{color:var(--org)}.red{color:var(--red)}.olv{color:var(--olv)}.ind{color:var(--ind)}.brn{color:var(--brn)}.mag{color:var(--mag)}.sea{color:var(--sea)}.plm{color:var(--plm)}.rub{color:var(--rub)}.cyn{color:var(--cyn)}.sky{color:var(--sky)}.lim{color:var(--lim)}.nav{color:var(--nav)}.eme{color:var(--eme)}.bur{color:var(--bur)}.jad{color:var(--jad)}.stl{color:var(--stl)}.ocr{color:var(--ocr)}.rus{color:var(--rus)}
+.k{font-weight:700}
+bdi,.m{unicode-bidi:isolate}
+.m{direction:ltr;display:inline-block;max-width:100%}
+code,pre{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate}
+/* simulation */
+.sim{border:2px solid var(--accent);border-radius:14px;padding:12px;margin:14px 0;background:var(--card)}
+.sim .st-title{font-weight:700;margin-bottom:6px}
+.sim .map{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;padding:0;list-style:none}
+.sim .map li{font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted)}
+.sim .map li.on{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:700}
+.sim .map li.done{color:var(--ink);background:var(--soft)}
+.sim .lines{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--soft);overflow-x:auto}
+.sim .ln{display:flex;gap:8px;align-items:center;padding:2px 4px;border-radius:6px;direction:ltr;min-height:30px}
+.sim .ln .no{font-family:var(--f-mono);font-size:12px;color:var(--muted);min-width:18px}
+.sim .ln.cur{background:var(--accent-soft);outline:2px solid var(--accent)}
+.sim .ln.fut{display:none}
+.sim .ln .f{min-width:0}
+.sim .x{margin:8px 0;padding:8px 12px;border-inline-start:4px solid var(--accent);background:var(--accent-soft);border-radius:8px}
+.sim .stp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.sim .stp > span{border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14.5px;background:var(--card)}
+.sim .stp > span > i{font-style:normal;color:var(--muted);margin-inline-end:6px;font-size:13px}
+.sim .stp .new{outline:2px solid var(--accent)}
+.sim .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.sim .ctl button{font:inherit;font-weight:700;font-size:15px;border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:8px;padding:5px 14px;cursor:pointer}
+.sim .ctl button.pri{background:var(--accent);color:var(--card)}
+.sim .ctl button:disabled{opacity:.4;cursor:default}
+.sim .ctl .cnt{font-family:var(--f-mono);font-size:13px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.sim .steps{display:none}
+/* quiz */
+.quiz{margin:16px 0 10px;border-top:1px dashed var(--line);padding-top:10px}
+.quiz > .qt{font-family:var(--f-head);font-size:19px;margin:0 0 6px}
+.qq{margin:10px 0 16px}
+.qq .q{font-weight:700;margin:4px 0}
+.qq ol{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}
+.qq li button{width:100%;text-align:start;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;line-height:1.5}
+.qq li button:hover{border-color:var(--accent)}
+.qq li button.bad{border-color:var(--bad);background:var(--bad-soft)}
+.qq li button.good{border-color:var(--ok);background:var(--ok-soft)}
+.qq li button .lt{font-weight:700;color:var(--muted);margin-inline-end:8px}
+.qq .h,.qq .e{border-radius:8px;padding:6px 10px;font-size:15.5px}
+.qq .h{background:var(--bad-soft)}
+.qq .e{background:var(--ok-soft)}
+/* tools */
+.tool{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:var(--soft)}
+.tool label{font-weight:600;font-size:15px}
+.tool input[type=range]{width:100%}
+.tool .out{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;font-size:15px}
+.tool svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;border:1px solid var(--line)}
+.tool .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tool select,.tool button{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--card);color:var(--ink)}
+.end{margin-top:18px;text-align:center;font-weight:700;font-size:18px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+mjx-container:not([display="true"]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding-block:2px}
+mjx-container > svg{vertical-align:middle!important}
+mjx-assistive-mml{max-width:100%!important;left:0!important}
+[hidden]{display:none!important}
+.disp,.sim .lines{direction:ltr}
+input[type=range]{direction:ltr}
+@media (max-width:520px){.sim .lines mjx-container{font-size:88%}}
+.tool input[type=number]{font:inherit;font-size:15px;width:4.2em;border:1px solid var(--line);border-radius:6px;padding:2px 4px;background:var(--card);color:var(--ink);direction:ltr}
+.vec{display:flex;gap:4px;align-items:center;direction:ltr;flex-wrap:wrap}
+.verdict{font-weight:700;margin-top:6px}
+.tool svg{max-width:560px;margin-inline:auto}
+</style>
+
+<div class="wrap" data-key="calc2-tut07-v1">
+<div class="bar"><span class="sc" id="score">ניקוד: 0</span><span class="meter" aria-hidden="true"><i id="meter"></i></span><button type="button" id="resetBtn">⟲ איפוס</button><button type="button" id="themeBtn">🌙 לילה</button></div>
+<header class="hero">
+<p class="credit">קרדיט לסיכומים של עדי מהדרייב 😊 ולעידו דוד צייג!</p>
+<div class="eyebrow">חדו״א 2 · תרגול 7 · לוזון · 08/12/25 · שלושה עמודים בכתב יד</div>
+<h1>תרגול 7: מישור וישר במרחב, וטופולוגיה ב-ℝⁿ</h1>
+<p class="sub">איך כותבים משוואה של מישור ושל ישר במרחב, איך מוצאים זווית בין שני ישרים, ואז נושא חדש: מטריקה (מרחק), קבוצה פתוחה, סגורה, חסומה וקומפקטית. כל תרגיל מהמחברת מופיע כאן צעד אחר צעד.</p>
+<div class="legend">
+<span class="olv">המישור</span>
+<span class="mag">נורמל $\vec N$</span>
+<span class="brn">נקודה $P_0$</span>
+<span class="tea">וקטור כיוון $\vec a_1$</span>
+<span class="org">וקטור כיוון שני $\vec a_2$</span>
+<span class="amb">הפרמטר t</span>
+<span class="sea">מכפלה סקלרית / זווית</span>
+<span class="jad">אורך וקטור</span>
+<span class="rus">מרחק / מטריקה d</span>
+<span class="sky">כדור $B_r$ / רדיוס r</span>
+<span class="ind">הקבוצה A (חדש)</span>
+<span class="stl">המשלים $A^c$ (חדש)</span>
+<span class="nav">נקודת הצטברות</span>
+<span class="eme">נקודה פנימית / "כן"</span>
+<span class="bur">"לא" / סתירה</span>
+<span class="cyn">תשובה סופית (קו מתחת)</span>
+</div>
+<nav class="toc" aria-label="תוכן עניינים"></nav>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="sec" id="s1" data-short="משוואת המישור">
+<h2>משוואת המישור במרחב</h2>
+<p>מהמחברת: מישור נקבע על ידי <span class="brn">נקודה עליו</span> ו<span class="mag">וקטור המאונך לו</span> (נורמל). בהינתן $\class{mag}{\vec N=(A,B,C)}$ ונקודה $\class{brn}{P_0=(x_0,y_0,z_0)}$, מחפשים את משוואת המישור.</p>
+<div class="box mine"><b>מה זו "משוואת מישור"? (מההתחלה, עם מספרים) — הדוגמה שלי</b>
+<ol>
+<li>שלב 1 – מה יש לנו: נקודה $\class{brn}{P_0=(1,2,3)}$ ונורמל $\class{mag}{\vec N=(2,-1,4)}$.</li>
+<li>שלב 2 – ניקח נקודה כלשהי $P=(x,y,z)$. הווקטור מ-$P_0$ אל $P$ הוא $\overrightarrow{P_0P}=(x-1,\ y-2,\ z-3)$ (נקודת סוף פחות נקודת התחלה).</li>
+<li>שלב 3 – אם $P$ על המישור, הווקטור $\overrightarrow{P_0P}$ "שוכב" בתוך המישור. הנורמל מאונך לכל דבר שבתוך המישור. ווקטורים מאונכים: מכפלה סקלרית 0.</li>
+<li>שלב 4 – כותבים: $\class{mag}{2}(x-1)\class{mag}{-1}(y-2)+\class{mag}{4}(z-3)=0$.</li>
+<li>שלב 5 – פותחים סוגריים: $2x-y+4z-12=0$. זו המשוואה.</li>
+<li>שלב 6 – בדיקה: הנקודה $(2,0,2)$: $4-0+8-12=0$, אז היא <span class="eme">על המישור</span>. הנקודה $(0,0,0)$: $-12\ne0$, אז <span class="bur">לא</span>.</li>
+</ol></div>
+<div class="box terms"><b>מילים וסימנים</b>
+<ul>
+<li><b>נורמל</b>: וקטור שמאונך למישור. כמו מקל שתקוע ישר למעלה מתוך שולחן.</li>
+<li>$\overrightarrow{P_0P}=P-P_0$: החץ מעל שתי אותיות = הווקטור שמתחיל ב-$P_0$ ונגמר ב-$P$.</li>
+<li>"מכפלה סקלרית 0" = ניצבים. למשל $(1,0,0)\cdot(0,5,0)=0$.</li>
+<li>המקדמים של $x,y,z$ במשוואה הם בדיוק הנורמל: ב-$2x-y+4z-12=0$ הנורמל הוא $(2,-1,4)$.</li>
+</ul></div>
+<h3>הפיתוח מהמחברת</h3>
+<div class="sim"><div class="st-title">סימולציה: מנורמל ונקודה למשוואה</div>
+<ol class="map"><li>1. וקטור במישור</li><li>2. ניצב</li><li>3. מציבים</li><li>4. צורה כללית</li></ol>
+<div class="steps">
+<div class="step" data-m="0"><div class="f">$\overrightarrow{P_0P}=P-\class{brn}{P_0}=(x-x_0,\ y-y_0,\ z-z_0)$</div><div class="x">$P=(x,y,z)$ היא נקודה כללית על המישור. מחסרים קואורדינטה מקואורדינטה.</div><div class="st"><span><i>P</i>$(x,y,z)$</span><span><i>P₀</i>$(x_0,y_0,z_0)$</span></div></div>
+<div class="step" data-m="1"><div class="f">$\overrightarrow{P_0P}\cdot\class{mag}{\vec N}=0$</div><div class="x">$\vec N$ ניצב למישור, ולכן ניצב לכל ישר שבתוכו, ובפרט ל-$\overrightarrow{P_0P}$.</div><div class="st"><span><i>תנאי</i>ניצבים</span></div></div>
+<div class="step" data-m="2"><div class="f">$(x-x_0,\ y-y_0,\ z-z_0)\cdot\class{mag}{(A,B,C)}=0$</div><div class="x">"נציב את הנתונים ונפשט".</div><div class="st"><span><i>N</i>$(A,B,C)$</span></div></div>
+<div class="step" data-m="2"><div class="f">$\class{mag}{A}(x-x_0)+\class{mag}{B}(y-y_0)+\class{mag}{C}(z-z_0)=0$</div><div class="x">מכפלה סקלרית = כופלים זוגות וסוכמים. זו "צורה אחת" במחברת. בדוגמה שלי: $2(x-1)-(y-2)+4(z-3)=0$.</div><div class="st"><span><i>צורה</i>נקודה + נורמל</span></div></div>
+<div class="step" data-m="3"><div class="f"><span class="ans">$\class{mag}{A}x+\class{mag}{B}y+\class{mag}{C}z+D=0,\qquad D=-Ax_0-By_0-Cz_0$</span></div><div class="x">פותחים סוגריים ואוספים את כל המספרים הקבועים ל-$D$. זו "הצורה הכללית". בדוגמה: $D=-(2\cdot1-1\cdot2+4\cdot3)=-12$.</div><div class="st"><span><i>D</i>$-Ax_0-By_0-Cz_0$</span></div></div>
+</div></div>
+<div class="box fix"><b>הערה קטנה שלי על המחברת</b>בשורה השנייה כתוב $P_0=(x_0,y_0,t_0)$. צריך $z_0$ (כמו בכל השורות שאחרי). זו רק טעות כתיבה.</div>
+<div class="tool"><b>מחשבון: מישור מנקודה ונורמל, ובדיקת נקודה</b>
+<div class="vec">N = ( <input type="number" id="p1A" value="2"> , <input type="number" id="p1B" value="-1"> , <input type="number" id="p1C" value="4"> )</div>
+<div class="vec">P₀ = ( <input type="number" id="p1x" value="1"> , <input type="number" id="p1y" value="2"> , <input type="number" id="p1z" value="3"> )</div>
+<div class="vec">Q = ( <input type="number" id="p1qx" value="2"> , <input type="number" id="p1qy" value="0"> , <input type="number" id="p1qz" value="2"> )</div>
+<p class="out" id="p1out"></p><p class="verdict" id="p1v"></p></div>
+<div class="box rule"><b>הכלל לזכור</b>מישור = נקודה + נורמל. המשוואה: $A(x-x_0)+B(y-y_0)+C(z-z_0)=0$, והמקדמים של $x,y,z$ הם הנורמל.</div>
+<p><b>אנלוגיה:</b> שולחן ועליו מקל שתקוע ישר למעלה. כל קו שמציירים על השולחן ניצב למקל. המשוואה פשוט אומרת: "הקו מ-$P_0$ אל $P$ ניצב למקל".</p>
+<div class="quiz"><div class="qt">שאלות על סעיף 1</div>
+<div class="qq" data-a="2"><p class="q">מה הנורמל של המישור $3x-y+5z+7=0$?</p><ol><li>$(3,1,5)$, כי לוקחים את המקדמים בלי הסימנים</li><li>$(3,-1,5,7)$, כי לוקחים את כל המספרים במשוואה</li><li>$(3,-1,5)$, כי אלה המקדמים של $x,y,z$</li><li>$(-3,1,-5)$, כי מעבירים הכול לאגף השני</li></ol><p class="h">רמז: המקדמים של $x$, של $y$ ושל $z$, עם הסימן.</p><p class="e">נכון. (גם $(-3,1,-5)$ ניצב למישור, אבל מהמשוואה קוראים ישר את $(3,-1,5)$.)</p></div>
+<div class="qq" data-a="0"><p class="q">מישור עם נורמל $(1,2,2)$ שעובר דרך $(1,0,1)$. מה המשוואה?</p><ol><li>$x+2y+2z-3=0$</li><li>$x+2y+2z+3=0$</li><li>$x+2y+2z-1=0$</li><li>$x+2z-3=0$</li></ol><p class="h">רמז: $D=-(1\cdot1+2\cdot0+2\cdot1)$.</p><p class="e">נכון. $D=-3$. בדיקה: $1+0+2-3=0$.</p></div>
+<div class="qq" data-a="3"><p class="q">למה $\overrightarrow{P_0P}\cdot\vec N=0$ לכל נקודה $P$ על המישור?</p><ol><li>כי $\vec N$ מקביל לכל וקטור שנמצא בתוך המישור</li><li>כי האורך של $\overrightarrow{P_0P}$ תמיד שווה לאורך של $\vec N$</li><li>כי $P_0$ ו-$P$ הן בעצם אותה נקודה על המישור</li><li>כי $\overrightarrow{P_0P}$ בתוך המישור ו-$\vec N$ ניצב אליו</li></ol><p class="h">רמז: מתי מכפלה סקלרית יוצאת 0?</p><p class="e">נכון. ניצבים ⇔ מכפלה סקלרית 0.</p></div>
+<div class="qq" data-a="1"><p class="q">האם הנקודה $(0,0,3)$ על המישור $2x-y+4z-12=0$?</p><ol><li>לא, כי יוצא $12-12=0$ אבל $x=0$</li><li>כן, כי $0-0+12-12=0$</li><li>לא, כי יוצא $4\cdot3=12\ne0$</li><li>כן, כי כל נקודה עם $x=y=0$ על המישור</li></ol><p class="h">רמז: מציבים ובודקים אם יוצא 0.</p><p class="e">נכון. המשוואה מתקיימת, אז הנקודה על המישור.</p></div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="sec" id="s2" data-short="משוואות הישר">
+<h2>משוואות הישר במרחב (שלוש הצגות)</h2>
+<p>מהמחברת: רוצים את משוואת הישר שעובר דרך נקודה $\class{brn}{P_0=(x_0,y_0,z_0)}$ ומקביל לווקטור $\class{tea}{\vec a=(l,m,n)}$ (וקטור הכיוון). לכל נקודה $P=(x,y,z)$ על הישר יש $\class{amb}{t}$ כך ש-$\overrightarrow{P_0P}=\class{amb}{t}\class{tea}{\vec a}$.</p>
+<div class="box mine"><b>מה זה ישר עם פרמטר? (עם מספרים) — הדוגמה שלי</b>
+<ol>
+<li>שלב 1 – נקודה $\class{brn}{P_0=(1,-2,-5)}$ וכיוון $\class{tea}{\vec a=(2,1,3)}$. (זה הישר הראשון של התרגיל בסעיף הבא.)</li>
+<li>שלב 2 – $\class{amb}{t=0}$: עומדים ב-$P_0$ עצמה: $(1,-2,-5)$.</li>
+<li>שלב 3 – $\class{amb}{t=1}$: הולכים צעד אחד בכיוון $\vec a$: $(1+2,\ -2+1,\ -5+3)=(3,-1,-2)$.</li>
+<li>שלב 4 – $\class{amb}{t=-1}$: צעד אחורה: $(-1,-3,-8)$. ו-$t=0.5$: חצי צעד: $(2,-1.5,-3.5)$.</li>
+<li>שלב 5 – כל $t$ ממשי נותן נקודה אחת על הישר, וכל נקודה על הישר מגיעה מ-$t$ אחד. ה-$t$ הוא כמו "שעון": איפה אני בזמן $t$.</li>
+<li>שלב 6 – בדיקה קנונית: בנקודה $(3,-1,-2)$: $\frac{3-1}{2}=1$, $\frac{-1+2}{1}=1$, $\frac{-2+5}{3}=1$. שלושת השברים שווים (וכולם $=t$).</li>
+</ol></div>
+<div class="tw"><table><tr><th>הצגה</th><th>איך היא נראית</th><th>מתי נוחה</th></tr>
+<tr><td>1. מערכת (וקטורית)</td><td>$x-x_0=tl,\ y-y_0=tm,\ z-z_0=tn$</td><td>ישר מההגדרה $\overrightarrow{P_0P}=t\vec a$</td></tr>
+<tr><td>2. פרמטרית</td><td>$(x,y,z)=\class{brn}{(x_0,y_0,z_0)}+\class{amb}{t}\class{tea}{(l,m,n)}$</td><td>לייצר נקודות, לחשב וקטור כיוון</td></tr>
+<tr><td>3. קנונית</td><td>$\frac{x-x_0}{l}=\frac{y-y_0}{m}=\frac{z-z_0}{n}$</td><td>לקרוא מהר נקודה וכיוון</td></tr>
+</table></div>
+<div class="sim"><div class="st-title">סימולציה: מ-$\overrightarrow{P_0P}=t\vec a$ לשלוש ההצגות</div>
+<ol class="map"><li>1. ההגדרה</li><li>2. מערכת</li><li>3. פרמטרית</li><li>4. קנונית</li></ol>
+<div class="steps">
+<div class="step" data-m="0"><div class="f">$\overrightarrow{P_0P}=\class{amb}{t}\class{tea}{\vec a}\ \Longrightarrow\ (x-x_0,\ y-y_0,\ z-z_0)=\class{amb}{t}\class{tea}{(l,m,n)}$</div><div class="x">ישר = כל הנקודות שאפשר להגיע אליהן מ-$P_0$ בכפולה של $\vec a$.</div><div class="st"><span><i>P₀</i>$(x_0,y_0,z_0)$</span><span><i>a</i>$(l,m,n)$</span></div></div>
+<div class="step" data-m="1"><div class="f">$x-x_0=tl,\quad y-y_0=tm,\quad z-z_0=tn$</div><div class="x">שני וקטורים שווים ⇔ כל קואורדינטה שווה. מקבלים שלוש משוואות.</div><div class="st"><span><i>הצגה</i>1</span></div></div>
+<div class="step" data-m="1"><div class="f">$x=x_0+tl,\quad y=y_0+tm,\quad z=z_0+tn$</div><div class="x">מעבירים אגף. "ברור כי לכל $t\in\mathbb R$ נקבל נקודה אחרת על הישר."</div><div class="st"><span><i>הצגה</i>1</span></div></div>
+<div class="step" data-m="2"><div class="f">$(x,y,z)=(x_0+tl,\ y_0+tm,\ z_0+tn)=\class{brn}{(x_0,y_0,z_0)}+\class{amb}{t}\class{tea}{(l,m,n)}$</div><div class="x">אותו דבר, כתוב כוקטור אחד: נקודה ועוד $t$ כפול כיוון. בדוגמה שלי: $(1,-2,-5)+t(2,1,3)$.</div><div class="st"><span><i>הצגה</i>2 · פרמטרית</span></div></div>
+<div class="step" data-m="3"><div class="f"><span class="ans">$\frac{x-x_0}{l}=\frac{y-y_0}{m}=\frac{z-z_0}{n}\ \ (=t)$</span></div><div class="x">מבודדים $t$ מכל אחת משלוש המשוואות ($t=\frac{x-x_0}{l}$ וכו׳). כולם שווים לאותו $t$, ולכן שווים זה לזה. בדוגמה: $\frac{x-1}{2}=\frac{y+2}{1}=\frac{z+5}{3}$.</div><div class="st"><span><i>הצגה</i>3 · קנונית</span></div></div>
+</div></div>
+<div class="box mine"><b>זהירות (שלי, לא במחברת)</b>בהצגה הקנונית מחלקים ב-$l,m,n$. אם אחד מהם 0, אי אפשר לחלק בו. למשל $\vec a=(2,0,3)$: כותבים $\frac{x-x_0}{2}=\frac{z-z_0}{3}$ ובנפרד $y=y_0$ (כי $y-y_0=t\cdot0=0$).</div>
+<div class="tool"><b>המחשה: הולכים על הישר עם $t$</b>
+<label for="s2t">הזיזו את $t$:</label><input type="range" id="s2t" min="-3" max="3" step="0.25" value="1">
+<svg id="s2svg" viewBox="0 0 400 230" role="img" aria-label="ישר במרחב בהטלה, נקודה P זזה לפי t"></svg>
+<p class="out" id="s2out"></p></div>
+<div class="box rule"><b>הכלל לזכור</b>ישר = נקודה + וקטור כיוון. בקנונית קוראים: המונים נותנים את הנקודה (עם סימן הפוך), והמכנים נותנים את הכיוון.</div>
+<div class="quiz"><div class="qt">שאלות על סעיף 2</div>
+<div class="qq" data-a="1"><p class="q">בישר $\frac{x-1}{2}=\frac{y+2}{1}=\frac{z+5}{3}$, מהם הנקודה ווקטור הכיוון?</p><ol><li>נקודה $(-1,2,5)$ וכיוון $(2,1,3)$</li><li>נקודה $(1,-2,-5)$ וכיוון $(2,1,3)$</li><li>נקודה $(2,1,3)$ וכיוון $(1,-2,-5)$</li><li>נקודה $(1,2,5)$ וכיוון $(2,1,3)$</li></ol><p class="h">רמז: $y+2=y-(-2)$.</p><p class="e">נכון. המונה הוא "$x$ פחות הנקודה", אז הסימן מתהפך.</p></div>
+<div class="qq" data-a="3"><p class="q">בישר $(x,y,z)=(1,-2,-5)+t(2,1,3)$, איזו נקודה מתקבלת ב-$t=2$?</p><ol><li>$(3,-1,-2)$, כי מוסיפים את הכיוון פעם אחת</li><li>$(4,2,6)$, כי מכפילים רק את הכיוון</li><li>$(2,-4,-10)$, כי מכפילים את הנקודה ב-2</li><li>$(5,0,1)$, כי מוסיפים פעמיים את הכיוון</li></ol><p class="h">רמז: $(1+4,\ -2+2,\ -5+6)$.</p><p class="e">נכון. $(1,-2,-5)+(4,2,6)=(5,0,1)$.</p></div>
+<div class="qq" data-a="0"><p class="q">למה בהצגה הקנונית שלושת השברים שווים זה לזה?</p><ol><li>כי כל אחד מהם שווה לאותו פרמטר $t$</li><li>כי הנקודה $P_0$ נמצאת במרחק שווה משלושת הצירים</li><li>כי וקטור הכיוון הוא תמיד וקטור יחידה</li><li>כי $x$, $y$ ו-$z$ שווים זה לזה על כל ישר</li></ol><p class="h">רמז: מבודדים $t$ מכל משוואה של ההצגה הראשונה.</p><p class="e">נכון. $t=\frac{x-x_0}l=\frac{y-y_0}m=\frac{z-z_0}n$.</p></div>
+<div class="qq" data-a="2"><p class="q">ישר דרך $(0,4,1)$ בכיוון $(3,0,-1)$. איך כותבים אותו בלי לחלק באפס?</p><ol><li>$\frac{x}{3}=\frac{y-4}{0}=\frac{z-1}{-1}$, כי זו הצורה הקבועה</li><li>$\frac{x}{3}=\frac{z-1}{-1}$ בלבד, כי $y$ לא חשוב</li><li>$\frac{x}{3}=\frac{z-1}{-1}$ וגם $y=4$</li><li>$x=3$, $y=0$, $z=-1$, כי אלה רכיבי הכיוון</li></ol><p class="h">רמז: אם $m=0$ אז $y-y_0=t\cdot0$.</p><p class="e">נכון. $y$ קבוע לאורך כל הישר.</p></div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="sec" id="s3" data-short="תרגיל: זווית בין ישרים">
+<h2>תרגיל: הזווית בין שני ישרים</h2>
+<p><b>מהמחברת:</b> מצאו את הזווית בין הישרים</p>
+<div class="disp">$(I)\ \ \frac{x-1}{2}=\frac{y+2}{1}=\frac{z+5}{3}\qquad\qquad (II)\ \ \begin{cases}2x-y+3z=1\\5x+4y-z=7\end{cases}$</div>
+<p><b>הרעיון במחברת:</b> נחפש הצגה פרמטרית של שני הישרים, ונסיק מהן את וקטורי הכיוון. הזווית בין הישרים = הזווית בין וקטורי הכיוון.</p>
+<div class="box mine"><b>למה ישר (II) כתוב כשתי משוואות? (עם מספרים) — שלי</b>
+<ol>
+<li>שלב 1 – כל משוואה מהצורה $Ax+By+Cz=D$ היא <span class="olv">מישור</span> (סעיף 1). אז (II) הן שני מישורים.</li>
+<li>שלב 2 – נקודה שמקיימת את שתיהן נמצאת על <b>שני</b> המישורים. שני מישורים לא מקבילים נחתכים ב<b>ישר</b> (כמו קיר ורצפה שנפגשים בפינה).</li>
+<li>שלב 3 – דוגמה לנקודה כזו: $z=0$ נותן $2x-y=1$ ו-$5x+4y=7$. פותרים: $x=\frac{11}{13}$, $y=\frac{9}{13}$. בדיקה: $\frac{22}{13}-\frac{9}{13}=1$ ✓.</li>
+<li>שלב 4 – כדי למצוא את <b>כל</b> הנקודות, פותרים את המערכת "בעזרת" משתנה אחד חופשי ($z$). הוא יהפוך לפרמטר.</li>
+</ol></div>
+<h3>מפת השלבים</h3>
+<div class="tw"><table><tr><th>שלב</th><th>מה עושים</th></tr>
+<tr><td>1</td><td>ישר (I): קוראים נקודה וכיוון מהקנונית</td></tr>
+<tr><td>2</td><td>ישר (II): מחלצים $y$ מהמשוואה הראשונה</td></tr>
+<tr><td>3</td><td>מציבים בשנייה ומבטאים $x$ בעזרת $z$</td></tr>
+<tr><td>4</td><td>מציבים חזרה ומבטאים $y$ בעזרת $z$</td></tr>
+<tr><td>5</td><td>$z$ הופך ל-$t$: מקבלים נקודה וכיוון</td></tr>
+<tr><td>6</td><td>זווית: $\cos\alpha=\frac{\vec v\cdot\vec w}{|\vec v||\vec w|}$</td></tr>
+</table></div>
+<div class="sim"><div class="st-title">סימולציה: התרגיל המלא, שורה אחרי שורה</div>
+<ol class="map"><li>1. ישר I</li><li>2. חילוץ y</li><li>3. x לפי z</li><li>4. y לפי z</li><li>5. כיוון II</li><li>6. זווית</li></ol>
+<div class="steps">
+<div class="step" data-m="0"><div class="f">$(I):\ \ \class{brn}{(1,-2,-5)}+\class{amb}{t}\class{tea}{(2,1,3)}\quad\Rightarrow\quad \class{tea}{\vec a_1=(2,1,3)}$</div><div class="x">מהקנונית: המונים נותנים את הנקודה $P_1=(1,-2,-5)$, המכנים את הכיוון.</div><div class="st"><span><i>P₁</i>$(1,-2,-5)$</span><span><i>a₁</i>$(2,1,3)$</span></div></div>
+<div class="step" data-m="1"><div class="f">$2x-y+3z=1\ \Rightarrow\ y=2x+3z-1$</div><div class="x">מהמשוואה הראשונה של (II) קל לבודד את $y$ (המקדם שלו $-1$).</div><div class="st"><span><i>y</i>$2x+3z-1$</span></div></div>
+<div class="step" data-m="2"><div class="f">$5x+4(2x+3z-1)-z=7$</div><div class="x">"נציב במשוואה השנייה": במקום $y$ כותבים את הביטוי שמצאנו. עכשיו יש רק $x$ ו-$z$.</div><div class="st"><span><i>משתנים</i>x, z</span></div></div>
+<div class="step" data-m="2"><div class="f">$5x+8x+12z-4-z=7\ \Rightarrow\ 13x=-11z+11$</div><div class="x">פותחים סוגריים: $4\cdot2x=8x$, $4\cdot3z=12z$, $4\cdot(-1)=-4$. מכנסים: $13x+11z-4=7$, ומעבירים אגף.</div><div class="st"><span><i>13x</i>$-11z+11$</span></div></div>
+<div class="step" data-m="2"><div class="f">$x=-\frac{11}{13}z+\frac{11}{13}$</div><div class="x">מחלקים ב-13.</div><div class="st"><span><i>x</i>$-\frac{11}{13}z+\frac{11}{13}$</span></div></div>
+<div class="step" data-m="3"><div class="f">$y=2\Big(-\frac{11}{13}z+\frac{11}{13}\Big)+3z-1=\frac{17}{13}z+\frac{9}{13}$</div><div class="x">"נציב ב-$y$". חישוב: $-\frac{22}{13}z+\frac{39}{13}z=\frac{17}{13}z$, ו-$\frac{22}{13}-\frac{13}{13}=\frac{9}{13}$.</div><div class="st"><span><i>y</i>$\frac{17}{13}z+\frac{9}{13}$</span></div></div>
+<div class="step" data-m="4"><div class="f">$\Big\{\Big(-\frac{11}{13}z+\frac{11}{13},\ \frac{17}{13}z+\frac9{13},\ z\Big)\Big\}=\Big\{\class{brn}{\Big(\frac{11}{13},\frac9{13},0\Big)}+\class{amb}{t}\class{org}{\Big(-\frac{11}{13},\frac{17}{13},1\Big)}\Big\}$</div><div class="x">"הישר מתקבל כקבוצת הפתרונות של המערכת". מפרקים: החלק בלי $z$ הוא הנקודה $P_2$ (זו הנקודה שמצאנו בדוגמה שלי עם $z=0$!), והמקדמים של $z$ הם הכיוון. קוראים ל-$z$ בשם $t$.</div><div class="st"><span><i>P₂</i>$(\frac{11}{13},\frac{9}{13},0)$</span><span><i>a₂</i>$(-\frac{11}{13},\frac{17}{13},1)$</span></div></div>
+<div class="step" data-m="4"><div class="f">$\class{org}{\vec a_2}\ \parallel\ \class{org}{(-11,17,13)}$</div><div class="x">במחברת עוברים בשקט לווקטור הזה. למה מותר? כפלנו את $\vec a_2$ ב-13. הכיוון לא משתנה, רק האורך, והזווית תלויה רק בכיוון. כך נפטרים משברים.</div><div class="st"><span><i>a₂</i>$(-11,17,13)$</span></div></div>
+<div class="step" data-m="5"><div class="f">$\class{sea}{\vec a_1\cdot\vec a_2}=(2,1,3)\cdot(-11,17,13)=-22+17+39=34$</div><div class="x">מכפלה סקלרית: כופלים זוגות וסוכמים.</div><div class="st"><span><i>מכפלה</i>34</span></div></div>
+<div class="step" data-m="5"><div class="f">$\class{jad}{|\vec a_1|}=\sqrt{4+1+9}=\sqrt{14},\qquad \class{jad}{|\vec a_2|}=\sqrt{121+289+169}=\sqrt{579}$</div><div class="x">אורך = שורש של סכום הריבועים. $17^2=289$, $13^2=169$.</div><div class="st"><span><i>|a₁|</i>$\sqrt{14}$</span><span><i>|a₂|</i>$\sqrt{579}$</span></div></div>
+<div class="step" data-m="5"><div class="f">$\cos\alpha=\frac{34}{\sqrt{14}\cdot\sqrt{579}}\approx\frac{34}{90.03}\approx0.3777$</div><div class="x">מהנוסחה $\vec v\cdot\vec w=|\vec v||\vec w|\cos\alpha$. (המחברת עצרה ב-arccos; כאן גם המספר.)</div><div class="st"><span><i>cos α</i>$\approx0.3777$</span></div></div>
+<div class="step" data-m="5"><div class="f"><span class="ans">$\alpha=\arccos\Big(\frac{34}{\sqrt{14}\sqrt{579}}\Big)\approx1.184\ \text{rad}\approx67.8^\circ$</span></div><div class="x">הקוסינוס חיובי, אז הזווית חדה, וזו התשובה.</div><div class="st"><span><i>α</i>$\approx67.8^\circ$</span></div></div>
+</div></div>
+<div class="box mine"><b>דרך קצרה: הכיוון של ישר $(II)$ בלי מערכת (שלי, לפי הרצאה 12)</b>הישר נמצא בשני המישורים, אז הוא ניצב לשני הנורמלים $\class{mag}{\vec n_1=(2,-1,3)}$ ו-$\class{mag}{\vec n_2=(5,4,-1)}$. מכפלה וקטורית נותנת וקטור ניצב לשניהם:
+<div class="disp">$\vec n_1\times\vec n_2=\big((-1)(-1)-3\cdot4,\ \ 3\cdot5-2\cdot(-1),\ \ 2\cdot4-(-1)\cdot5\big)=(-11,17,13)$</div>
+בדיוק אותו כיוון, בלי לפתור מערכת.</div>
+<div class="box fix"><b>שתי הערות שלי</b>
+<ul>
+<li><b>זווית בין ישרים היא תמיד חדה.</b> לישר אין "קדימה" ו"אחורה", אז אפשר להפוך את וקטור הכיוון. אם יוצא $\cos\alpha\lt0$, לוקחים ערך מוחלט: $\cos\alpha=\frac{|\vec v\cdot\vec w|}{|\vec v||\vec w|}$. כאן יצא חיובי, אז זה לא שינה.</li>
+<li><b>הישרים האלה בכלל לא נפגשים.</b> מציבים את ישר (I) במשוואות של (II): $2(1+2t)-(-2+t)+3(-5+3t)=12t-11=1$ נותן $t=1$, אבל $5(1+2t)+4(-2+t)-(-5+3t)=11t+2=7$ נותן $t=\frac5{11}$. אין $t$ משותף, והכיוונים לא מקבילים. ישרים כאלה נקראים <b>מצטלבים</b> (skew). גם להם מגדירים זווית: לפי וקטורי הכיוון.</li>
+</ul></div>
+<div class="tool"><b>מחשבון: זווית בין שני ישרים לפי וקטורי הכיוון</b>
+<div class="vec"><span class="tea">a₁</span> = ( <input type="number" id="a1x" value="2"> , <input type="number" id="a1y" value="1"> , <input type="number" id="a1z" value="3"> )</div>
+<div class="vec"><span class="org">a₂</span> = ( <input type="number" id="a2x" value="-11"> , <input type="number" id="a2y" value="17"> , <input type="number" id="a2z" value="13"> )</div>
+<p class="out" id="angOut"></p></div>
+<div class="box rule"><b>הכלל לזכור</b>ישר שנתון כשני מישורים: פותרים את המערכת עם משתנה חופשי (הוא $t$), או מחשבים $\vec n_1\times\vec n_2$. הזווית: $\cos\alpha=\frac{|\vec a_1\cdot\vec a_2|}{|\vec a_1||\vec a_2|}$.</div>
+<div class="quiz"><div class="qt">שאלות על סעיף 3</div>
+<div class="qq" data-a="0"><p class="q">בפתרון של ישר (II), מה תפקיד המשתנה $z$?</p><ol><li>המשתנה החופשי, שהופך לפרמטר $t$</li><li>הוא תמיד שווה 0, ולכן מוחקים אותו</li><li>הוא הנורמל של המישור השני במערכת</li><li>הוא שווה ל-13, המכנה של כל השברים</li></ol><p class="h">רמז: מה כתוב בסוף, ליד $z\in\mathbb R$?</p><p class="e">נכון. כל $z$ ממשי נותן נקודה אחרת על הישר.</p></div>
+<div class="qq" data-a="2"><p class="q">למה מותר להחליף את $\left(-\frac{11}{13},\frac{17}{13},1\right)$ ב-$(-11,17,13)$?</p><ol><li>כי שני הווקטורים באותו אורך בדיוק</li><li>כי כך הנקודה על הישר לא משתנה</li><li>כי כפל ב-13 לא משנה את הכיוון</li><li>כי 13 הוא המקדם של $x$ במשוואה</li></ol><p class="h">רמז: על מה תלויה הזווית?</p><p class="e">נכון. הזווית תלויה רק בכיוון, והכפל משנה רק את האורך.</p></div>
+<div class="qq" data-a="1"><p class="q">מה המכפלה הסקלרית $(2,1,3)\cdot(-11,17,13)$?</p><ol><li>$-34$, כי $-22-17+39$</li><li>$34$, כי $-22+17+39$</li><li>$56$, כי $22+17+39$ בלי סימנים</li><li>$(-22,17,39)$, וקטור של המכפלות</li></ol><p class="h">רמז: $2\cdot(-11)=-22$, $1\cdot17=17$, $3\cdot13=39$.</p><p class="e">נכון. ומכפלה סקלרית היא מספר, לא וקטור.</p></div>
+<div class="qq" data-a="3"><p class="q">אם בחישוב יוצא $\cos\alpha=-0.5$ בין וקטורי הכיוון, מה הזווית בין הישרים?</p><ol><li>$120^\circ$, כי $\arccos(-0.5)=120^\circ$</li><li>$-60^\circ$, כי הקוסינוס שלילי</li><li>$30^\circ$, כי זה המשלים של $60^\circ$ ל-$90^\circ$</li><li>$60^\circ$, כי לוקחים ערך מוחלט</li></ol><p class="h">רמז: אפשר להפוך את וקטור הכיוון של ישר.</p><p class="e">נכון. $180^\circ-120^\circ=60^\circ$. הזווית בין ישרים חדה.</p></div>
+<div class="qq" data-a="0"><p class="q">איך אפשר לקבל את הכיוון של ישר (II) בלי לפתור את המערכת?</p><ol><li>במכפלה וקטורית של שני הנורמלים</li><li>בחיבור של שני הנורמלים זה לזה</li><li>במכפלה סקלרית של שני הנורמלים</li><li>בחיסור של המשוואה הראשונה מהשנייה</li></ol><p class="h">רמז: צריך וקטור ניצב לשני הנורמלים.</p><p class="e">נכון. $\vec n_1\times\vec n_2=(-11,17,13)$.</p></div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="sec" id="s4" data-short="מטריקה (מרחק)">
+<h2>טופולוגיה ב-ℝⁿ: מטריקה (מרחק)</h2>
+<p>נושא חדש. "טופולוגיה" = לימוד של "קרוב" ו"רחוק", "בפנים" ו"על הקצה". כדי לדבר על זה צריך קודם להגדיר <span class="rus">מרחק</span>. מטריקה היא כלל שנותן מרחק בין כל שני איברים.</p>
+<div class="box mine"><b>מה זו מטריקה? (עם מספרים) — הדוגמה שלי</b>
+<ol>
+<li>שלב 1 – על הישר ℝ: המרחק בין 3 ל-7 הוא $\class{rus}{d(3,7)}=|3-7|=4$. וגם $d(7,3)=4$.</li>
+<li>שלב 2 – במישור ℝ²: המרחק בין $(1,2)$ ל-$(4,6)$ הוא $\sqrt{3^2+4^2}=5$ (פיתגורס).</li>
+<li>שלב 3 – כל מרחק "סביר" מקיים שלושה דברים: (1) מרחק 0 רק מעצמך; (2) מ-A ל-B כמו מ-B ל-A; (3) עקיפה דרך נקודה שלישית לא מקצרת את הדרך.</li>
+<li>שלב 4 – בדיקת (3) במספרים: $x=0$, $y=5$, $z=2$. ישר: $d(0,2)=2$. דרך 5: $d(0,5)+d(5,2)=5+3=8$. ו-$2\le8$ ✓.</li>
+<li>שלב 5 – מטריקה = כל פונקציה שמקיימת את שלושת הכללים, גם אם היא לא "סרגל" רגיל (ראו דוגמה ג׳).</li>
+</ol></div>
+<div class="box rule"><b>ההגדרה מהמחברת (מטריקה)</b>תהא $X\ne\emptyset$ קבוצה כלשהי, ותהא $\class{rus}{d}:X\times X\to\mathbb R_{\ge0}$ פונקציה. נאמר ש-$d$ מטריקה על $X$, ו-$(X,d)$ <b>מרחב מטרי</b>, אם:
+<ol>
+<li>$d(x,y)=0$ אם ורק אם $x=y$.</li>
+<li>סימטריה: $d(x,y)=d(y,x)$.</li>
+<li>אי-שוויון המשולש: לכל $x,y,z\in X$ מתקיים $d(x,z)\le d(x,y)+d(y,z)$.</li>
+</ol></div>
+<div class="box terms"><b>מילים וסימנים</b>
+<ul>
+<li>$X\times X$: כל הזוגות $(x,y)$ של איברים מ-$X$. הפונקציה מקבלת זוג ומחזירה מספר.</li>
+<li>$\mathbb R_{\ge0}$: מספרים ממשיים אי-שליליים. מרחק אף פעם לא שלילי.</li>
+<li>$\sup$: החסם העליון הקטן ביותר. בקטע סגור עם פונקציה רציפה זה פשוט המקסימום.</li>
+<li>"מטריקה אוקלידית": המרחק הרגיל עם פיתגורס.</li>
+</ul></div>
+<div class="tw"><table><tr><th>דוגמה מהמחברת</th><th>הקבוצה X</th><th>המרחק</th><th>מספרים (שלי)</th></tr>
+<tr><td>א׳</td><td>ℝ</td><td>$d(x,y)=|x-y|$</td><td>$d(3,7)=4$</td></tr>
+<tr><td>ב׳ (אוקלידית)</td><td>ℝⁿ</td><td>$d(x,y)=\sqrt{\sum_{i=1}^n(x_i-y_i)^2}$</td><td>$d((1,2),(4,6))=5$</td></tr>
+<tr><td>ג׳</td><td>הפונקציות החסומות על $S\subseteq\mathbb R$</td><td>$d(f,g)=\sup_{x\in S}|f(x)-g(x)|$</td><td>$S=[0,1]$, $f=x$, $g=x^2$: $d=\frac14$</td></tr>
+</table></div>
+<div class="box mine"><b>דוגמה ג׳ עם מספרים (שלי)</b>כאן ה"נקודות" הן <b>פונקציות</b>. המרחק בין שתי פונקציות = הפער האנכי הכי גדול ביניהן. $f(x)=x$, $g(x)=x^2$ על $[0,1]$: הפער $x-x^2$. ב-$x=0.5$: $0.5-0.25=0.25$, וזה המקסימום (נגזרת $1-2x=0$). לכן $\class{rus}{d(f,g)}=\frac14$.</div>
+<div class="tool"><b>המחשה 1: אי-שוויון המשולש במישור</b>
+<p>$x=(0,0)$ ו-$z=(4,0)$ קבועים. הזיזו את $y$:</p>
+<label for="s4a">$y_1$:</label><input type="range" id="s4a" min="-1" max="5" step="0.1" value="2">
+<label for="s4b">$y_2$:</label><input type="range" id="s4b" min="-2" max="3" step="0.1" value="1.5">
+<svg id="s4svg" viewBox="0 0 400 220" role="img" aria-label="שלוש נקודות ומרחקים ביניהן"></svg>
+<p class="out" id="s4out"></p></div>
+<div class="tool"><b>המחשה 2: מרחק בין פונקציות (דוגמה ג׳)</b>
+<p>$f(x)=x$ ו-$g(x)=x^k$ על $[0,1]$. הזיזו את $k$:</p>
+<label for="s4k">$k$:</label><input type="range" id="s4k" min="1" max="10" step="0.5" value="2">
+<svg id="s4fsvg" viewBox="0 0 400 220" role="img" aria-label="שתי פונקציות והפער המקסימלי ביניהן"></svg>
+<p class="out" id="s4fout"></p></div>
+<div class="box rule"><b>הכלל לזכור</b>מטריקה = פונקציית מרחק עם 3 כללים: אפס רק מעצמך, סימטריה, ואי-שוויון המשולש. ה"נקודות" יכולות להיות מספרים, וקטורים או אפילו פונקציות.</div>
+<div class="quiz"><div class="qt">שאלות על סעיף 4</div>
+<div class="qq" data-a="3"><p class="q">מה המרחק האוקלידי בין $(1,1,1)$ ל-$(3,2,3)$?</p><ol><li>$5$, כי $2+1+2$</li><li>$9$, כי $4+1+4$ בלי שורש</li><li>$\sqrt5$, כי $2^2+1$ בלבד</li><li>$3$, כי $\sqrt{4+1+4}$</li></ol><p class="h">רמז: הפרשים $2,1,2$. ריבועים, סכום, שורש.</p><p class="e">נכון. $\sqrt9=3$.</p></div>
+<div class="qq" data-a="1"><p class="q">על ℝ נגדיר $d(x,y)=(x-y)^2$. האם זו מטריקה?</p><ol><li>כן, כי היא אי-שלילית וסימטרית</li><li>לא, כי אי-שוויון המשולש נכשל</li><li>לא, כי $d(x,x)$ לא יוצא 0</li><li>כן, כי היא ריבוע של מטריקה</li></ol><p class="h">רמז: נסו $x=0$, $y=1$, $z=2$.</p><p class="e">נכון. $d(0,2)=4$, אבל $d(0,1)+d(1,2)=1+1=2$, ו-$4\gt2$.</p></div>
+<div class="qq" data-a="0"><p class="q">במטריקה של דוגמה ג׳, מה המרחק בין $f(x)=x$ ל-$g(x)=0$ על $S=[0,1]$?</p><ol><li>1, כי הפער הכי גדול הוא ב-$x=1$</li><li>$\frac12$, כי זה השטח בין הגרפים</li><li>0, כי ב-$x=0$ שתי הפונקציות שוות</li><li>$\frac14$, כמו בדוגמה עם $x^2$ בדיוק</li></ol><p class="h">רמז: $\sup|x-0|$ על $[0,1]$.</p><p class="e">נכון. זה sup, לא אינטגרל ולא מינימום.</p></div>
+<div class="qq" data-a="2"><p class="q">מה אומר אי-שוויון המשולש במילים?</p><ol><li>שהמרחק מ-$x$ ל-$y$ שווה למרחק מ-$y$ ל-$x$</li><li>שמרחק אפס מתקבל רק מנקודה אל עצמה</li><li>שעקיפה דרך נקודה שלישית לא מקצרת</li><li>שסכום שלוש הזוויות במשולש הוא $180^\circ$</li></ol><p class="h">רמז: $d(x,z)\le d(x,y)+d(y,z)$.</p><p class="e">נכון. האפשרויות הראשונה והשנייה הן כללים 2 ו-1.</p></div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="sec" id="s5" data-short="קבוצה פתוחה">
+<h2>קבוצה פתוחה</h2>
+<div class="box mine"><b>מה זו קבוצה פתוחה? (עם מספרים) — הדוגמה שלי</b>
+<ol>
+<li>שלב 1 – הקבוצה $\class{ind}{A=(0,1)}$ על הישר. נבחר נקודה $x=0.2$.</li>
+<li>שלב 2 – האם אפשר "לנשום" סביבה? כדור ברדיוס $\class{sky}{r=0.2}$ סביבה הוא הקטע $(0,\ 0.4)$. הוא כולו בתוך $A$ ✓.</li>
+<li>שלב 3 – נקודה קרובה לקצה, $x=0.9$: רדיוס $\class{sky}{r=0.1}$ נותן $(0.8,\ 1)$, גם בפנים ✓. ככל שמתקרבים לקצה, הרדיוס קטן, אבל תמיד יש רדיוס חיובי.</li>
+<li>שלב 4 – הכלל: $\class{sky}{r=\min(x,\ 1-x)}$ = המרחק לקצה הקרוב. לכל $x$ בתוך $(0,1)$ זה מספר חיובי. לכן $(0,1)$ <span class="eme">פתוחה</span>.</li>
+<li>שלב 5 – עכשיו $[0,1)$: בנקודה $x=0$ כל כדור $(-r,r)$ מכיל מספרים שליליים, שלא בקבוצה. לכן $[0,1)$ <span class="bur">לא פתוחה</span>.</li>
+</ol></div>
+<div class="box rule"><b>ההגדרה מהמחברת (קבוצה פתוחה)</b>יהא $(\mathbb R^n,d)$ מרחב מטרי. $\class{ind}{A}\subseteq\mathbb R^n$ <b>פתוחה</b> אם לכל $x\in A$ קיים $r\gt0$ כך ש-
+<div class="disp">$\class{sky}{B_r(x)}=\{y\in\mathbb R^n\mid \class{rus}{d(x,y)}\lt r\}\subseteq \class{ind}{A}$</div>
+(הכדור הפתוח ברדיוס $r$ סביב $x$ מוכל ב-$A$).</div>
+<div class="box terms"><b>מילים וסימנים</b>
+<ul>
+<li>$B_r(x)$ = "כדור" = כל הנקודות שמרחקן מ-$x$ קטן מ-$r$. ב-ℝ זה קטע $(x-r,x+r)$, ב-ℝ² עיגול בלי השפה, ב-ℝ³ כדור ממש.</li>
+<li>$\subseteq$ = "מוכל ב-": כל איבר של הקבוצה השמאלית שייך גם לימנית.</li>
+<li>"לכל $x$ קיים $r$": ה-$r$ יכול להיות שונה לכל נקודה. רק צריך שיהיה חיובי.</li>
+</ul></div>
+<div class="box fix"><b>הערה קטנה שלי על הציור במחברת</b>ליד ההגדרה יש ציור של $(0,1)$ ו-$x$ בתוכו, וכתוב $r=\frac{x+1}2$. זה לא רדיוס טוב: ב-$x=0.5$ יוצא $r=0.75$, והכדור $(-0.25,\ 1.25)$ יוצא מהקבוצה. הרדיוס הנכון: $r=\min(x,1-x)$ (או כל מספר חיובי קטן ממנו). אולי הכוונה הייתה ש-$\frac{x+1}2$ היא <b>נקודה</b> באמצע בין $x$ ל-1.</div>
+<div class="tool"><b>המחשה: כדור סביב $x$ בתוך $(0,1)$</b>
+<label for="s5x">הנקודה $x$:</label><input type="range" id="s5x" min="0.02" max="0.98" step="0.01" value="0.5">
+<div class="row"><label for="s5m">רדיוס:</label><select id="s5m"><option value="0">r = min(x, 1−x) (נכון)</option><option value="1">r = (x+1)/2 (מהציור)</option></select></div>
+<svg id="s5svg" viewBox="0 0 400 110" role="img" aria-label="ציר מספרים עם הקטע 0 עד 1 וכדור סביב x"></svg>
+<p class="verdict" id="s5v"></p></div>
+<h3>תרגיל מהמחברת: האם $A=\{(x,y)\in\mathbb R^2\mid x=y\}$ פתוחה?</h3>
+<p>$A$ הוא הישר $y=x$ במישור. התשובה: <span class="bur">לא</span>. ההוכחה בדרך השלילה.</p>
+<div class="box mine"><b>הרעיון במספרים (שלי)</b>נבחר $r=0.4$. הכדור סביב $(1,1)$ הוא עיגול ברדיוס $0.4$. הנקודה $(1,\ 1.2)$ נמצאת בעיגול (מרחק $0.2$), אבל $1\ne1.2$, אז היא לא על הישר. לכל $r$ אותו דבר עם $(1,\ 1+\frac r2)$. עיגול "שמן" לא נכנס בתוך קו "דק".</div>
+<div class="sim"><div class="st-title">סימולציה: ההוכחה מהמחברת</div>
+<ol class="map"><li>1. הנחה</li><li>2. נקודה בכדור</li><li>3. סתירה</li></ol>
+<div class="steps">
+<div class="step" data-m="0"><div class="f" dir="rtl">נניח בשלילה ש-$\class{ind}{A}$ פתוחה. $(1,1)\in A$</div><div class="x">"נניח בשלילה". הנקודה $(1,1)$ על הישר כי $x=y=1$.</div><div class="st"><span><i>הנחה</i>פתוחה</span></div></div>
+<div class="step" data-m="0"><div class="f">$\exists\, r\gt0:\ \ \class{sky}{B_r(1,1)}\subseteq \class{ind}{A}$</div><div class="x">זו ההגדרה של פתוחה, מופעלת על הנקודה $(1,1)$.</div><div class="st"><span><i>r</i>חיובי</span></div></div>
+<div class="step" data-m="1"><div class="f">$d\big((1,1),\ (1,1+\tfrac r2)\big)=\tfrac r2\lt r\ \Rightarrow\ (1,1+\tfrac r2)\in \class{sky}{B_r(1,1)}$</div><div class="x">הנקודה זזה רק למעלה, בחצי רדיוס. לכן היא בתוך הכדור.</div><div class="st"><span><i>נקודה</i>$(1,1+\frac r2)$</span></div></div>
+<div class="step" data-m="1"><div class="f">$(1,1+\tfrac r2)\in \class{ind}{A}$</div><div class="x">כי הנחנו שכל הכדור בתוך $A$.</div><div class="st"><span><i>מסקנה</i>על הישר</span></div></div>
+<div class="step" data-m="2"><div class="f">$1=1+\tfrac r2\ \Rightarrow\ r=0$</div><div class="x">נקודה על הישר מקיימת $x=y$.</div><div class="st"><span><i>r</i>0</span></div></div>
+<div class="step" data-m="2"><div class="f" dir="rtl"><span class="ans"><span class="bur">סתירה</span> ל-$r\gt0$, ולכן $A$ לא פתוחה</span></div><div class="x">ההנחה הובילה לשטות, אז היא לא נכונה.</div><div class="st"><span><i>A</i>לא פתוחה</span></div></div>
+</div></div>
+<div class="tool"><b>המחשה: עיגול סביב $(1,1)$ והישר $y=x$</b>
+<label for="s5r">הרדיוס $r$:</label><input type="range" id="s5r" min="0.05" max="1" step="0.05" value="0.4">
+<svg id="s5bsvg" viewBox="0 0 300 260" role="img" aria-label="הישר y=x ועיגול סביב 1,1"></svg>
+<p class="out" id="s5bout"></p></div>
+<div class="box rule"><b>הכלל לזכור</b>פתוחה = כל נקודה יכולה "לנשום": יש סביבה כדור קטן שכולו בפנים. כדי להראות ש<b>לא</b> פתוחה, מספיקה נקודה אחת שכל כדור סביבה "דולף" החוצה.</div>
+<div class="quiz"><div class="qt">שאלות על סעיף 5</div>
+<div class="qq" data-a="2"><p class="q">ב-$A=(0,1)$, איזה רדיוס עובד בנקודה $x=0.7$?</p><ol><li>$0.7$, כי זה המרחק מהנקודה 0</li><li>$0.85$, כי זה $\frac{x+1}2$</li><li>$0.3$, כי זה המרחק לקצה הקרוב</li><li>$1$, כי זה האורך של הקטע כולו</li></ol><p class="h">רמז: $\min(0.7,\ 0.3)$.</p><p class="e">נכון. הכדור $(0.4,\ 1)$ בפנים. גם כל רדיוס קטן יותר עובד.</p></div>
+<div class="qq" data-a="0"><p class="q">למה $[0,1)$ לא פתוחה?</p><ol><li>כי כל כדור סביב 0 מכיל מספרים שליליים</li><li>כי 1 לא שייך לקבוצה, ולכן חסרה נקודה</li><li>כי אין לה נקודות פנימיות בכלל</li><li>כי היא חסומה, וקבוצה חסומה לא פתוחה</li></ol><p class="h">רמז: איזו נקודה בקבוצה "על הקצה"?</p><p class="e">נכון. הנקודה 0 שייכת לקבוצה, אבל לא יכולה "לנשום".</p></div>
+<div class="qq" data-a="3"><p class="q">בהוכחה שהישר $y=x$ לא פתוח, למה $(1,1+\frac r2)$ בכדור $B_r(1,1)$?</p><ol><li>כי היא על הישר $y=x$ כמו $(1,1)$</li><li>כי המרחק שלה מ-$(1,1)$ שווה בדיוק ל-$r$</li><li>כי ה-$x$ שלה שווה ל-1 כמו המרכז</li><li>כי המרחק שלה מ-$(1,1)$ הוא $\frac r2\lt r$</li></ol><p class="h">רמז: הכדור הוא כל מה שמרחקו קטן מ-$r$.</p><p class="e">נכון. ($r$ בדיוק לא מספיק: הכדור פתוח, "קטן ממש".)</p></div>
+<div class="qq" data-a="1"><p class="q">האם הקבוצה $\{(x,y)\mid x^2+y^2\lt1\}$ (עיגול בלי השפה) פתוחה?</p><ol><li>לא, כי יש לה שפה מעגלית</li><li>כן, כי $r=1-\sqrt{x^2+y^2}$ עובד בכל נקודה</li><li>לא, כי היא חסומה בתוך ריבוע</li><li>כן, כי היא מכילה את הראשית $(0,0)$</li></ol><p class="h">רמז: מה המרחק מנקודה בפנים עד המעגל?</p><p class="e">נכון. זה הכדור הפתוח $B_1(0,0)$ עצמו.</p></div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="sec" id="s6" data-short="קבוצה סגורה">
+<h2>קבוצה סגורה</h2>
+<div class="box rule"><b>ההגדרה מהמחברת (קבוצה סגורה)</b>$\class{ind}{A}\subseteq\mathbb R^n$ <b>סגורה</b> אם $\class{stl}{A^c}=\mathbb R^n\setminus A$ (המשלים של $A$) פתוחה.<br>באופן שקול: $A$ סגורה אם היא מכילה את כל <span class="nav">נקודות ההצטברות</span> שלה.<br><span class="nav">נקודת הצטברות</span>: $x\in\mathbb R^n$ היא נקודת הצטברות של $A$ אם לכל $\varepsilon\gt0$ הכדור $B_\varepsilon(x)$ מכיל נקודה של $A$ ששונה מ-$x$.</div>
+<div class="box mine"><b>מה זו נקודת הצטברות? (עם מספרים) — הדוגמה שלי</b>
+<ol>
+<li>שלב 1 – $\class{ind}{A=[0,1)}$ והנקודה $\class{nav}{1}$ (לא בקבוצה).</li>
+<li>שלב 2 – $\varepsilon=0.1$: הכדור $(0.9,\ 1.1)$ מכיל את $0.95\in A$ ✓.</li>
+<li>שלב 3 – $\varepsilon=0.001$: הכדור $(0.999,\ 1.001)$ מכיל את $0.9995\in A$ ✓. לכל $\varepsilon$ יש כזו: $1-\frac\varepsilon2$.</li>
+<li>שלב 4 – לכן 1 נקודת הצטברות של $A$, אבל $1\notin A$. מסקנה: $A$ <span class="bur">לא סגורה</span>. (זו בדיוק הדוגמה במחברת.)</li>
+<li>שלב 5 – בדיקה דרך המשלים: $\class{stl}{A^c}=(-\infty,0)\cup[1,\infty)$. בנקודה $1\in A^c$, כל כדור מכיל את $0.99\ldots\in A$. אז $A^c$ לא פתוחה, ושוב $A$ לא סגורה. שתי ההגדרות מסכימות.</li>
+</ol></div>
+<div class="box terms"><b>מילים וסימנים</b>
+<ul>
+<li>$A^c$ או $\mathbb R^n\setminus A$ = המשלים: כל מה ש<b>לא</b> ב-$A$.</li>
+<li>"שונה מ-$x$" חשוב: נקודה בודדת $\{5\}$: הכדור סביב 5 מכיל את 5 עצמו, אבל אף נקודה אחרת של הקבוצה. לכן 5 <b>לא</b> נקודת הצטברות של $\{5\}$.</li>
+</ul></div>
+<div class="box fix"><b>הערה קטנה שלי על המחברת</b>
+<ul>
+<li>במחברת כתוב "נקודות ההצטברות (שפה)", כאילו זה אותו דבר. זה לא בדיוק: ב-$[0,1]$ הנקודה $0.5$ היא נקודת הצטברות אבל לא נקודת שפה. וב-$\{5\}$ הנקודה 5 היא נקודת שפה אבל לא נקודת הצטברות. בכל זאת שני המשפטים נכונים: "סגורה ⇔ מכילה את כל נקודות ההצטברות" וגם "סגורה ⇔ מכילה את כל נקודות השפה" (כמו בהרצאה 12).</li>
+<li>"לא פתוחה" לא אומר "סגורה". $[0,1)$ לא זה ולא זה, ו-ℝⁿ היא גם וגם.</li>
+</ul></div>
+<div class="tool"><b>המחשה: האם $p$ נקודת הצטברות?</b>
+<div class="row"><label for="s6set">קבוצה:</label><select id="s6set" dir="ltr"><option value="0">[0,1)</option><option value="1">[0,1]</option><option value="2">(0,1)</option><option value="3">{0.5}</option><option value="4">{1, 1/2, 1/3, 1/4, ...}</option></select></div>
+<label for="s6p">הנקודה $p$:</label><input type="range" id="s6p" min="-0.4" max="1.4" step="0.01" value="1">
+<label for="s6e">$\varepsilon$:</label><input type="range" id="s6e" min="0.01" max="0.4" step="0.01" value="0.1">
+<svg id="s6svg" viewBox="0 0 400 110" role="img" aria-label="ציר מספרים עם הקבוצה, הנקודה p והכדור"></svg>
+<p class="verdict" id="s6v"></p></div>
+<h3>תרגיל מהמחברת: $\{x\}$ סגורה</h3>
+<p>יהא $(\mathbb R^n,d)$ מרחב מטרי. הוכיחו שלכל $x\in\mathbb R^n$ הקבוצה $\{x\}$ (נקודה אחת) סגורה. ההוכחה: נוכיח שהמשלים $\class{stl}{\{x\}^c}$ פתוח.</p>
+<div class="box mine"><b>הרעיון במספרים (שלי)</b>$x=(0,0)$ ו-$y=(3,4)$. המרחק $d(x,y)=5$. ניקח $\class{sky}{r=2.5}$. העיגול סביב $(3,4)$ ברדיוס 2.5 לא מגיע לראשית (הוא מגיע רק למרחק 2.5 ממנה). אז כל העיגול בתוך המשלים.</div>
+<div class="sim"><div class="st-title">סימולציה: ההוכחה ש-$\{x\}$ סגורה</div>
+<ol class="map"><li>1. מה מוכיחים</li><li>2. בוחרים r</li><li>3. בודקים</li></ol>
+<div class="steps">
+<div class="step" data-m="0"><div class="f" dir="rtl">$\{x\}$ סגורה ⇔ $\class{stl}{\{x\}^c}$ פתוחה</div><div class="x">זו ההגדרה של סגורה. אז מספיק להראות שהמשלים פתוח.</div><div class="st"><span><i>מטרה</i>המשלים פתוח</span></div></div>
+<div class="step" data-m="0"><div class="f">$y\in \class{stl}{\{x\}^c}\ \iff\ y\ne x$</div><div class="x">ניקח נקודה כלשהי במשלים. צריך למצוא לה כדור שכולו במשלים, כלומר כדור שלא מכיל את $x$.</div><div class="st"><span><i>y</i>$\ne x$</span></div></div>
+<div class="step" data-m="1"><div class="f">$r=\frac{\class{rus}{d(x,y)}}{2}\gt0$</div><div class="x">$d(x,y)\gt0$ כי $y\ne x$ (כלל 1 של מטריקה!). חצי ממנו גם חיובי. במספרים: $r=2.5$.</div><div class="st"><span><i>r</i>$\frac{d(x,y)}2$</span></div></div>
+<div class="step" data-m="2"><div class="f">$d(y,x)=2r\ \gt\ r\ \Rightarrow\ x\notin \class{sky}{B_r(y)}$</div><div class="x">הכדור כולל רק נקודות במרחק קטן מ-$r$ מ-$y$, ו-$x$ רחוקה יותר.</div><div class="st"><span><i>x בכדור?</i>לא</span></div></div>
+<div class="step" data-m="2"><div class="f" dir="rtl"><span class="ans">$\class{sky}{B_r(y)}\subseteq \class{stl}{\{x\}^c}$, ולכן $\{x\}$ סגורה</span></div><div class="x">לכל $y$ במשלים מצאנו כדור בתוך המשלים, אז המשלים פתוח. (גם $r=d(x,y)$ עצמו עובד, כי הכדור פתוח. החצי נותן מרווח ביטחון.)</div><div class="st"><span><i>{x}</i>סגורה</span></div></div>
+</div></div>
+<div class="box rule"><b>הכלל לזכור</b>סגורה = המשלים פתוח = מכילה את כל נקודות ההצטברות שלה. כדי להראות ש<b>לא</b> סגורה, מספיקה נקודת הצטברות אחת שלא בקבוצה.</div>
+<div class="quiz"><div class="qt">שאלות על סעיף 6</div>
+<div class="qq" data-a="1"><p class="q">מה המשלים של $[0,1)$ ב-ℝ?</p><ol><li>$(0,1]$, כי הופכים את סוגי הסוגריים</li><li>$(-\infty,0)\cup[1,\infty)$</li><li>$(-\infty,0]\cup(1,\infty)$</li><li>$[1,\infty)$ בלבד, כי לפני 0 אין מספרים</li></ol><p class="h">רמז: 0 בקבוצה, 1 לא בקבוצה.</p><p class="e">נכון. 1 שייך למשלים, 0 לא.</p></div>
+<div class="qq" data-a="3"><p class="q">האם 5 נקודת הצטברות של הקבוצה $\{5\}$?</p><ol><li>כן, כי כל כדור סביב 5 מכיל את 5</li><li>כן, כי 5 נמצאת בתוך הקבוצה</li><li>לא, כי 5 נמצאת בתוך הקבוצה</li><li>לא, כי אין בכדור נקודה אחרת שלה</li></ol><p class="h">רמז: בהגדרה צריך נקודה "ששונה מ-$x$".</p><p class="e">נכון. 5 היא נקודה מבודדת.</p></div>
+<div class="qq" data-a="0"><p class="q">בהוכחה ש-$\{x\}$ סגורה, למה $r=\frac{d(x,y)}2$ חיובי?</p><ol><li>כי $y\ne x$, ולכן $d(x,y)\gt0$</li><li>כי מרחק תמיד גדול מ-1</li><li>כי $d$ סימטרית: $d(x,y)=d(y,x)$</li><li>כי $x$ ו-$y$ שניהם במשלים</li></ol><p class="h">רמז: כלל 1 של מטריקה.</p><p class="e">נכון. מרחק 0 רק מנקודה לעצמה.</p></div>
+<div class="qq" data-a="2"><p class="q">הקבוצה $\{1,\frac12,\frac13,\frac14,\dots\}$. האם היא סגורה?</p><ol><li>כן, כי כל איבר בה הוא נקודה בודדת</li><li>כן, כי היא חסומה בין 0 ל-1</li><li>לא, כי 0 נקודת הצטברות שלא בקבוצה</li><li>לא, כי 1 נקודת הצטברות שלא בקבוצה</li></ol><p class="h">רמז: נסו את המחשה עם $p=0$.</p><p class="e">נכון. בכל כדור סביב 0 יש $\frac1n$ קטן מספיק.</p></div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="sec" id="s7" data-short="חסומה וקומפקטית">
+<h2>קבוצה חסומה וקבוצה קומפקטית</h2>
+<div class="box rule"><b>ההגדרות מהמחברת</b>
+<ul>
+<li><b>חסומה:</b> $A\subseteq\mathbb R^n$ חסומה אם קיים $r\gt0$ כך שלכל $s,t\in A$ מתקיים $\class{rus}{d(s,t)}\lt r$. אינטואיטיבית: $A$ חסומה אם אפשר להכיל אותה בתוך כדור ברדיוס סופי.</li>
+<li><b>קומפקטית:</b> $A\subseteq\mathbb R^n$ קומפקטית אם היא <b>סגורה וחסומה</b>.</li>
+</ul></div>
+<div class="box mine"><b>מה זו חסומה? (עם מספרים) — הדוגמה שלי</b>
+<ol>
+<li>שלב 1 – העיגול הסגור $A=\{x^2+y^2\le4\}$ (רדיוס 2).</li>
+<li>שלב 2 – שתי הנקודות הכי רחוקות בו: $(2,0)$ ו-$(-2,0)$, מרחק 4. כל זוג אחר קרוב יותר.</li>
+<li>שלב 3 – אז $r=5$ עובד: כל המרחקים $\le4\lt5$. <span class="eme">חסומה</span>.</li>
+<li>שלב 4 – הקרן $[0,\infty)$: המרחק בין 0 ל-$N$ הוא $N$, וזה גדל בלי סוף. אין $r$ שעובד. <span class="bur">לא חסומה</span>.</li>
+<li>שלב 5 – העיגול הסגור גם סגור (מכיל את השפה). סגור + חסום = <span class="eme">קומפקטי</span>.</li>
+</ol></div>
+<div class="tw"><table><tr><th></th><th>חסומה</th><th>לא חסומה</th></tr>
+<tr><th>סגורה</th><td><span class="eme">קומפקטית</span>: $[0,1]$, יחידון $\{x\}$</td><td>$[0,\infty)$ ב-ℝ, הישר $\{x=y\}$ ב-ℝ²</td></tr>
+<tr><th>לא סגורה</th><td>$(0,1)$</td><td>$(0,\infty)$</td></tr>
+</table></div>
+<div class="box fix"><b>הערות קטנות שלי</b>
+<ul>
+<li>בשורה האחרונה במחברת כתוב "$A=\{(x,y)\mid x=y\}$, $[0,\infty)$ ב-ℝ". הכוונה: $[0,\infty)$ היא ב-ℝ, והישר $x=y$ הוא ב-ℝ². הישר סגור (המשלים שלו, שני חצאי מישור, פתוח) ולא חסום.</li>
+<li>"קומפקטית = סגורה וחסומה" נכון ב-ℝⁿ עם המרחק הרגיל (משפט היינה-בורל). במרחבים מטריים אחרים (כמו מרחב הפונקציות בדוגמה ג׳) יש הגדרה כללית יותר, ושם זה לא תמיד שקול. בקורס הזה עובדים ב-ℝⁿ, אז ההגדרה מהמחברת מספיקה.</li>
+</ul></div>
+<div class="tool"><b>מסווג: סגורה? חסומה? קומפקטית?</b>
+<div class="row"><label for="s7s">קבוצה:</label><select id="s7s"></select></div>
+<p class="verdict" id="s7v"></p><p id="s7why"></p></div>
+<div class="box rule"><b>הכלל לזכור</b>קומפקטית = סגורה <b>וגם</b> חסומה. חסר אחד מהם? לא קומפקטית.</div>
+<p><b>אנלוגיה:</b> חסומה = אפשר לסגור את הקבוצה בתוך קופסה. סגורה = הקבוצה כוללת את הקירות של עצמה. קומפקטית = שני הדברים: קופסה סגורה היטב.</p>
+<div class="quiz"><div class="qt">שאלות על סעיף 7</div>
+<div class="qq" data-a="3"><p class="q">האם $(0,1)$ קומפקטית?</p><ol><li>כן, כי היא חסומה בין 0 ל-1</li><li>כן, כי היא פתוחה וחסומה</li><li>לא, כי היא לא חסומה</li><li>לא, כי היא לא סגורה</li></ol><p class="h">רמז: 0 ו-1 הן נקודות הצטברות.</p><p class="e">נכון. חסומה, אבל לא מכילה את 0 ו-1.</p></div>
+<div class="qq" data-a="1"><p class="q">האם הישר $\{(x,y)\mid x=y\}$ קומפקטי?</p><ol><li>כן, כי הוא סגור וגם חסום</li><li>לא, כי הוא סגור אבל לא חסום</li><li>לא, כי הוא לא סגור ולא חסום</li><li>כן, כי הוא מוכל במישור ℝ²</li></ol><p class="h">רמז: המרחק בין $(0,0)$ ל-$(N,N)$.</p><p class="e">נכון. המרחק $N\sqrt2$ גדל בלי סוף.</p></div>
+<div class="qq" data-a="0"><p class="q">איזה $r$ מראה ש-$[-3,3]$ חסומה?</p><ol><li>$r=7$, כי כל המרחקים בה $\le6$</li><li>$r=3$, כי זה הקצה של הקטע</li><li>$r=6$, כי זה המרחק הכי גדול בדיוק</li><li>$r=1$, כי הקטע מכיל את 0</li></ol><p class="h">רמז: בהגדרה כתוב $d(s,t)\lt r$, קטן ממש.</p><p class="e">נכון. $d(-3,3)=6$, ו-$6\lt r$ צריך $r\gt6$.</p></div>
+<div class="qq" data-a="2"><p class="q">האם יחידון $\{x\}$ קומפקטי?</p><ol><li>לא, כי יחידון הוא קבוצה פתוחה</li><li>לא, כי אין בו נקודות הצטברות</li><li>כן, כי הוא סגור וחסום</li><li>כן, כי הוא פתוח וחסום</li></ol><p class="h">רמז: הוכחנו בסעיף 6 שהוא סגור.</p><p class="e">נכון. וכל המרחקים בו 0, אז חסום.</p></div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="sec" id="s8" data-short="סיכום">
+<h2>סיכום התרגול</h2>
+<div class="tw"><table><tr><th>נושא</th><th>מה לזכור</th><th>בתרגול</th></tr>
+<tr><td>מישור</td><td>$A(x-x_0)+B(y-y_0)+C(z-z_0)=0$, נורמל $(A,B,C)$</td><td>$Ax+By+Cz+D=0$</td></tr>
+<tr><td>ישר</td><td>$P_0+t\vec a$; קנונית $\frac{x-x_0}l=\frac{y-y_0}m=\frac{z-z_0}n$</td><td>שלוש הצגות</td></tr>
+<tr><td>זווית בין ישרים</td><td>$\cos\alpha=\frac{|\vec a_1\cdot\vec a_2|}{|\vec a_1||\vec a_2|}$</td><td><span class="ans">$\arccos\frac{34}{\sqrt{14}\sqrt{579}}\approx67.8^\circ$</span></td></tr>
+<tr><td>מטריקה</td><td>אפס רק מעצמך, סימטריה, אי-שוויון המשולש</td><td>$|x-y|$, אוקלידית, sup</td></tr>
+<tr><td>פתוחה</td><td>לכל $x\in A$ יש $B_r(x)\subseteq A$</td><td>הישר $x=y$ <span class="bur">לא</span> פתוח</td></tr>
+<tr><td>סגורה</td><td>המשלים פתוח ⇔ מכילה את נקודות ההצטברות</td><td>$\{x\}$ סגורה; $[0,1)$ לא</td></tr>
+<tr><td>חסומה / קומפקטית</td><td>בתוך כדור סופי / סגורה וחסומה</td><td>$[0,1]$ קומפקטית</td></tr>
+</table></div>
+<div class="quiz"><div class="qt">שאלות סיכום</div>
+<div class="qq" data-a="1"><p class="q">מישור דרך $(0,0,0)$ שמאונך לישר $(x,y,z)=t(1,2,3)$. מה המשוואה? (שלי)</p><ol><li>$x+2y+3z-1=0$, כי בוחרים $D=-1$</li><li>$x+2y+3z=0$, כי הכיוון הוא הנורמל</li><li>$3x+2y+z=0$, כי הופכים את הסדר</li><li>$x+y+z-6=0$, כי $1+2+3=6$ במשוואה</li></ol><p class="h">רמז: מישור מאונך לישר ⇒ הכיוון של הישר הוא הנורמל.</p><p class="e">נכון. $D=-(0+0+0)=0$.</p></div>
+<div class="qq" data-a="3"><p class="q">ישר שנתון כחיתוך המישורים $x+y=1$ ו-$z=2$. מה וקטור הכיוון? (שלי)</p><ol><li>$(1,1,0)$, כי זה הנורמל של המישור הראשון</li><li>$(0,0,1)$, כי זה הנורמל של המישור השני</li><li>$(1,1,1)$, כי זה סכום שני הנורמלים</li><li>$(1,-1,0)$, כי זה ניצב לשני הנורמלים</li></ol><p class="h">רמז: $(1,1,0)\times(0,0,1)$.</p><p class="e">נכון. המכפלה הווקטורית יוצאת $(1,-1,0)$.</p></div>
+<div class="qq" data-a="0"><p class="q">איזו קבוצה גם פתוחה וגם סגורה ב-ℝ?</p><ol><li>ℝ כולה</li><li>$[0,1]$</li><li>$(0,1)$</li><li>$\{0\}$</li></ol><p class="h">רמז: מה המשלים של ℝ?</p><p class="e">נכון. המשלים הוא $\emptyset$, שהיא פתוחה. וגם ℝ עצמה פתוחה. (גם $\emptyset$ היא כזו.)</p></div>
+<div class="qq" data-a="2"><p class="q">איזו קבוצה קומפקטית?</p><ol><li>$[0,\infty)$, כי היא סגורה</li><li>$(0,1]$, כי היא חסומה</li><li>$[2,5]$, כי היא סגורה וחסומה</li><li>$\{x\gt0\}$, כי היא מכילה רק חיוביים</li></ol><p class="h">רמז: צריך את שני התנאים.</p><p class="e">נכון. קטע סגור וסופי הוא הדוגמה הקלאסית.</p></div>
+<div class="qq" data-a="1"><p class="q">כדי להראות ש-$A$ <b>לא</b> פתוחה, מה מספיק?</p><ol><li>להראות שהמשלים של $A$ פתוח</li><li>נקודה אחת ב-$A$ שכל כדור סביבה יוצא מ-$A$</li><li>להראות ש-$A$ לא חסומה</li><li>נקודה אחת מחוץ ל-$A$ שכל כדור סביבה פוגע ב-$A$</li></ol><p class="h">רמז: "לכל $x$ קיים $r$". מה השלילה?</p><p class="e">נכון. השלילה: קיים $x$ שלכל $r$ הכדור לא מוכל.</p></div>
+</div>
+<p class="end" id="endMsg"></p>
+</section>
+</div>
+
+<script>
+window.LESSON_INIT=function(){
+ function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+ function $(id){return document.getElementById(id)}
+ function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:0}
+ function f3(v){var r=Math.round(v*1000)/1000;return (Object.is(r,-0)?0:r).toString()}
+ function T(x,y,txt,col,sz,anc){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+col+'" font-size="'+(sz||12)+'" text-anchor="'+(anc||'middle')+'" direction="ltr">'+txt+'</text>'}
+ var drawers=[];
+ function bind(ids,fn){ids.forEach(function(id){var e=$(id);e.addEventListener(e.tagName==='SELECT'?'change':'input',fn)});fn();drawers.push(fn)}
+ // s1 plane calculator
+ bind(['p1A','p1B','p1C','p1x','p1y','p1z','p1qx','p1qy','p1qz'],function(){
+  var A=num('p1A'),B=num('p1B'),C=num('p1C'),x0=num('p1x'),y0=num('p1y'),z0=num('p1z');
+  var D=-(A*x0+B*y0+C*z0),qx=num('p1qx'),qy=num('p1qy'),qz=num('p1qz'),val=A*qx+B*qy+C*qz+D;
+  function term(c,v,first){if(c===0)return '';var s=c<0?' − ':(first?'':' + ');var a=Math.abs(c);return s+(a===1?'':f3(a))+v}
+  var eq=(term(A,'x',true)+term(B,'y',!A)+term(C,'z',!A&&!B))||'0';eq+=(D<0?' − '+f3(-D):D>0?' + '+f3(D):'')+' = 0';
+  if(!A&&!B&&!C){$('p1out').textContent='N = (0,0,0) is not a normal vector';$('p1v').textContent='';return}
+  $('p1out').textContent='plane:  '+eq+'     |   D = −(A·x₀ + B·y₀ + C·z₀) = '+f3(D)+'     |   at Q:  '+f3(val);
+  var v=$('p1v');v.textContent=Math.abs(val)<1e-9?'Q על המישור (יוצא 0) ✓':'Q לא על המישור (יוצא '+f3(val)+' ולא 0)';v.style.color=Math.abs(val)<1e-9?css('--eme'):css('--bur')});
+ // s2 line walk (oblique projection)
+ bind(['s2t'],function(){var t=+$('s2t').value,P0=[1,-2,-5],a=[2,1,3],P=[P0[0]+t*a[0],P0[1]+t*a[1],P0[2]+t*a[2]];
+  var W=400,H=230,ox=200,oy=95,s=11;
+  function pr(p){return [ox+s*(p[0]-0.55*p[1]*0.7),oy-s*(p[2]*0.55+0.4*p[1]*0.7)]}
+  var mut=css('--muted'),g='';
+  [[[-9,0,0],[9,0,0],'x'],[[0,-9,0],[0,9,0],'y'],[[0,0,-9],[0,0,9],'z']].forEach(function(ax){var A=pr(ax[0]),B=pr(ax[1]);g+='<line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'" stroke="'+mut+'" stroke-width="1"/>'+T(B[0]+8,B[1]+4,ax[2],mut,12)});
+  var L1=pr([P0[0]-4*a[0],P0[1]-4*a[1],P0[2]-4*a[2]]),L2=pr([P0[0]+4*a[0],P0[1]+4*a[1],P0[2]+4*a[2]]);
+  g+='<line x1="'+L1[0]+'" y1="'+L1[1]+'" x2="'+L2[0]+'" y2="'+L2[1]+'" stroke="'+css('--ink')+'" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  var p0=pr(P0),pp=pr(P),pa=pr([P0[0]+a[0],P0[1]+a[1],P0[2]+a[2]]);
+  g+='<defs><marker id="ar2" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12z" fill="'+css('--tea')+'"/></marker></defs>';
+  g+='<line x1="'+p0[0]+'" y1="'+p0[1]+'" x2="'+pa[0]+'" y2="'+pa[1]+'" stroke="'+css('--tea')+'" stroke-width="3" marker-end="url(#ar2)"/>';
+  g+='<circle cx="'+p0[0]+'" cy="'+p0[1]+'" r="5" fill="'+css('--brn')+'"/>'+T(p0[0]-12,p0[1]+16,'P₀',css('--brn'),13);
+  g+='<circle cx="'+pp[0]+'" cy="'+pp[1]+'" r="6" fill="'+css('--amb')+'"/>'+T(pp[0]+14,pp[1]-8,'P',css('--amb'),13);
+  $('s2svg').innerHTML=g;
+  $('s2out').textContent='t = '+t+'   |   P = (1 + 2t, −2 + t, −5 + 3t) = ('+f3(P[0])+', '+f3(P[1])+', '+f3(P[2])+')   |   (x−1)/2 = (y+2)/1 = (z+5)/3 = '+f3(t)});
+ // s3 angle
+ bind(['a1x','a1y','a1z','a2x','a2y','a2z'],function(){var u=[num('a1x'),num('a1y'),num('a1z')],v=[num('a2x'),num('a2y'),num('a2z')];
+  var d=u[0]*v[0]+u[1]*v[1]+u[2]*v[2],nu=Math.hypot(u[0],u[1],u[2]),nv=Math.hypot(v[0],v[1],v[2]);
+  if(!nu||!nv){$('angOut').textContent='a direction vector cannot be (0,0,0)';return}
+  var c=d/(nu*nv),ang=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI,acute=Math.min(ang,180-ang);
+  $('angOut').textContent='a₁·a₂ = '+f3(d)+'   |   |a₁| = '+f3(nu)+'   |   |a₂| = '+f3(nv)+'   |   cos = '+c.toFixed(4)+'   |   vector angle = '+ang.toFixed(2)+'°   |   angle between lines = '+acute.toFixed(2)+'°'});
+ // s4 triangle inequality
+ bind(['s4a','s4b'],function(){var y=[+$('s4a').value,+$('s4b').value],x=[0,0],z=[4,0];
+  function X(v){return 60+v*50}function Y(v){return 150-v*40}
+  var dxy=Math.hypot(y[0],y[1]),dyz=Math.hypot(y[0]-4,y[1]),dxz=4,mut=css('--muted'),r=css('--rus'),g='';
+  g+='<line x1="10" x2="390" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="'+mut+'" stroke-width=".7"/>';
+  g+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(4)+'" y2="'+Y(0)+'" stroke="'+r+'" stroke-width="4"/>';
+  g+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(y[0])+'" y2="'+Y(y[1])+'" stroke="'+css('--ind')+'" stroke-width="2.5" stroke-dasharray="6 4"/>';
+  g+='<line x1="'+X(y[0])+'" y1="'+Y(y[1])+'" x2="'+X(4)+'" y2="'+Y(0)+'" stroke="'+css('--ind')+'" stroke-width="2.5" stroke-dasharray="6 4"/>';
+  [[x,'x'],[z,'z'],[y,'y']].forEach(function(p){g+='<circle cx="'+X(p[0][0])+'" cy="'+Y(p[0][1])+'" r="5" fill="'+css('--ink')+'"/>'+T(X(p[0][0]),Y(p[0][1])-10,p[1],css('--ink'),14)});
+  $('s4svg').innerHTML=g;
+  $('s4out').textContent='d(x,z) = 4   ≤   d(x,y) + d(y,z) = '+dxy.toFixed(3)+' + '+dyz.toFixed(3)+' = '+(dxy+dyz).toFixed(3)+(Math.abs(dxy+dyz-4)<1e-6?'   (equal: y is on the segment)':'')});
+ // s4 sup metric
+ bind(['s4k'],function(){var k=+$('s4k').value,xs=Math.pow(1/k,1/(k-1)),D=k===1?0:xs-Math.pow(xs,k);
+  var W=400,H=220,pl=34,pr=12,pt=10,pb=24;function X(x){return pl+x*(W-pl-pr)}function Y(y){return pt+(1-y)*(H-pt-pb)}
+  var mut=css('--muted'),g='',c1='',c2='';for(var i=0;i<=200;i++){var x=i/200;c1+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(x).toFixed(1);c2+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(Math.pow(x,k)).toFixed(1)}
+  g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="'+mut+'"/>';
+  g+='<path d="'+c1+'" fill="none" stroke="'+css('--tea')+'" stroke-width="2.5"/><path d="'+c2+'" fill="none" stroke="'+css('--org')+'" stroke-width="2.5"/>';
+  if(k>1)g+='<line x1="'+X(xs)+'" x2="'+X(xs)+'" y1="'+Y(xs)+'" y2="'+Y(Math.pow(xs,k))+'" stroke="'+css('--rus')+'" stroke-width="4"/>';
+  g+=T(X(1)-6,Y(1)+16,'f = x',css('--tea'),13,'end')+T(X(0.85),Y(Math.pow(0.85,k))+18,'g = x^'+k,css('--org'),13)+T(X(0),H-7,'0',mut)+T(X(1),H-7,'1',mut);
+  $('s4fsvg').innerHTML=g;
+  $('s4fout').textContent=k===1?'k = 1: f = g, so d(f,g) = 0':'k = '+k+'   |   biggest gap at x = '+xs.toFixed(4)+'   |   d(f,g) = sup|x − x^k| = '+D.toFixed(4)});
+ // s5 open interval
+ bind(['s5x','s5m'],function(){var x=+$('s5x').value,m=+$('s5m').value,r=m?(x+1)/2:Math.min(x,1-x);
+  function X(v){return 200+(v-0.5)*220}var mut=css('--muted'),g='',ok=(x-r>=-1e-9)&&(x+r<=1+1e-9);
+  g+='<line x1="10" x2="390" y1="60" y2="60" stroke="'+mut+'"/>';
+  g+='<line x1="'+X(0)+'" x2="'+X(1)+'" y1="60" y2="60" stroke="'+css('--ind')+'" stroke-width="6"/>';
+  [0,1].forEach(function(v){g+='<circle cx="'+X(v)+'" cy="60" r="5" fill="'+css('--card')+'" stroke="'+css('--ind')+'" stroke-width="2"/>'+T(X(v),88,String(v),mut,13)});
+  var a=Math.max(-0.8,x-r),b=Math.min(1.8,x+r);
+  g+='<rect x="'+X(a)+'" y="44" width="'+(X(b)-X(a))+'" height="32" rx="8" fill="'+css('--sky')+'" fill-opacity=".18" stroke="'+(ok?css('--sky'):css('--bur'))+'" stroke-width="2"/>';
+  g+='<circle cx="'+X(x)+'" cy="60" r="5" fill="'+css('--ink')+'"/>'+T(X(x),34,'x = '+x.toFixed(2),css('--ink'),13);
+  $('s5svg').innerHTML=g;
+  var v=$('s5v');v.textContent='רדיוס '+r.toFixed(2)+', הכדור הוא ('+(x-r).toFixed(2)+', '+(x+r).toFixed(2)+'). '+(ok?'הוא בתוך (0,1) ✓':'הוא יוצא מ-(0,1) ✗');v.style.color=ok?css('--eme'):css('--bur')});
+ // s5 disk and line y=x
+ bind(['s5r'],function(){var r=+$('s5r').value,W=300,H=260;function X(v){return 40+v*110}function Y(v){return 230-v*110}
+  var mut=css('--muted'),g='';
+  g+='<line x1="'+X(-0.3)+'" x2="'+X(2.3)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="'+mut+'"/><line x1="'+X(0)+'" x2="'+X(0)+'" y1="'+Y(-0.2)+'" y2="'+Y(2)+'" stroke="'+mut+'"/>';
+  g+='<line x1="'+X(-0.2)+'" y1="'+Y(-0.2)+'" x2="'+X(1.95)+'" y2="'+Y(1.95)+'" stroke="'+css('--ind')+'" stroke-width="3"/>'+T(X(1.9)+4,Y(1.95)+4,'y = x',css('--ind'),13,'start');
+  g+='<circle cx="'+X(1)+'" cy="'+Y(1)+'" r="'+(r*110)+'" fill="'+css('--sky')+'" fill-opacity=".15" stroke="'+css('--sky')+'" stroke-width="2" stroke-dasharray="5 4"/>';
+  g+='<circle cx="'+X(1)+'" cy="'+Y(1)+'" r="4" fill="'+css('--ink')+'"/>'+T(X(1)+22,Y(1)+16,'(1,1)',css('--ink'),12);
+  g+='<circle cx="'+X(1)+'" cy="'+Y(1+r/2)+'" r="5" fill="'+css('--bur')+'"/>';
+  $('s5bsvg').innerHTML=g;
+  $('s5bout').textContent='r = '+r.toFixed(2)+'   |   red point (1, '+(1+r/2).toFixed(3)+'): distance '+(r/2).toFixed(3)+' < r, inside the disk   |   x = 1 ≠ y = '+(1+r/2).toFixed(3)+', not on the line'});
+ // s6 accumulation points
+ var sets=[
+  {name:'[0,1)',inA:function(v){return v>=0&&v<1},draw:[[0,1,1,0]]},
+  {name:'[0,1]',inA:function(v){return v>=0&&v<=1},draw:[[0,1,1,1]]},
+  {name:'(0,1)',inA:function(v){return v>0&&v<1},draw:[[0,1,0,0]]},
+  {name:'{0.5}',pts:[0.5]},
+  {name:'{1/n}',pts:(function(){var a=[];for(var n=1;n<=400;n++)a.push(1/n);return a})()}];
+ bind(['s6set','s6p','s6e'],function(){var S=sets[+$('s6set').value],p=+$('s6p').value,e=+$('s6e').value;
+  function X(v){return 200+(v-0.5)*200}var mut=css('--muted'),ind=css('--ind'),g='';
+  g+='<line x1="10" x2="390" y1="60" y2="60" stroke="'+mut+'"/>';
+  var witness=null,inA;
+  if(S.draw){var d=S.draw[0];g+='<line x1="'+X(d[0])+'" x2="'+X(d[1])+'" y1="60" y2="60" stroke="'+ind+'" stroke-width="6"/>';
+   g+='<circle cx="'+X(0)+'" cy="60" r="5" fill="'+(d[2]?ind:css('--card'))+'" stroke="'+ind+'" stroke-width="2"/><circle cx="'+X(1)+'" cy="60" r="5" fill="'+(d[3]?ind:css('--card'))+'" stroke="'+ind+'" stroke-width="2"/>';
+   inA=S.inA(p);
+   var dds=[e/2,e/4,e/8];for(var k=399;k>=1;k--)dds.push(e*k/400);for(var q=0;q<dds.length&&witness===null;q++){var dd=dds[q];[p-dd,p+dd].forEach(function(c){if(witness===null&&S.inA(c))witness=c})}
+  }else{S.pts.forEach(function(v){g+='<circle cx="'+X(v)+'" cy="60" r="3.5" fill="'+ind+'"/>'});
+   inA=S.pts.some(function(v){return Math.abs(v-p)<1e-9});
+   S.pts.forEach(function(v){if(witness===null&&Math.abs(v-p)<e&&Math.abs(v-p)>1e-9)witness=v})}
+  g+=T(X(0),92,'0',mut,13)+T(X(1),92,'1',mut,13);
+  g+='<rect x="'+X(p-e)+'" y="46" width="'+(X(p+e)-X(p-e))+'" height="28" rx="8" fill="'+css('--sky')+'" fill-opacity=".18" stroke="'+css('--sky')+'" stroke-width="2"/>';
+  g+='<circle cx="'+X(p)+'" cy="60" r="5" fill="'+css('--nav')+'"/>'+T(X(p),36,'p = '+p.toFixed(2),css('--nav'),13);
+  if(witness!==null)g+='<circle cx="'+X(witness)+'" cy="60" r="5" fill="'+css('--eme')+'"/>';
+  $('s6svg').innerHTML=g;
+  var v=$('s6v');
+  v.textContent='עם רדיוס '+e.toFixed(2)+': '+(witness!==null?'בכדור יש נקודה אחרת של הקבוצה ('+(+witness.toFixed(4))+', בירוק).':'בכדור אין נקודה אחרת של הקבוצה.')+' p '+(inA?'בקבוצה.':'לא בקבוצה.')+' נסו להקטין את ε: נקודת הצטברות עובדת לכל ε.';
+  v.style.color=witness!==null?css('--eme'):css('--bur')});
+ // s7 classifier
+ var C=[
+  ['[0,1]',1,1,'מכילה את 0 ואת 1 (סגורה), וכל המרחקים ≤ 1 (חסומה).'],
+  ['(0,1)',0,1,'0 ו-1 הן נקודות הצטברות שלא בקבוצה. חסומה כי כל המרחקים < 1.'],
+  ['[0,∞)',1,0,'המשלים (−∞,0) פתוח, אז סגורה. אבל d(0,N) = N גדל בלי סוף.'],
+  ['(0,∞)',0,0,'0 נקודת הצטברות שלא בקבוצה, והיא גם לא חסומה.'],
+  ['{x} (יחידון)',1,1,'הוכחנו בסעיף 6 שהיא סגורה; כל המרחקים 0.'],
+  ['הישר x = y ב-ℝ²',1,0,'המשלים (שני חצאי מישור) פתוח; המרחק בין (0,0) ל-(N,N) גדל בלי סוף.'],
+  ['העיגול x² + y² ≤ 4',1,1,'כולל את השפה; כל המרחקים ≤ 4.'],
+  ['העיגול x² + y² < 4',0,1,'נקודות השפה (למשל (2,0)) הן נקודות הצטברות שלא בקבוצה.'],
+  ['{1, 1/2, 1/3, ...}',0,1,'0 נקודת הצטברות שלא בקבוצה. (עם 0 היא כבר קומפקטית.)'],
+  ['ℝ כולה',1,0,'המשלים ∅ פתוח, אז סגורה; לא חסומה.']];
+ var sel=$('s7s');C.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0].replace(/[^\u0590-\u05ff]+/g,function(m){var t=m.trim();if(!t)return m;var i0=m.indexOf(t);return m.slice(0,i0)+'\u2066'+t+'\u2069'+m.slice(i0+t.length)});sel.appendChild(o)});
+ bind(['s7s'],function(){var c=C[+sel.value];var v=$('s7v');
+  v.innerHTML='סגורה: '+(c[1]?'<span class="eme">כן</span>':'<span class="bur">לא</span>')+' · חסומה: '+(c[2]?'<span class="eme">כן</span>':'<span class="bur">לא</span>')+' · קומפקטית: '+(c[1]&&c[2]?'<span class="eme">כן</span>':'<span class="bur">לא</span>');
+  $('s7why').textContent=c[3]});
+ var mo=new MutationObserver(function(){drawers.forEach(function(d){d()})});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+};
+</script>
+<script>(function(){
+document.documentElement.dir='rtl';document.documentElement.lang='he';
+var KEY=((document.querySelector('.wrap')||document.body).getAttribute('data-key')||'lesson')+'-quiz';
+var THEMEKEY='calc2-theme';
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function el(t,c,h){var n=document.createElement(t);if(c)n.className=c;if(h!=null)n.innerHTML=h;return n}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+// theme
+var tb=$('#themeBtn');
+function curDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches}
+function paintBtn(){if(tb)tb.textContent=curDark()?'☀️ יום':'🌙 לילה'}
+var saved=lsGet(THEMEKEY);if(saved==='dark'||saved==='light')document.documentElement.setAttribute('data-theme',saved);
+paintBtn();
+if(tb)tb.addEventListener('click',function(){var d=!curDark();document.documentElement.setAttribute('data-theme',d?'dark':'light');lsSet(THEMEKEY,d?'dark':'light');paintBtn()});
+// sections + toc
+var secs=$$('section.sec'),toc=$('nav.toc');
+secs.forEach(function(s,i){var h=$('h2',s);var no=el('div','secno',(i+1)+' / '+secs.length);s.insertBefore(no,h);
+ if(toc){var a=el('a');a.href='#'+s.id;a.innerHTML='<b>'+(i+1)+'</b> '+(s.getAttribute('data-short')||h.textContent);toc.appendChild(a)}});
+// sims
+var sims=[];
+$$('.sim').forEach(function(sim){
+ var steps=$$('.steps > .step',sim);var mapItems=$$('.map > li',sim);
+ var lines=el('div','lines'),xp=el('div','x'),sp=el('div','stp-wrap');
+ var ctl=el('div','ctl');var bP=el('button','','→ הקודם'),bN=el('button','pri','הבא ←'),bR=el('button','','⟲ מההתחלה'),cnt=el('span','cnt');
+ bP.type=bN.type=bR.type='button';ctl.appendChild(bR);ctl.appendChild(bP);ctl.appendChild(bN);ctl.appendChild(cnt);
+ var stepLine=[],lineEls=[],xs=[],sts=[];
+ steps.forEach(function(st,i){var f=$('.f',st);
+  if(f){var ln=el('div','ln');ln.appendChild(el('span','no',String(lineEls.length+1)));ln.appendChild(f);lines.appendChild(ln);lineEls.push(ln)}
+  stepLine.push(lineEls.length-1);
+  var x=$('.x',st)||el('div','','');var xd=el('div','');while(x.firstChild)xd.appendChild(x.firstChild);xp.appendChild(xd);xs.push(xd);
+  var s=$('.st',st);var sd=el('div','stp');if(s){while(s.firstChild)sd.appendChild(s.firstChild)}sp.appendChild(sd);sts.push(sd)});
+ var stepsBox=$('.steps',sim);sim.insertBefore(lines,stepsBox);sim.insertBefore(xp,stepsBox);sim.insertBefore(sp,stepsBox);sim.insertBefore(ctl,stepsBox);stepsBox.remove();
+ var cur=0;
+ function render(){var L=stepLine[cur];
+  lineEls.forEach(function(ln,j){ln.classList.toggle('cur',j===L);ln.classList.toggle('fut',j>L)});
+  xs.forEach(function(x,j){x.hidden=j!==cur});
+  sts.forEach(function(s,j){s.hidden=j!==cur;
+   if(j===cur&&j>0){var prev={};$$('span',sts[j-1]).forEach(function(p){var k=$('i',p);if(k)prev[k.textContent]=p.textContent});
+    $$(':scope > span',s).forEach(function(p){var k=$('i',p);p.classList.toggle('new',!!k&&prev[k.textContent]!==p.textContent)})}});
+  var m=+(steps[cur].getAttribute('data-m')||-1);
+  mapItems.forEach(function(li,j){li.classList.toggle('on',j===m);li.classList.toggle('done',m>=0&&j<m)});
+  bP.disabled=cur===0;bN.disabled=cur===steps.length-1;cnt.textContent=(cur+1)+' / '+steps.length}
+ bP.onclick=function(){if(cur>0){cur--;render()}};bN.onclick=function(){if(cur<steps.length-1){cur++;render()}};bR.onclick=function(){cur=0;render()};
+ sims.push(render)});
+// quiz
+var st={};try{st=JSON.parse(lsGet(KEY)||'{}')||{}}catch(e){st={}}
+var qs=$$('.qq'),LET=['א','ב','ג','ד','ה'];
+function score(){var c=0,d=0;qs.forEach(function(q,i){var s=st[i];if(s&&s.done){d++;if(s.first)c++}});
+ var sc=$('#score');if(sc)sc.innerHTML='ניקוד: <bdi dir="ltr">'+c+' / '+qs.length+'</bdi>';var m=$('#meter');if(m)m.style.width=(qs.length?100*d/qs.length:0)+'%';
+ var end=$('#endMsg');if(end)end.textContent=d===qs.length?('סיימת את כל '+qs.length+' השאלות! ענית נכון בניסיון הראשון על '+c+'. '+(c>=qs.length*0.8?'מצוין, ביג בוס 💪':'כדאי לחזור על הסעיפים שבהם טעית.')):'ענית על '+d+' מתוך '+qs.length+' שאלות.'}
+var qhide=[];
+qs.forEach(function(q,i){var a=+q.getAttribute('data-a');var h=$('.h',q),e=$('.e',q);
+ $$('ol > li',q).forEach(function(li,j){var b=el('button','');b.type='button';b.appendChild(el('span','lt',LET[j]+'.'));while(li.firstChild)b.appendChild(li.firstChild);li.appendChild(b);
+  b.addEventListener('click',function(){var s=st[i]||{tried:[]};if(s.done)return;s.tried.push(j);
+   if(j===a){s.done=true;s.first=s.tried.length===1}st[i]=s;lsSet(KEY,JSON.stringify(st));paintQ();score()})});
+ function paintQ(){var s=st[i]||{tried:[]};var bs=$$('ol > li > button',q);
+  bs.forEach(function(b,j){b.classList.toggle('good',!!s.done&&j===a);b.classList.toggle('bad',s.tried.indexOf(j)>=0&&j!==a)});
+  var lastBad=s.tried.length&&s.tried[s.tried.length-1]!==a;if(h)h.hidden=!(lastBad&&!s.done);if(e)e.hidden=!s.done}
+ q._paint=paintQ;qhide.push(paintQ)});
+var rb=$('#resetBtn');if(rb)rb.addEventListener('click',function(){st={};lsSet(KEY,'{}');qhide.forEach(function(f){f()});score()});
+// bidi fix
+var HEB=/[֐-׿]/,RUN=/[A-Za-z0-9∞√π][A-Za-z0-9∞√π²³⁻¹\s+\-−*\/=^().,'·:≤≥<>|_]*/g;
+var SKIP={'MJX-CONTAINER':1,'CODE':1,'PRE':1,'SVG':1,'BDI':1,'SCRIPT':1,'STYLE':1,'TEXTAREA':1,'INPUT':1};
+function bidi(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){for(var p=n.parentNode;p&&p!==root.parentNode;p=p.parentNode){if(SKIP[p.nodeName.toUpperCase()]||(p.classList&&(p.classList.contains('m')||p.classList.contains('ltr'))))return NodeFilter.FILTER_REJECT}return NodeFilter.FILTER_ACCEPT}});
+ var nodes=[],n;while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(function(t){var s=t.nodeValue;if(HEB.test(s)&&s.indexOf('→')>=0)s=t.nodeValue=s.replace(/→/g,'←');
+  if(!/[A-Za-z0-9∞√π]/.test(s)||!HEB.test(s+((t.parentNode&&t.parentNode.textContent)||'')))return;
+  var frag=document.createDocumentFragment(),last=0,m;RUN.lastIndex=0;
+  while(m=RUN.exec(s)){var r=m[0].replace(/[\s.,:]+$/,'');var open=(r.match(/\(/g)||[]).length,close=(r.match(/\)/g)||[]).length;
+   while(close>open&&r.slice(-1)===')'){r=r.slice(0,-1);close--}
+   if(open>close&&r.slice(-1)==='('){r=r.slice(0,-1).replace(/\s+$/,'')}
+   if(!r)continue;frag.appendChild(document.createTextNode(s.slice(last,m.index)));var b=document.createElement('bdi');b.dir='ltr';b.textContent=r;frag.appendChild(b);last=m.index+r.length;RUN.lastIndex=last}
+  frag.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(frag,t)})}
+var finished=false;
+function finish(){if(finished)return;finished=true;bidi($('.wrap'));sims.forEach(function(r){r()});qhide.forEach(function(f){f()});score();
+ if(window.LESSON_INIT)try{window.LESSON_INIT()}catch(e){console.error(e)}}
+window.__lessonFinish=finish;
+window.typesetLater=function(node){if(window.MathJax&&MathJax.typesetPromise){return MathJax.typesetPromise([node]).then(function(){bidi(node)}).catch(function(){})}bidi(node);return Promise.resolve()};
+setTimeout(finish,9000);
+})();
+</script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],packages:{'[+]':['html']}},loader:{load:['[tex]/html']},svg:{fontCache:'global'},options:{ignoreHtmlClass:'nomj'},startup:{ready:function(){MathJax.startup.defaultReady();MathJax.startup.promise.then(function(){window.__lessonFinish&&window.__lessonFinish()})}}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+
+</body></html>

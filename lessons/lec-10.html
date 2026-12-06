@@ -509,7 +509,7 @@ input[type=range]{direction:ltr}
 </section>
 
 <!-- ============ 8 ============ -->
-<section class="sec" id="s8" data-short="אורך, שטח וניצבות">
+<section class="sec" id="s8" data-short="שטח, ניצבות וכלל הבורג">
 <h2>המשפט: האורך הוא שטח, והכיוון ניצב</h2>
 <div class="box rule"><b>המשפט מהמחברת</b>המכפלה הווקטורית $\bar a\times\bar b$ היא וקטור $\bar c$ שמקיים:
 <ol>
@@ -530,6 +530,39 @@ input[type=range]{direction:ltr}
 <li>כלל הבורג (או כלל יד ימין): אצבעות יד ימין מסתובבות מ-$\bar a$ אל $\bar b$, והאגודל מראה את הכיוון של $\bar a\times\bar b$. לכן $\bar i\times\bar j=\bar k$, ואילו $\bar j\times\bar i=-\bar k$.</li>
 <li>$\sin\varphi\ge0$ תמיד, כי $\varphi\in[0,\pi]$. לכן האורך לא יוצא שלילי.</li>
 </ul></div>
+<h3>כלל הבורג: לאן $\bar a\times\bar b$ מצביע?</h3>
+<p>חלק 1 של המשפט אומר כמה ארוך $\bar a\times\bar b$. חלק 2 אומר שהוא ניצב למישור של $\bar a$ ו-$\bar b$. אבל למישור יש <b>שני</b> כיוונים ניצבים: למעלה ולמטה. כלל הבורג אומר איזה מהם.</p>
+<div class="box mine"><b>כלל הבורג (מההתחלה) — הדוגמה שלי</b>
+<ol>
+<li>שלב 1 – דמיינו בורג רגיל שעומד ישר על הרצפה, ומברג שמסובב אותו מלמעלה.</li>
+<li>שלב 2 – מסובבים את המברג <b>מ-$\bar a$ אל $\bar b$</b>, בדרך הקצרה (הזווית $\varphi$, שקטנה מ-$180^\circ$).</li>
+<li>שלב 3 – בורג רגיל: אם מסובבים <b>נגד כיוון השעון</b> (במבט מלמעלה), הוא יוצא החוצה, כלומר עולה. אם מסובבים <b>עם כיוון השעון</b>, הוא נכנס פנימה, כלומר יורד. ("ימינה מהדק, שמאלה משחרר".)</li>
+<li>שלב 4 – הכיוון שהבורג זז אליו הוא הכיוון של $\bar a\times\bar b$.</li>
+<li>שלב 5 – בדיקה עם $\bar i\times\bar j$: מציר $x$ אל ציר $y$ מסתובבים נגד כיוון השעון. הבורג עולה, ולכן $\bar i\times\bar j=+\bar k$. ובחישוב: $(1,0,0)\times(0,1,0)=(0,0,1)$. ✔</li>
+</ol></div>
+<div class="box terms"><b>אותו כלל עם יד ימין</b>
+<ul>
+<li>מכוונים את אצבעות <b>יד ימין</b> לאורך $\bar a$.</li>
+<li>מקפלים את האצבעות לכיוון $\bar b$ (בדרך הקצרה).</li>
+<li>האגודל מראה את הכיוון של $\bar a\times\bar b$.</li>
+<li>תמיד יד <b>ימין</b>. עם יד שמאל יוצא בדיוק הכיוון ההפוך.</li>
+</ul></div>
+<div class="tw"><table><tr><th>בסדר המעגלי $\bar i\to\bar j\to\bar k\to\bar i$</th><th>בסדר ההפוך</th></tr>
+<tr><td>$\class{red}{\bar i}\times\class{grn}{\bar j}=\class{blu}{\bar k}$</td><td>$\class{grn}{\bar j}\times\class{red}{\bar i}=-\class{blu}{\bar k}$</td></tr>
+<tr><td>$\class{grn}{\bar j}\times\class{blu}{\bar k}=\class{red}{\bar i}$</td><td>$\class{blu}{\bar k}\times\class{grn}{\bar j}=-\class{red}{\bar i}$</td></tr>
+<tr><td>$\class{blu}{\bar k}\times\class{red}{\bar i}=\class{grn}{\bar j}$</td><td>$\class{red}{\bar i}\times\class{blu}{\bar k}=-\class{grn}{\bar j}$</td></tr>
+</table></div>
+<p>טריק לזכור: הולכים "קדימה" במעגל $\bar i\to\bar j\to\bar k\to\bar i$ ⇐ פלוס. הולכים "אחורה" ⇐ מינוס. זה בדיוק כלל הבורג על הצירים.</p>
+<div class="tool"><b>המחשה תלת-ממדית: כלל הבורג</b>
+<div class="sl">
+<label for="t8ta">θa</label><input type="range" id="t8ta" min="-180" max="180" step="15" value="0"><output id="o_t8ta"></output>
+<label for="t8tb">θb</label><input type="range" id="t8tb" min="-180" max="180" step="15" value="75"><output id="o_t8tb"></output>
+<label for="t8z">מבט</label><input type="range" id="t8z" min="-180" max="180" step="5" value="-35"><output id="o_t8z"></output>
+</div>
+<div class="row" style="margin:8px 0"><button type="button" id="t8play">▶ סובב את הבורג</button><button type="button" id="t8swap">⇄ החלף בין a ל-b</button></div>
+<svg id="t8s3" viewBox="0 0 400 320" role="img" aria-label="שני וקטורים על הרצפה, קשת סיבוב, בורג ספירלי והמכפלה הווקטורית"></svg>
+<p class="res" id="t8s3out"></p>
+<p style="font-size:15px">$\theta_a,\theta_b$ הן הזוויות של $\bar a$ ו-$\bar b$ על הרצפה, ו"מבט" מסובב את המצלמה. <span class="amb k">הקשת</span> מראה את הסיבוב מ-$\bar a$ אל $\bar b$. <span class="amb k">הספירלה</span> היא הבורג: לחצו "סובב", והנקודה תזוז עליה בכיוון של הקשת. היא עולה או יורדת בדיוק לכיוון של החץ <span class="plm k">$\bar a\times\bar b$</span>. נסו: (1) $\theta_b$ קטן מ-$\theta_a$; (2) הכפתור "החלף"; (3) $\theta_b=\theta_a$ או הפרש של $180^\circ$ (מקבילים: אין חץ ואין בורג).</p></div>
 <div class="tool"><b>המחשה: שטח המקבילית וכיוון $\bar a\times\bar b$ (שני וקטורים על הרצפה)</b>
 <div class="sl">
 <label for="t8a1">a_x</label><input type="range" id="t8a1" min="-4" max="4" step="1" value="3"><output id="o_t8a1"></output>
@@ -574,6 +607,8 @@ input[type=range]{direction:ltr}
 <div class="qq" data-a="0"><p class="q">מהו $\bar j\times\bar i$?</p><ol><li>$-\bar k$, כי החלפת סדר הופכת את הכיוון</li><li>$\bar k$, כי במכפלה הסדר לא משנה</li><li>$\bar 0$, כי $\bar i$ ו-$\bar j$ מאונכים</li><li>$1$, כי שניהם וקטורי יחידה</li></ol><p class="h">רמז: $\bar i\times\bar j=\bar k$, ותכונה 1.</p><p class="e">נכון. בדיקה: $(0,1,0)\times(1,0,0)=(0,0,0-1)=(0,0,-1)$.</p></div>
 <div class="qq" data-a="3"><p class="q">ל-$\bar a$ ו-$\bar b$ שאינם אפס יש $\bar a\times\bar b=\bar 0$. מה אפשר להסיק?</p><ol><li>הם מאונכים, כי אז $\sin\varphi=1$</li><li>הם וקטורי יחידה, כי אז האורכים מתבטלים</li><li>המכפלה הסקלרית שלהם היא גם $0$</li><li>הם מקבילים, כי אז $\sin\varphi=0$</li></ol><p class="h">רמז: $|\bar a\times\bar b|=|\bar a||\bar b|\sin\varphi$. מה חייב להתאפס?</p><p class="e">נכון. $\varphi=0$ או $\varphi=\pi$.</p></div>
 <div class="qq" data-a="1"><p class="q">מה שטח המשולש $ABC$ אם $\overrightarrow{AB}\times\overrightarrow{AC}=(2,-6,3)$?</p><ol><li>$7$, כי זה האורך של המכפלה הווקטורית</li><li>$3.5$, כי משולש הוא חצי מקבילית באורך $7$</li><li>$-0.5$, כי זה חצי מסכום הרכיבים</li><li>$49$, כי זה סכום הריבועים של הרכיבים</li></ol><p class="h">רמז: $\sqrt{4+36+9}=7$. ומשולש הוא חצי מקבילית.</p><p class="e">נכון. $\frac72=3.5$.</p></div>
+<div class="qq" data-a="1"><p class="q">מהו $\bar k\times\bar i$?</p><ol><li>$-\bar j$, כי $\bar k$ בא אחרי $\bar i$ באלף-בית</li><li>$\bar j$, כי $\bar k\to\bar i$ הוא צעד קדימה במעגל $\bar i\to\bar j\to\bar k\to\bar i$</li><li>$\bar 0$, כי $\bar k$ ו-$\bar i$ מאונכים זה לזה</li><li>$\bar k$, כי התוצאה תמיד בכיוון של הווקטור הראשון</li></ol><p class="h">רמז: אחרי $\bar k$ במעגל בא $\bar i$. או חשבו $(0,0,1)\times(1,0,0)$.</p><p class="e">נכון. $(0\cdot0-1\cdot0,\ 1\cdot1-0\cdot0,\ 0\cdot0-0\cdot1)=(0,1,0)$.</p></div>
+<div class="qq" data-a="3"><p class="q">$\bar a$ ו-$\bar b$ שוכבים על הרצפה. כשמסתכלים מלמעלה, הסיבוב הקצר מ-$\bar a$ אל $\bar b$ הוא עם כיוון השעון. לאן מצביע $\bar a\times\bar b$?</p><ol><li>למעלה, כי מכפלה וקטורית תמיד מצביעה למעלה</li><li>על הרצפה, כי $\bar a$ ו-$\bar b$ נמצאים על הרצפה</li><li>למעלה, כי בורג שמסובבים עם כיוון השעון יוצא החוצה</li><li>למטה, כי בורג שמסובבים עם כיוון השעון נכנס פנימה</li></ol><p class="h">רמז: "ימינה מהדק". ותזכרו שהתוצאה ניצבת לרצפה.</p><p class="e">נכון. נסו את זה בהמחשה עם $\theta_b$ שלילי.</p></div>
 </div>
 </section>
 
@@ -674,6 +709,37 @@ window.LESSON_INIT=function(){
   plane($('t8svg'),{R:R,polys:[{pts:[[0,0],a,s,b],color:css('--plm'),op:.25}],texts:t,arrows:[{x:a[0],y:a[1],color:css('--ind'),label:'a'},{x:b[0],y:b[1],color:css('--org'),label:'b'}]});
   var la=len(a),lb=len(b),sin=(la&&lb)?Math.abs(z)/(la*lb):0;
   $('t8out').textContent='a × b = (0, 0, '+a[0]+'·'+b[1]+' − '+a[1]+'·'+b[0]+') = (0, 0, '+z+')\nשטח = |a × b| = '+Math.abs(z)+'\n|a|·|b|·sin φ = '+la.toFixed(3)+' · '+lb.toFixed(3)+' · '+sin.toFixed(3)+' = '+(la*lb*sin).toFixed(3)+'\nכיוון: '+(Math.abs(z)<1e-9?'אין (הווקטורים מקבילים או אחד מהם אפס)':(z>0?'⊙ החוצה מהמסך':'⊗ לתוך המסך'))});
+ // t8 3D screw rule
+ (function(){var ph=0,playing=false,svg=$('t8s3');
+  function draw(){var az=+$('t8z').value*Math.PI/180,el=0.42,ta=+$('t8ta').value*Math.PI/180,tb=+$('t8tb').value*Math.PI/180;
+   ['t8ta','t8tb','t8z'].forEach(function(id){$('o_'+id).textContent=$(id).value+'°'});
+   var cx=200,cy=205,s=40;
+   function P(p){var x=p[0]*Math.cos(az)-p[1]*Math.sin(az),y=p[0]*Math.sin(az)+p[1]*Math.cos(az);return [cx+s*x,cy-s*(p[2]*Math.cos(el)+y*Math.sin(el))]}
+   function pth(pts){return pts.map(function(q,i){var r=P(q);return (i?'L':'M')+r[0].toFixed(1)+' '+r[1].toFixed(1)}).join('')}
+   function arr(p0,p1,col,w,lab){var A=P(p0),B=P(p1),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy);if(L<2)return '';var ux=dx/L,uy=dy/L,h=Math.min(11,L*0.6),bx=B[0]-ux*h,by=B[1]-uy*h,w2=5;
+    var g='<line x1="'+A[0].toFixed(1)+'" y1="'+A[1].toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+col+'" stroke-width="'+w+'"/>';
+    g+='<path d="M'+B[0].toFixed(1)+' '+B[1].toFixed(1)+'L'+(bx-uy*w2).toFixed(1)+' '+(by+ux*w2).toFixed(1)+'L'+(bx+uy*w2).toFixed(1)+' '+(by-ux*w2).toFixed(1)+'Z" fill="'+col+'"/>';
+    if(lab)g+='<text x="'+(B[0]+ux*14).toFixed(1)+'" y="'+(B[1]+uy*14+5).toFixed(1)+'" fill="'+col+'" font-size="14" font-weight="700" text-anchor="middle">'+lab+'</text>';return g}
+   var line=css('--line'),amb=css('--amb'),g='',F=3.2;
+   g+='<path d="'+pth([[-F,-F,0],[F,-F,0],[F,F,0],[-F,F,0]])+'Z" fill="'+css('--soft')+'" stroke="'+line+'"/>';
+   for(var i=-3;i<=3;i++){g+='<path d="'+pth([[i,-F,0],[i,F,0]])+'" stroke="'+line+'" fill="none"/><path d="'+pth([[-F,i,0],[F,i,0]])+'" stroke="'+line+'" fill="none"/>'}
+   g+=arr([-F,0,0],[F+0.4,0,0],css('--red'),1.5,'x')+arr([0,-F,0],[0,F+0.4,0],css('--grn'),1.5,'y')+arr([0,0,-2.6],[0,0,2.8],css('--blu'),1.5,'z');
+   var a=[2.5*Math.cos(ta),2.5*Math.sin(ta),0],b=[2*Math.cos(tb),2*Math.sin(tb),0],sab=[a[0]+b[0],a[1]+b[1],0];
+   g+='<path d="'+pth([[0,0,0],a,sab,b])+'Z" fill="'+css('--plm')+'" fill-opacity=".16" stroke="'+css('--plm')+'" stroke-opacity=".4"/>';
+   var d=tb-ta;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;var zc=5*Math.sin(d),sg=zc>1e-6?1:(zc<-1e-6?-1:0);
+   function hx(t){return [0.32*Math.cos(ta+sg*t),0.32*Math.sin(ta+sg*t),sg*0.13*t]}
+   if(sg){var hp=[];for(var t=0;t<=4*Math.PI+1e-9;t+=0.15)hp.push(hx(t));g+='<path d="'+pth(hp)+'" fill="none" stroke="'+amb+'" stroke-width="1.6" stroke-opacity=".75"/>'}
+   if(sg){var ap=[];for(var k=0;k<=24;k++){var an=ta+d*k/24;ap.push([1.1*Math.cos(an),1.1*Math.sin(an),0])}g+='<path d="'+pth(ap)+'" fill="none" stroke="'+amb+'" stroke-width="2.6"/>'+arr(ap[21],ap[24],amb,2.6,'')}
+   g+=arr([0,0,0],a,css('--ind'),3,'a')+arr([0,0,0],b,css('--org'),3,'b');
+   if(sg){g+=arr([0,0,0],[0,0,zc*0.45],css('--plm'),4,'a×b');var q=P(hx(ph));g+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="5" fill="'+amb+'" stroke="'+css('--card')+'" stroke-width="1.5"/>'}
+   else{var o=P([0,0,0]);g+='<circle cx="'+o[0]+'" cy="'+o[1]+'" r="4" fill="'+css('--plm')+'"/>'}
+   svg.innerHTML=g;
+   $('t8s3out').textContent='a → b: '+f2(deg(d))+'°   '+(sg>0?'(נגד כיוון השעון, במבט מלמעלה)':sg<0?'(עם כיוון השעון, במבט מלמעלה)':'')+'\na × b = (0, 0, '+f2(zc)+')    |a × b| = 2.5 · 2 · |sin φ| = '+f2(Math.abs(zc))+'\n'+(sg>0?'הבורג עולה ⇐ a × b מצביע למעלה (+z)':sg<0?'הבורג יורד ⇐ a × b מצביע למטה (−z)':'a ו-b מקבילים ⇐ a × b = 0, אין כיוון')}
+  bind(['t8ta','t8tb','t8z'],draw);
+  function loop(){if(!playing)return;ph+=0.07;if(ph>4*Math.PI)ph=0;draw();requestAnimationFrame(loop)}
+  $('t8play').addEventListener('click',function(){playing=!playing;this.textContent=playing?'⏸ עצור':'▶ סובב את הבורג';if(playing)loop()});
+  $('t8swap').addEventListener('click',function(){var A=$('t8ta').value;$('t8ta').value=$('t8tb').value;$('t8tb').value=A;draw()});
+ })();
  // calc
  bind(['ca1','ca2','ca3','cb1','cb2','cb3'],function(){var a=vec(['ca1','ca2','ca3']).map(function(v){return isFinite(v)?v:0}),b=vec(['cb1','cb2','cb3']).map(function(v){return isFinite(v)?v:0});
   var d=dot(a,b),la=len(a),lb=len(b),c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],lc=len(c),L=[];
